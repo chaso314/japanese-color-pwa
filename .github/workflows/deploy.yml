@@ -30,7 +30,7 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: VITE_BASE_PATH="/${{ github.event.repository.name }}/" npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
 
