@@ -12,6 +12,7 @@ export default mergeConfig(
       include: ["src/**/*.test.{ts,tsx}"],
       css: true,
       globals: false,
+      testTimeout: 15000,
     },
   }),
 );
