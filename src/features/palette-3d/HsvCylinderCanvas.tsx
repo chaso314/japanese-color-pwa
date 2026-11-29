@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { HSV_CYLINDER_CONFIG } from "../../domain/palette3d/hsvCylinder";
+import { useLocale } from "../../hooks/useLocale";
 import type { CameraPreset, Palette3DPoint, Palette3DQuality } from "./palette3dService";
 import styles from "./HsvCylinderCanvas.module.css";
 
@@ -56,6 +57,7 @@ export function HsvCylinderCanvas({
   theme,
   onWebGLUnavailable,
 }: HsvCylinderCanvasProps) {
+  const { t } = useLocale();
   const hostRef = useRef<HTMLDivElement | null>(null);
   const onSelectRef = useRef(onSelectColor);
   const onUnavailableRef = useRef(onWebGLUnavailable);
@@ -436,11 +438,9 @@ export function HsvCylinderCanvas({
         ref={hostRef}
         className={styles.canvasHost}
         role="region"
-        aria-label="3D HSV 円柱パレット（ドラッグで回転・スクロールまたはピンチで拡大縮小・クリックで色選択）"
+        aria-label={t.palette3d.canvasAriaLabel}
       />
-      <p className={styles.overlayHint}>
-        ドラッグ: 回転 / ホイール・ピンチ: 拡大縮小 / タップ・クリック: 色選択（{points.length}色）
-      </p>
+      <p className={styles.overlayHint}>{t.palette3d.canvasHint(points.length)}</p>
     </div>
   );
 }

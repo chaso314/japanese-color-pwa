@@ -4,6 +4,12 @@ import { ColorSwatch } from "../../components/ColorSwatch";
 import { ColorValueDisplay } from "../../components/ColorValueDisplay";
 import { ErrorState } from "../../components/ErrorState";
 import type { ColorRepository } from "../../data/colorRepository";
+import { useLocale } from "../../hooks/useLocale";
+import {
+  formatColorPrimaryName,
+  formatColorSecondaryName,
+  getColorDescription,
+} from "../../i18n/colorDisplay";
 import type { FavoritesService } from "../favorites/favoritesService";
 import { getCategoryLabel, getReliabilityLabel } from "../../utils/colorLabels";
 import styles from "./ColorDetailPage.module.css";
@@ -20,6 +26,7 @@ export function ColorDetailPage({
   favoritesService = null,
   storageError = null,
 }: ColorDetailPageProps) {
+  const { locale, t } = useLocale();
   const { colorId } = useParams<{ colorId: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const valueIdParam = searchParams.get("valueId");
@@ -69,16 +76,14 @@ export function ColorDetailPage({
   }, [favoritesService, selectedValueId]);
 
   if (!detail) {
-    return (
-      <ErrorState
-        title="指定された和色が見つかりません"
-        message="和色IDが存在しないか、現在公開されていない可能性があります。"
-      />
-    );
+    return <ErrorState title={t.detail.notFoundTitle} message={t.detail.notFoundMessage} />;
   }
 
   const { entry, selectedValue } = detail;
   const { color } = entry;
+  const primaryName = formatColorPrimaryName(color, locale);
+  const secondaryName = formatColorSecondaryName(color, locale);
+  const localizedDescription = getColorDescription(color, locale);
   const isFavorite = favoriteState.valueId === selectedValue.value.id && favoriteState.active;
 
   const handleSelectValue = (nextValueId: string) => {
@@ -88,9 +93,7 @@ export function ColorDetailPage({
 
   const handleToggleFavorite = async () => {
     if (!favoritesService) {
-      setFavFeedback(
-        storageError ?? "端末内ストレージを利用できないためお気に入りを保存できません。",
-      );
+      setFavFeedback(storageError ?? t.detail.storageUnavailableFav);
       return;
     }
     try {
@@ -98,41 +101,54 @@ export function ColorDetailPage({
       setFavoriteState({ valueId: selectedValue.value.id, active: added });
       setFavFeedback(
         added
-          ? `${color.name}（${selectedValue.calculated.hex}）をお気に入りに登録しました`
-          : `${color.name}（${selectedValue.calculated.hex}）をお気に入りから解除しました`,
+          ? t.detail.favAddedFeedback(primaryName, selectedValue.calculated.hex)
+          : t.detail.favRemovedFeedback(primaryName, selectedValue.calculated.hex),
       );
     } catch (error) {
-      setFavFeedback(error instanceof Error ? error.message : "お気に入り保存に失敗しました。");
+      setFavFeedback(error instanceof Error ? error.message : t.detail.favSaveError);
     }
   };
 
   return (
     <article className={styles.page}>
-      <nav className={styles.breadcrumbs} aria-label="パンくず">
-        <Link to="/">← 和色検索へ戻る</Link>
-        <Link to="/dictionary">和色辞典一覧へ</Link>
+      <nav className={styles.breadcrumbs} aria-label={t.detail.breadcrumbsAriaLabel}>
+        <Link to="/">{t.detail.backToSearch}</Link>
+        <Link to="/dictionary">{t.detail.backToDictionary}</Link>
       </nav>
 
       <section className={styles.hero} aria-labelledby="color-detail-heading">
         <ColorSwatch
           hex={selectedValue.calculated.hex}
-          label={`${color.name}の色見本（${selectedValue.calculated.hex}）`}
+          label={t.detail.swatchAriaLabel(primaryName, selectedValue.calculated.hex)}
           size="lg"
         />
         <div className={styles.heroMeta}>
-          <span className={styles.categoryBadge}>{getCategoryLabel(color.category)}</span>
-          <h1 id="color-detail-heading" className={styles.title}>
-            {color.name}
+          <span className={styles.categoryBadge}>{getCategoryLabel(color.category, locale)}</span>
+          <h1 id="color-detail-heading" className={styles.title} translate="no">
+            {primaryName}
           </h1>
-          {color.reading || color.romanizedName ? (
+          {locale === "ja" ? (
+            color.reading || color.romanizedName ? (
+              <p className={styles.reading}>
+                {[color.reading, color.romanizedName].filter(Boolean).join(" / ")}
+              </p>
+            ) : null
+          ) : secondaryName || color.reading ? (
             <p className={styles.reading}>
-              {[color.reading, color.romanizedName].filter(Boolean).join(" / ")}
+              {[secondaryName, color.reading].filter(Boolean).join(" / ")}
             </p>
           ) : null}
-          {color.description ? <p className={styles.description}>{color.description}</p> : null}
-          {color.origin ? <p className={styles.origin}>由来：{color.origin}</p> : null}
+          {localizedDescription ? (
+            <p className={styles.description}>{localizedDescription}</p>
+          ) : null}
+          {color.origin ? (
+            <p className={styles.origin}>
+              {t.detail.originLabel}
+              {color.origin}
+            </p>
+          ) : null}
           {color.tags.length > 0 ? (
-            <div className={styles.tagList} aria-label="関連タグ">
+            <div className={styles.tagList} aria-label={t.detail.tagsAriaLabel}>
               {color.tags.map((tag) => (
                 <Link key={tag} to={`/?q=${encodeURIComponent(tag)}`} className={styles.tagLink}>
                   #{tag}
@@ -145,13 +161,13 @@ export function ColorDetailPage({
               to={`/harmony?base=${encodeURIComponent(selectedValue.value.id)}`}
               className={styles.harmonyLink}
             >
-              この色で配色を提案
+              {t.detail.proposeHarmony}
             </Link>
             <Link
               to={`/palette-3d?color=${encodeURIComponent(color.id)}`}
               className={styles.favButton}
             >
-              3Dパレットで見る
+              {t.detail.viewIn3d}
             </Link>
             <button
               type="button"
@@ -159,7 +175,7 @@ export function ColorDetailPage({
               aria-pressed={isFavorite}
               onClick={() => void handleToggleFavorite()}
             >
-              {isFavorite ? "★ お気に入り済み" : "☆ お気に入りに追加"}
+              {isFavorite ? t.detail.favoriteAddedButton : t.detail.favoriteAddButton}
             </button>
           </div>
           {favFeedback ? (
@@ -173,14 +189,20 @@ export function ColorDetailPage({
       {entry.allValues.length > 1 ? (
         <section className={styles.section} aria-labelledby="source-variants-heading">
           <h2 id="source-variants-heading" className={styles.sectionTitle}>
-            出典別の色値（{entry.allValues.length}件）
+            {t.detail.variantsHeading(entry.allValues.length)}
           </h2>
-          <p className={styles.note}>
-            出典ごとの色値差を統合・平均化せずに保持しています。切り替えて比較・コピーできます。
-          </p>
-          <div className={styles.variantList} role="group" aria-label="出典別色値の切り替え">
+          <p className={styles.note}>{t.detail.variantsNote}</p>
+          <div
+            className={styles.variantList}
+            role="group"
+            aria-label={t.detail.variantsGroupAriaLabel}
+          >
             {entry.allValues.map((item) => {
               const isSelected = item.value.id === selectedValue.value.id;
+              const roleLabel =
+                item.value.role === "preferred"
+                  ? t.detail.preferredLabel
+                  : t.detail.alternativeLabel;
               return (
                 <button
                   key={item.value.id}
@@ -195,8 +217,8 @@ export function ColorDetailPage({
                     aria-hidden="true"
                   />
                   <span className={styles.variantText}>
-                    <span className={styles.variantHex}>
-                      {item.calculated.hex}（{item.value.role === "preferred" ? "代表値" : "別解"}）
+                    <span className={styles.variantHex} translate="no">
+                      {item.calculated.hex}（{roleLabel}）
                     </span>
                     <span>{item.source.title}</span>
                   </span>
@@ -209,26 +231,24 @@ export function ColorDetailPage({
 
       <section className={styles.section} aria-labelledby="color-values-heading">
         <h2 id="color-values-heading" className={styles.sectionTitle}>
-          色値とコピー
+          {t.detail.valuesHeading}
         </h2>
         <ColorValueDisplay calculated={selectedValue.calculated} />
-        <p className={styles.note}>
-          ※ HEX は歴史的な染料や物理色を完全再現するものではなく、デジタル表示上の近似値です。
-        </p>
+        <p className={styles.note}>{t.detail.hexApproximationNote}</p>
       </section>
 
       <section className={styles.section} aria-labelledby="source-meta-heading">
         <h2 id="source-meta-heading" className={styles.sectionTitle}>
-          出典・信頼性情報
+          {t.detail.sourceMetaHeading}
         </h2>
         <dl className={styles.dl}>
           <div className={styles.dlRow}>
-            <dt className={styles.dt}>出典名</dt>
+            <dt className={styles.dt}>{t.detail.sourceTitle}</dt>
             <dd className={styles.dd}>{selectedValue.source.title}</dd>
           </div>
           {selectedValue.source.author || selectedValue.source.publisher ? (
             <div className={styles.dlRow}>
-              <dt className={styles.dt}>著者・発行元</dt>
+              <dt className={styles.dt}>{t.detail.sourceAuthorPublisher}</dt>
               <dd className={styles.dd}>
                 {[selectedValue.source.author, selectedValue.source.publisher]
                   .filter(Boolean)
@@ -237,13 +257,15 @@ export function ColorDetailPage({
             </div>
           ) : null}
           <div className={styles.dlRow}>
-            <dt className={styles.dt}>信頼性区分</dt>
-            <dd className={styles.dd}>{getReliabilityLabel(selectedValue.value.reliability)}</dd>
+            <dt className={styles.dt}>{t.detail.reliability}</dt>
+            <dd className={styles.dd}>
+              {getReliabilityLabel(selectedValue.value.reliability, locale)}
+            </dd>
           </div>
           {selectedValue.value.originalValue ? (
             <div className={styles.dlRow}>
-              <dt className={styles.dt}>原記法</dt>
-              <dd className={styles.dd}>
+              <dt className={styles.dt}>{t.detail.originalNotation}</dt>
+              <dd className={styles.dd} translate="no">
                 {selectedValue.value.originalValue.format}:{" "}
                 {selectedValue.value.originalValue.value}
               </dd>
@@ -251,19 +273,19 @@ export function ColorDetailPage({
           ) : null}
           {selectedValue.value.conversionNote ? (
             <div className={styles.dlRow}>
-              <dt className={styles.dt}>変換注記</dt>
+              <dt className={styles.dt}>{t.detail.conversionNote}</dt>
               <dd className={styles.dd}>{selectedValue.value.conversionNote}</dd>
             </div>
           ) : null}
           {selectedValue.value.notes ? (
             <div className={styles.dlRow}>
-              <dt className={styles.dt}>色値備考</dt>
+              <dt className={styles.dt}>{t.detail.valueNotes}</dt>
               <dd className={styles.dd}>{selectedValue.value.notes}</dd>
             </div>
           ) : null}
           {selectedValue.source.license || selectedValue.source.usageTerms ? (
             <div className={styles.dlRow}>
-              <dt className={styles.dt}>ライセンス・利用条件</dt>
+              <dt className={styles.dt}>{t.detail.licenseTerms}</dt>
               <dd className={styles.dd}>
                 {[selectedValue.source.license, selectedValue.source.usageTerms]
                   .filter(Boolean)
@@ -273,13 +295,13 @@ export function ColorDetailPage({
           ) : null}
           {selectedValue.source.accessedAt ? (
             <div className={styles.dlRow}>
-              <dt className={styles.dt}>確認日</dt>
+              <dt className={styles.dt}>{t.detail.accessedAt}</dt>
               <dd className={styles.dd}>{selectedValue.source.accessedAt}</dd>
             </div>
           ) : null}
           {selectedValue.source.url ? (
             <div className={styles.dlRow}>
-              <dt className={styles.dt}>参照URL</dt>
+              <dt className={styles.dt}>{t.detail.sourceUrl}</dt>
               <dd className={styles.dd}>
                 <a href={selectedValue.source.url} target="_blank" rel="noopener noreferrer">
                   {selectedValue.source.url}
@@ -292,26 +314,32 @@ export function ColorDetailPage({
 
       <section className={styles.section} aria-labelledby="nearest-colors-heading">
         <h2 id="nearest-colors-heading" className={styles.sectionTitle}>
-          近似和色（CIEDE2000）
+          {t.detail.nearestHeading}
         </h2>
         <ul className={styles.nearestGrid}>
-          {nearestColors.map((item) => (
-            <li key={item.entry.color.id}>
-              <Link to={`/dictionary/${item.entry.color.id}`} className={styles.nearestLink}>
-                <ColorSwatch
-                  hex={item.entry.preferredValue.calculated.hex}
-                  label={`${item.entry.color.name}の色見本`}
-                  size="sm"
-                />
-                <div>
-                  <h3 className={styles.nearestName}>{item.entry.color.name}</h3>
-                  <p className={styles.nearestMeta}>
-                    {item.entry.preferredValue.calculated.hex} / ΔE00: {item.deltaE00.toFixed(2)}
-                  </p>
-                </div>
-              </Link>
-            </li>
-          ))}
+          {nearestColors.map((item) => {
+            const nearestPrimary = formatColorPrimaryName(item.entry.color, locale);
+            return (
+              <li key={item.entry.color.id}>
+                <Link to={`/dictionary/${item.entry.color.id}`} className={styles.nearestLink}>
+                  <ColorSwatch
+                    hex={item.entry.preferredValue.calculated.hex}
+                    label={t.detail.nearestSwatchAriaLabel(nearestPrimary)}
+                    size="sm"
+                  />
+                  <div>
+                    <h3 className={styles.nearestName} translate="no">
+                      {nearestPrimary}
+                    </h3>
+                    <p className={styles.nearestMeta}>
+                      <span translate="no">{item.entry.preferredValue.calculated.hex}</span> / ΔE00:{" "}
+                      {item.deltaE00.toFixed(2)}
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </article>

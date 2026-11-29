@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { useLocale } from "../../hooks/useLocale";
+import { formatColorPrimaryName } from "../../i18n/colorDisplay";
 import type { Palette3DPoint } from "./palette3dService";
 import styles from "./Fallback2DPalette.module.css";
 
@@ -11,24 +13,12 @@ export interface Fallback2DPaletteProps {
   readonly reasonMessage?: string;
 }
 
-const BAND_OPTIONS: ReadonlyArray<{ readonly value: BrightnessBand; readonly label: string }> = [
-  { value: "all", label: "すべて" },
-  { value: "high", label: "明 (V ≥ 0.7)" },
-  { value: "mid", label: "中 (0.35 ≤ V < 0.7)" },
-  { value: "low", label: "暗 (V < 0.35)" },
-];
+const BAND_VALUES: readonly BrightnessBand[] = ["all", "high", "mid", "low"];
 
 const CENTER = 160;
 const MAX_RADIUS = 126;
 
-const HUE_AXES = [
-  { angle: 0, label: "赤 0°" },
-  { angle: 60, label: "黄 60°" },
-  { angle: 120, label: "緑 120°" },
-  { angle: 180, label: "水 180°" },
-  { angle: 240, label: "青 240°" },
-  { angle: 300, label: "紫 300°" },
-] as const;
+const HUE_ANGLES = [0, 60, 120, 180, 240, 300] as const;
 
 function matchesBrightnessBand(v: number, band: BrightnessBand): boolean {
   switch (band) {
@@ -52,6 +42,7 @@ export function Fallback2DPalette({
   onSelectColor,
   reasonMessage,
 }: Fallback2DPaletteProps) {
+  const { locale, t } = useLocale();
   const [band, setBand] = useState<BrightnessBand>("all");
 
   const visiblePoints = useMemo(
@@ -67,18 +58,22 @@ export function Fallback2DPalette({
         </p>
       ) : null}
 
-      <div className={styles.brightnessBar} role="group" aria-label="明度(V)による絞り込み">
-        {BAND_OPTIONS.map((option) => {
-          const isActive = band === option.value;
+      <div
+        className={styles.brightnessBar}
+        role="group"
+        aria-label={t.fallback2d.brightnessFilterAriaLabel}
+      >
+        {BAND_VALUES.map((bandValue) => {
+          const isActive = band === bandValue;
           return (
             <button
-              key={option.value}
+              key={bandValue}
               type="button"
               className={`${styles.bandButton} ${isActive ? styles.bandButtonActive : ""}`}
               aria-pressed={isActive}
-              onClick={() => setBand(option.value)}
+              onClick={() => setBand(bandValue)}
             >
-              {option.label}
+              {t.fallback2d.bands[bandValue]}
             </button>
           );
         })}
@@ -89,20 +84,20 @@ export function Fallback2DPalette({
           viewBox="0 0 320 320"
           className={styles.svg}
           role="region"
-          aria-label="HSV 色相・彩度 2D 極座標マップ"
+          aria-label={t.fallback2d.mapAriaLabel}
         >
           <circle cx={CENTER} cy={CENTER} r={MAX_RADIUS} className={styles.guideRing} />
           <circle cx={CENTER} cy={CENTER} r={MAX_RADIUS * 0.66} className={styles.guideRing} />
           <circle cx={CENTER} cy={CENTER} r={MAX_RADIUS * 0.33} className={styles.guideRing} />
 
-          {HUE_AXES.map((axis) => {
-            const rad = (axis.angle * Math.PI) / 180;
+          {HUE_ANGLES.map((angle, index) => {
+            const rad = (angle * Math.PI) / 180;
             const x2 = CENTER + MAX_RADIUS * Math.cos(rad);
             const y2 = CENTER + MAX_RADIUS * Math.sin(rad);
             const lx = CENTER + (MAX_RADIUS + 18) * Math.cos(rad);
             const ly = CENTER + (MAX_RADIUS + 18) * Math.sin(rad);
             return (
-              <g key={axis.angle}>
+              <g key={angle}>
                 <line x1={CENTER} y1={CENTER} x2={x2} y2={y2} className={styles.guideLine} />
                 <text
                   x={lx}
@@ -111,7 +106,7 @@ export function Fallback2DPalette({
                   dominantBaseline="middle"
                   className={styles.guideLabel}
                 >
-                  {axis.label}
+                  {t.fallback2d.hueAxes[index]}
                 </text>
               </g>
             );
@@ -123,6 +118,7 @@ export function Fallback2DPalette({
             const cx = CENTER + r * Math.cos(rad);
             const cy = CENTER + r * Math.sin(rad);
             const isSelected = point.id === selectedColorId;
+            const primaryName = formatColorPrimaryName(point.entry.color, locale);
 
             return (
               <g
@@ -130,7 +126,7 @@ export function Fallback2DPalette({
                 role="button"
                 tabIndex={0}
                 className={styles.pointButton}
-                aria-label={`${point.entry.color.name} (${point.hex})`}
+                aria-label={`${primaryName} (${point.hex})`}
                 aria-pressed={isSelected}
                 onClick={() => onSelectColor(point.id)}
                 onKeyDown={(event) => {
@@ -153,9 +149,7 @@ export function Fallback2DPalette({
           })}
         </svg>
 
-        <p className={styles.caption}>
-          2D 極座標ビュー（中心=無彩色・外周=高彩度・角度=色相 / 表示 {visiblePoints.length}件）
-        </p>
+        <p className={styles.caption}>{t.fallback2d.caption(visiblePoints.length)}</p>
       </div>
     </div>
   );

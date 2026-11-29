@@ -3,6 +3,8 @@ import { Link, useSearchParams } from "react-router";
 import { ColorSwatch } from "../../components/ColorSwatch";
 import type { ColorRepository } from "../../data/colorRepository";
 import type { ColorCategory } from "../../data/schemas/colorDataSchema";
+import { useLocale } from "../../hooks/useLocale";
+import { formatColorPrimaryName, formatColorSecondaryName } from "../../i18n/colorDisplay";
 import { getCategoryLabel } from "../../utils/colorLabels";
 import styles from "./ColorSearchPage.module.css";
 import { COLOR_FAMILY_KEYWORDS, searchColors, type ColorFamilyKeyword } from "./searchService";
@@ -11,14 +13,15 @@ export interface ColorSearchPageProps {
   repository: ColorRepository;
 }
 
-const CATEGORY_OPTIONS: ReadonlyArray<{ value: ColorCategory | "all"; label: string }> = [
-  { value: "all", label: "すべて" },
-  { value: "traditional", label: "伝統色" },
-  { value: "modern", label: "近現代の和色" },
-  { value: "common", label: "慣用色" },
+const CATEGORY_VALUES: ReadonlyArray<ColorCategory | "all"> = [
+  "all",
+  "traditional",
+  "modern",
+  "common",
 ];
 
 export function ColorSearchPage({ repository }: ColorSearchPageProps) {
+  const { locale, t } = useLocale();
   const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get("q") ?? "";
 
@@ -61,16 +64,14 @@ export function ColorSearchPage({ repository }: ColorSearchPageProps) {
   return (
     <div className={styles.page}>
       <div className={styles.pageHeader}>
-        <h1 className={styles.heading}>和色検索</h1>
-        <p className={styles.lead}>
-          色名・読み・ローマ字・タグ・色系統（赤・青・黄など）・#HEX で収録済み和色を探せます。
-        </p>
+        <h1 className={styles.heading}>{t.search.heading}</h1>
+        <p className={styles.lead}>{t.search.lead}</p>
       </div>
 
-      <section className={styles.controls} aria-label="検索条件">
+      <section className={styles.controls} aria-label={t.search.controlsAriaLabel}>
         <div className={styles.searchRow}>
           <label htmlFor="color-search-input" className={styles.label}>
-            キーワード検索
+            {t.search.keywordLabel}
           </label>
           <div className={styles.inputGroup}>
             <input
@@ -79,7 +80,7 @@ export function ColorSearchPage({ repository }: ColorSearchPageProps) {
               className={styles.input}
               value={query}
               onChange={(event) => handleQueryChange(event.target.value)}
-              placeholder="例: 藍色 / あいいろ / aiiro / 染色 / #165E83"
+              placeholder={t.search.keywordPlaceholder}
             />
             {query.length > 0 ? (
               <button
@@ -87,14 +88,18 @@ export function ColorSearchPage({ repository }: ColorSearchPageProps) {
                 className={styles.clearButton}
                 onClick={() => handleQueryChange("")}
               >
-                クリア
+                {t.search.clearButton}
               </button>
             ) : null}
           </div>
         </div>
 
-        <div className={styles.filterGroup} role="group" aria-label="色系統フィルタ">
-          <span className={styles.filterTitle}>色系統</span>
+        <div
+          className={styles.filterGroup}
+          role="group"
+          aria-label={t.search.familyFilterAriaLabel}
+        >
+          <span className={styles.filterTitle}>{t.search.familyFilterTitle}</span>
           <div className={styles.chipList}>
             <button
               type="button"
@@ -102,7 +107,7 @@ export function ColorSearchPage({ repository }: ColorSearchPageProps) {
               aria-pressed={family === "all"}
               onClick={() => setFamily("all")}
             >
-              すべて
+              {t.search.allFamily}
             </button>
             {COLOR_FAMILY_KEYWORDS.map((keyword) => (
               <button
@@ -112,24 +117,28 @@ export function ColorSearchPage({ repository }: ColorSearchPageProps) {
                 aria-pressed={family === keyword}
                 onClick={() => setFamily(keyword)}
               >
-                {keyword}
+                {t.colorFamilies[keyword]}
               </button>
             ))}
           </div>
         </div>
 
-        <div className={styles.filterGroup} role="group" aria-label="カテゴリフィルタ">
-          <span className={styles.filterTitle}>分類</span>
+        <div
+          className={styles.filterGroup}
+          role="group"
+          aria-label={t.search.categoryFilterAriaLabel}
+        >
+          <span className={styles.filterTitle}>{t.search.categoryFilterTitle}</span>
           <div className={styles.chipList}>
-            {CATEGORY_OPTIONS.map((option) => (
+            {CATEGORY_VALUES.map((catValue) => (
               <button
-                key={option.value}
+                key={catValue}
                 type="button"
                 className={styles.chip}
-                aria-pressed={category === option.value}
-                onClick={() => setCategory(option.value)}
+                aria-pressed={category === catValue}
+                onClick={() => setCategory(catValue)}
               >
-                {option.label}
+                {catValue === "all" ? t.search.allCategory : getCategoryLabel(catValue, locale)}
               </button>
             ))}
           </div>
@@ -137,12 +146,10 @@ export function ColorSearchPage({ repository }: ColorSearchPageProps) {
       </section>
 
       <div className={styles.toolbar}>
-        <p className={styles.count}>
-          {totalCount}件中 {results.length}件を表示
-        </p>
+        <p className={styles.count}>{t.search.countSummary(totalCount, results.length)}</p>
         <div className={styles.randomActions}>
           <button type="button" className={styles.actionButton} onClick={handleShuffle}>
-            ランダム表示
+            {t.search.randomOrder}
           </button>
           {randomSeed !== undefined ? (
             <button
@@ -150,7 +157,7 @@ export function ColorSearchPage({ repository }: ColorSearchPageProps) {
               className={styles.actionButton}
               onClick={() => setRandomSeed(undefined)}
             >
-              通常順に戻す
+              {t.search.restoreOrder}
             </button>
           ) : null}
         </div>
@@ -158,39 +165,47 @@ export function ColorSearchPage({ repository }: ColorSearchPageProps) {
 
       {results.length === 0 ? (
         <div className={styles.emptyBox}>
-          <p>条件に一致する和色が見つかりませんでした。</p>
+          <p>{t.search.emptyMessage}</p>
           <button type="button" className={styles.actionButton} onClick={handleResetAll}>
-            検索条件をリセット
+            {t.search.resetFilters}
           </button>
         </div>
       ) : (
         <ul className={styles.grid}>
-          {results.map((entry) => (
-            <li key={entry.color.id}>
-              <Link to={`/dictionary/${entry.color.id}`} className={styles.cardLink}>
-                <ColorSwatch
-                  hex={entry.preferredValue.calculated.hex}
-                  label={`${entry.color.name}の色見本`}
-                  size="md"
-                />
-                <div>
-                  <div className={styles.cardTitleRow}>
-                    <h2 className={styles.colorName}>{entry.color.name}</h2>
-                    {entry.allValues.length > 1 ? (
-                      <span className={styles.reading}>出典 {entry.allValues.length}件</span>
-                    ) : null}
+          {results.map((entry) => {
+            const primaryName = formatColorPrimaryName(entry.color, locale);
+            const secondaryName = formatColorSecondaryName(entry.color, locale);
+            return (
+              <li key={entry.color.id}>
+                <Link to={`/dictionary/${entry.color.id}`} className={styles.cardLink}>
+                  <ColorSwatch
+                    hex={entry.preferredValue.calculated.hex}
+                    label={t.search.swatchAriaLabel(primaryName)}
+                    size="md"
+                  />
+                  <div>
+                    <div className={styles.cardTitleRow}>
+                      <h2 className={styles.colorName} translate="no">
+                        {primaryName}
+                      </h2>
+                      {entry.allValues.length > 1 ? (
+                        <span className={styles.reading}>
+                          {t.search.sourceCountBadge(entry.allValues.length)}
+                        </span>
+                      ) : null}
+                    </div>
+                    {secondaryName ? <p className={styles.reading}>{secondaryName}</p> : null}
                   </div>
-                  {entry.color.reading ? (
-                    <p className={styles.reading}>{entry.color.reading}</p>
-                  ) : null}
-                </div>
-                <div className={styles.metaRow}>
-                  <span>{getCategoryLabel(entry.color.category)}</span>
-                  <span className={styles.hexText}>{entry.preferredValue.calculated.hex}</span>
-                </div>
-              </Link>
-            </li>
-          ))}
+                  <div className={styles.metaRow}>
+                    <span>{getCategoryLabel(entry.color.category, locale)}</span>
+                    <span className={styles.hexText} translate="no">
+                      {entry.preferredValue.calculated.hex}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

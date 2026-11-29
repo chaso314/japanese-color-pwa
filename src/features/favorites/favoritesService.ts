@@ -9,6 +9,8 @@ export interface ResolvedFavorite {
   colorId: string;
   name: string;
   reading?: string;
+  romanizedName?: string;
+  englishName?: string;
   hex: string;
   calculated: CalculatedColor;
   isDeprecated: boolean;
@@ -46,6 +48,12 @@ export function createFavoritesService(
             colorId: record.colorId,
             name: currentColor.name,
             ...(currentColor.reading !== undefined ? { reading: currentColor.reading } : {}),
+            ...(currentColor.romanizedName !== undefined
+              ? { romanizedName: currentColor.romanizedName }
+              : {}),
+            ...(currentColor.englishName !== undefined
+              ? { englishName: currentColor.englishName }
+              : {}),
             hex: currentValue.calculated.hex,
             calculated: currentValue.calculated,
             isDeprecated: false,

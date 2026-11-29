@@ -1,4 +1,5 @@
 import { useRegisterSW } from "virtual:pwa-register/react";
+import { useLocale } from "../hooks/useLocale";
 import { useOnlineStatus } from "../hooks/useOnlineStatus";
 import styles from "./PwaStatusBanner.module.css";
 
@@ -7,6 +8,7 @@ import styles from "./PwaStatusBanner.module.css";
  */
 export function PwaStatusBanner() {
   const isOnline = useOnlineStatus();
+  const { t } = useLocale();
   const {
     offlineReady: [offlineReady, setOfflineReady],
     needRefresh: [needRefresh, setNeedRefresh],
@@ -18,30 +20,30 @@ export function PwaStatusBanner() {
   }
 
   return (
-    <div className={styles.stack} aria-label="アプリ状態通知">
+    <div className={styles.stack} aria-label={t.pwaBanner.regionAriaLabel}>
       {!isOnline ? (
         <div className={`${styles.banner} ${styles.offlineBanner}`} role="status">
-          <span>オフラインで動作中です（検索・辞典・配色提案・端末内保存を利用できます）</span>
+          <span>{t.pwaBanner.offlineNotice}</span>
         </div>
       ) : null}
 
       {needRefresh ? (
         <div className={`${styles.banner} ${styles.updateBanner}`} role="status">
-          <span>新しいバージョンが利用可能です（お気に入り・保存配色は保持されます）</span>
+          <span>{t.pwaBanner.updateAvailable}</span>
           <div className={styles.actions}>
             <button
               type="button"
               className={styles.primaryButton}
               onClick={() => void updateServiceWorker(true)}
             >
-              今すぐ更新
+              {t.pwaBanner.updateNow}
             </button>
             <button
               type="button"
               className={styles.secondaryButton}
               onClick={() => setNeedRefresh(false)}
             >
-              あとで
+              {t.pwaBanner.later}
             </button>
           </div>
         </div>
@@ -49,13 +51,13 @@ export function PwaStatusBanner() {
 
       {offlineReady ? (
         <div className={styles.banner} role="status">
-          <span>オフライン利用の準備が完了しました</span>
+          <span>{t.pwaBanner.offlineReady}</span>
           <button
             type="button"
             className={styles.secondaryButton}
             onClick={() => setOfflineReady(false)}
           >
-            閉じる
+            {t.pwaBanner.close}
           </button>
         </div>
       ) : null}

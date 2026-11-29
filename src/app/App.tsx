@@ -13,6 +13,8 @@ import { getDefaultDatabase } from "../storage/database";
 import { createFavoritesRepository } from "../storage/favoritesRepository";
 import { createPalettesRepository } from "../storage/palettesRepository";
 import { ThemeProvider } from "./providers/ThemeProvider";
+import { LocaleProvider } from "./providers/LocaleProvider";
+import { useLocale } from "../hooks/useLocale";
 import { AppRouter } from "./router";
 
 export interface AppProps {
@@ -22,12 +24,14 @@ export interface AppProps {
   storageError?: string | null;
 }
 
-export function App({
+function AppContent({
   repository,
   favoritesService,
   savedPalettesService,
   storageError,
 }: AppProps) {
+  const { t } = useLocale();
+
   const repositoryState = useMemo(() => {
     if (repository) {
       return { repository, error: null };
@@ -37,10 +41,10 @@ export function App({
     } catch (error) {
       return {
         repository: null,
-        error: error instanceof Error ? error.message : "和色データの読み込みに失敗しました。",
+        error: error instanceof Error ? error.message : t.app.datasetLoadErrorDefault,
       };
     }
-  }, [repository]);
+  }, [repository, t.app.datasetLoadErrorDefault]);
 
   const storageState = useMemo(() => {
     if (favoritesService !== undefined || savedPalettesService !== undefined) {
@@ -74,32 +78,41 @@ export function App({
       return {
         favoritesService: null,
         savedPalettesService: null,
-        storageError:
-          error instanceof Error
-            ? error.message
-            : "端末内ストレージ（IndexedDB）を利用できません。",
+        storageError: error instanceof Error ? error.message : t.app.storageUnavailableDefault,
       };
     }
-  }, [repositoryState.repository, favoritesService, savedPalettesService, storageError]);
+  }, [
+    repositoryState.repository,
+    favoritesService,
+    savedPalettesService,
+    storageError,
+    t.app.storageUnavailableDefault,
+  ]);
 
+  return repositoryState.repository ? (
+    <AppRouter
+      repository={repositoryState.repository}
+      favoritesService={storageState.favoritesService}
+      savedPalettesService={storageState.savedPalettesService}
+      storageError={storageState.storageError}
+    />
+  ) : (
+    <main style={{ maxWidth: 720, margin: "2rem auto", padding: "0 1rem" }}>
+      <ErrorState
+        title={t.app.datasetValidationErrorTitle}
+        message={repositoryState.error ?? t.app.unknownError}
+        showHomeLink={false}
+      />
+    </main>
+  );
+}
+
+export function App(props: AppProps) {
   return (
     <ThemeProvider>
-      {repositoryState.repository ? (
-        <AppRouter
-          repository={repositoryState.repository}
-          favoritesService={storageState.favoritesService}
-          savedPalettesService={storageState.savedPalettesService}
-          storageError={storageState.storageError}
-        />
-      ) : (
-        <main style={{ maxWidth: 720, margin: "2rem auto", padding: "0 1rem" }}>
-          <ErrorState
-            title="和色データセットの検証エラー"
-            message={repositoryState.error ?? "不明なエラーが発生しました。"}
-            showHomeLink={false}
-          />
-        </main>
-      )}
+      <LocaleProvider>
+        <AppContent {...props} />
+      </LocaleProvider>
     </ThemeProvider>
   );
 }
