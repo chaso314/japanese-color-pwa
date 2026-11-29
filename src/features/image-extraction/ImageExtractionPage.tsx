@@ -5,6 +5,9 @@ import { ColorValueDisplay } from "../../components/ColorValueDisplay";
 import type { ColorRepository } from "../../data/colorRepository";
 import { clampNormalizedRect } from "../../domain/image/imageSampler";
 import type { ImageExtractionResult, NormalizedRect } from "../../domain/image/imageTypes";
+import { useLocale } from "../../hooks/useLocale";
+import { formatColorPrimaryName, formatColorSecondaryName } from "../../i18n/colorDisplay";
+import type { MessageCatalog } from "../../i18n/messages";
 import {
   captureVideoFrameToCanvasData,
   createImageExtractionRunner,
@@ -34,22 +37,22 @@ function formatPercent(value: number): number {
   return Math.round(value * 100);
 }
 
-function getCameraErrorMessage(error: unknown): string {
+function getCameraErrorMessage(error: unknown, copy: MessageCatalog["extract"]): string {
   if (error instanceof DOMException) {
     if (error.name === "NotAllowedError" || error.name === "SecurityError") {
-      return "カメラへのアクセス権限が許可されませんでした。ブラウザ設定からカメラ許可を有効にするか、画像ファイル選択をご利用ください。";
+      return copy.cameraPermissionDenied;
     }
     if (error.name === "NotFoundError" || error.name === "DevicesNotFoundError") {
-      return "利用可能なカメラが見つかりませんでした。画像ファイル選択をご利用ください。";
+      return copy.cameraNotFound;
     }
     if (error.name === "NotReadableError") {
-      return "他のアプリがカメラを使用中です。閉じてから再度お試しください。";
+      return copy.cameraInUse;
     }
   }
   if (error instanceof Error && error.message) {
     return error.message;
   }
-  return "カメラを起動できませんでした。画像ファイル選択をご利用ください。";
+  return copy.cameraGenericError;
 }
 
 /**
@@ -60,6 +63,7 @@ export function ImageExtractionPage({
   decodeImage = decodeImageFileToCanvasData,
   createRunner = createImageExtractionRunner,
 }: ImageExtractionPageProps) {
+  const { locale, t } = useLocale();
   const [loadedImage, setLoadedImage] = useState<DecodedImagePreview | null>(null);
   const [sourceLabel, setSourceLabel] = useState<string>("");
   const [rect, setRect] = useState<NormalizedRect>(FULL_RECT);
@@ -129,7 +133,7 @@ export function ImageExtractionPage({
     setProgress({
       stage: "sampling",
       progress: 5,
-      message: "画像を解析しています…",
+      message: t.extract.analyzingProgress,
     });
 
     try {
@@ -146,17 +150,13 @@ export function ImageExtractionPage({
       setResult(extraction);
       setSelectedClusterId(extraction.clusters[0]?.id ?? null);
       if (extraction.clusters.length === 0) {
-        setStatusNotice(
-          "選択範囲に不透明なピクセルが見つかりませんでした。範囲を広げるか別の画像を選択してください。",
-        );
+        setStatusNotice(t.extract.noOpaquePixels);
       }
     } catch (error) {
       if (error instanceof ImageExtractionCancelledError) {
-        setStatusNotice(error.message);
+        setStatusNotice(locale === "en" ? t.extract.cancelledNotice : error.message);
       } else {
-        setErrorMessage(
-          error instanceof Error ? error.message : "画像から色を抽出できませんでした。",
-        );
+        setErrorMessage(error instanceof Error ? error.message : t.extract.extractErrorFallback);
       }
     } finally {
       setIsExtracting(false);
@@ -188,11 +188,9 @@ export function ImageExtractionPage({
 
     try {
       const preview = await decodeImage(file);
-      await applyLoadedPreview(preview, file.name || "選択画像");
+      await applyLoadedPreview(preview, file.name || t.extract.defaultSourceLabel);
     } catch (error) {
-      setErrorMessage(
-        error instanceof Error ? error.message : "選択された画像を読み込めませんでした。",
-      );
+      setErrorMessage(error instanceof Error ? error.message : t.extract.loadErrorFallback);
     }
   };
 
@@ -201,9 +199,7 @@ export function ImageExtractionPage({
     setErrorMessage(null);
 
     if (typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
-      setCameraError(
-        "このブラウザではライブカメラを利用できません。「端末カメラで撮影」または「画像ファイルを選ぶ」をご利用ください。",
-      );
+      setCameraError(t.extract.cameraNotSupported);
       return;
     }
 
@@ -217,25 +213,23 @@ export function ImageExtractionPage({
       setIsCameraOpen(true);
     } catch (error) {
       stopCameraStream();
-      setCameraError(getCameraErrorMessage(error));
+      setCameraError(getCameraErrorMessage(error, t.extract));
     }
   };
 
   const handleCaptureCameraFrame = async () => {
     const video = videoRef.current;
     if (!video || video.videoWidth <= 0 || video.videoHeight <= 0) {
-      setCameraError("カメラ映像の準備が完了していません。少し待ってから再度お試しください。");
+      setCameraError(t.extract.cameraNotReady);
       return;
     }
 
     try {
       const preview = captureVideoFrameToCanvasData(video);
       stopCameraStream();
-      await applyLoadedPreview(preview, "カメラ撮影フレーム");
+      await applyLoadedPreview(preview, t.extract.cameraFrameLabel);
     } catch (error) {
-      setCameraError(
-        error instanceof Error ? error.message : "カメラ映像から静止画を取得できませんでした。",
-      );
+      setCameraError(error instanceof Error ? error.message : t.extract.cameraCaptureErrorFallback);
     }
   };
 
@@ -334,26 +328,21 @@ export function ImageExtractionPage({
     <section className={styles.page} aria-labelledby="image-extract-heading">
       <header className={styles.pageHeader}>
         <h1 id="image-extract-heading" className={styles.heading}>
-          画像からの色抽出
+          {t.extract.heading}
         </h1>
-        <p className={styles.lead}>
-          写真やカメラ画像から主要な色を上位3クラスタまで抽出し、近い日本の伝統色・和色を調べます。
-        </p>
+        <p className={styles.lead}>{t.extract.lead}</p>
       </header>
 
-      <aside className={styles.privacyNotice} aria-label="プライバシーと色抽出の前提">
-        <p className={styles.privacyTitle}>端末内完結処理（サーバー送信なし）</p>
-        <p className={styles.privacyText}>
-          選択・撮影した画像はブラウザ内の Canvas と Web Worker
-          だけで解析され、外部サーバーへ送信・保存されません。光源や撮影環境により実際の染織色・物理色とは見え方が異なる場合があります。
-        </p>
+      <aside className={styles.privacyNotice} aria-label={t.extract.privacyAriaLabel}>
+        <p className={styles.privacyTitle}>{t.extract.privacyTitle}</p>
+        <p className={styles.privacyText}>{t.extract.privacyText}</p>
       </aside>
 
-      <section className={styles.card} aria-label="画像入力">
-        <h2 className={styles.sectionTitle}>1. 画像を読み込む</h2>
+      <section className={styles.card} aria-label={t.extract.inputCardAriaLabel}>
+        <h2 className={styles.sectionTitle}>{t.extract.step1Title}</h2>
         <div className={styles.inputActions}>
           <label className={`${styles.fileInputLabel} ${styles.fileInputLabelPrimary}`}>
-            <span>画像ファイルを選ぶ</span>
+            <span>{t.extract.chooseFile}</span>
             <input
               type="file"
               accept="image/*"
@@ -364,7 +353,7 @@ export function ImageExtractionPage({
           </label>
 
           <label className={styles.fileInputLabel}>
-            <span>端末カメラで撮影</span>
+            <span>{t.extract.takePhoto}</span>
             <input
               type="file"
               accept="image/*"
@@ -381,7 +370,7 @@ export function ImageExtractionPage({
             onClick={() => void handleOpenCamera()}
             disabled={isExtracting}
           >
-            ライブカメラを起動
+            {t.extract.openLiveCamera}
           </button>
         </div>
 
@@ -392,7 +381,7 @@ export function ImageExtractionPage({
         )}
 
         {isCameraOpen && (
-          <div className={styles.cameraPanel} aria-label="ライブカメラプレビュー">
+          <div className={styles.cameraPanel} aria-label={t.extract.cameraPreviewAriaLabel}>
             <video ref={videoRef} className={styles.cameraVideo} autoPlay playsInline muted />
             <div className={styles.cameraControls}>
               <button
@@ -400,10 +389,10 @@ export function ImageExtractionPage({
                 className={`${styles.button} ${styles.buttonPrimary}`}
                 onClick={() => void handleCaptureCameraFrame()}
               >
-                このフレームを取り込む
+                {t.extract.captureFrame}
               </button>
               <button type="button" className={styles.button} onClick={stopCameraStream}>
-                カメラを閉じる
+                {t.extract.closeCamera}
               </button>
             </div>
           </div>
@@ -424,9 +413,11 @@ export function ImageExtractionPage({
         {isExtracting && progress && (
           <div className={styles.progressRow} role="status" aria-live="polite">
             <div className={styles.progressHeader}>
-              <span>{progress.message}</span>
+              <span>
+                {locale === "en" ? t.extract.progressMessages[progress.stage] : progress.message}
+              </span>
               <button type="button" className={styles.button} onClick={handleCancelExtraction}>
-                抽出をキャンセル
+                {t.extract.cancelExtraction}
               </button>
             </div>
             <div className={styles.progressBarTrack} aria-hidden="true">
@@ -441,8 +432,8 @@ export function ImageExtractionPage({
 
       {loadedImage && (
         <div className={styles.workspaceGrid}>
-          <section className={styles.card} aria-label="抽出範囲の選択">
-            <h2 className={styles.sectionTitle}>2. 解析範囲を調整する（{sourceLabel}）</h2>
+          <section className={styles.card} aria-label={t.extract.rectSectionAriaLabel}>
+            <h2 className={styles.sectionTitle}>{t.extract.step2Title(sourceLabel)}</h2>
             <div className={styles.previewWrapper}>
               <div
                 ref={stageRef}
@@ -455,7 +446,7 @@ export function ImageExtractionPage({
               >
                 <img
                   src={loadedImage.previewUrl}
-                  alt={`${sourceLabel} のプレビュー`}
+                  alt={t.extract.previewAlt(sourceLabel)}
                   className={styles.previewImage}
                 />
                 <div
@@ -470,13 +461,11 @@ export function ImageExtractionPage({
                 />
               </div>
 
-              <p className={styles.lead}>
-                画像上をドラッグするか、下の数値入力で解析範囲（%）を指定できます。
-              </p>
+              <p className={styles.lead}>{t.extract.rectLead}</p>
 
               <div className={styles.rectInputsGrid}>
                 <label className={styles.rectField}>
-                  <span>X (%)</span>
+                  <span>{t.extract.rectXLabel}</span>
                   <input
                     type="number"
                     min={0}
@@ -487,7 +476,7 @@ export function ImageExtractionPage({
                   />
                 </label>
                 <label className={styles.rectField}>
-                  <span>Y (%)</span>
+                  <span>{t.extract.rectYLabel}</span>
                   <input
                     type="number"
                     min={0}
@@ -498,7 +487,7 @@ export function ImageExtractionPage({
                   />
                 </label>
                 <label className={styles.rectField}>
-                  <span>幅 (%)</span>
+                  <span>{t.extract.rectWidthLabel}</span>
                   <input
                     type="number"
                     min={1}
@@ -509,7 +498,7 @@ export function ImageExtractionPage({
                   />
                 </label>
                 <label className={styles.rectField}>
-                  <span>高さ (%)</span>
+                  <span>{t.extract.rectHeightLabel}</span>
                   <input
                     type="number"
                     min={1}
@@ -528,7 +517,7 @@ export function ImageExtractionPage({
                   disabled={isExtracting}
                   onClick={() => void runExtraction(loadedImage, rect)}
                 >
-                  この範囲から色を抽出
+                  {t.extract.extractRectButton}
                 </button>
                 <button
                   type="button"
@@ -539,27 +528,37 @@ export function ImageExtractionPage({
                     void runExtraction(loadedImage, FULL_RECT);
                   }}
                 >
-                  全範囲にリセット
+                  {t.extract.resetRectButton}
                 </button>
               </div>
             </div>
           </section>
 
-          <section className={styles.card} aria-label="抽出結果">
-            <h2 className={styles.sectionTitle}>3. 抽出された主要色（上位3クラスタ）</h2>
+          <section className={styles.card} aria-label={t.extract.resultSectionAriaLabel}>
+            <h2 className={styles.sectionTitle}>{t.extract.step3Title}</h2>
 
             {result && (
               <>
                 <p className={styles.statsList}>
                   <span>
-                    解析解像度: {loadedImage.image.width}×{loadedImage.image.height}
+                    {t.extract.resolutionLabel(loadedImage.image.width, loadedImage.image.height)}
                   </span>
-                  <span>有効サンプル: {result.validPixelCount.toLocaleString()}点</span>
-                  <span>透過除外: {result.ignoredTransparentPixelCount.toLocaleString()}点</span>
+                  <span>
+                    {t.extract.validSamplesLabel(result.validPixelCount.toLocaleString())}
+                  </span>
+                  <span>
+                    {t.extract.transparentIgnoredLabel(
+                      result.ignoredTransparentPixelCount.toLocaleString(),
+                    )}
+                  </span>
                 </p>
 
                 {result.clusters.length > 0 && (
-                  <div className={styles.clusterList} role="list" aria-label="抽出クラスタ一覧">
+                  <div
+                    className={styles.clusterList}
+                    role="list"
+                    aria-label={t.extract.clustersAriaLabel}
+                  >
                     {result.clusters.map((cluster) => {
                       const isSelected = selectedCluster?.id === cluster.id;
                       const percentage = (cluster.ratio * 100).toFixed(1);
@@ -577,17 +576,22 @@ export function ImageExtractionPage({
                           >
                             <ColorSwatch
                               hex={cluster.representativeHex}
-                              label={`抽出第${cluster.rank}位 ${cluster.representativeHex}`}
+                              label={t.extract.clusterSwatchAriaLabel(
+                                cluster.rank,
+                                cluster.representativeHex,
+                              )}
                               size="sm"
                               {...(styles.clusterSwatch ? { className: styles.clusterSwatch } : {})}
                             />
                             <div className={styles.clusterMeta}>
                               <div className={styles.clusterTitleRow}>
-                                <span>第{cluster.rank}位</span>
-                                <span className={styles.clusterRatio}>占有率 {percentage}%</span>
+                                <span>{t.extract.rankTitle(cluster.rank)}</span>
+                                <span className={styles.clusterRatio}>
+                                  {t.extract.ratioLabel(percentage)}
+                                </span>
                               </div>
                               <span className={styles.clusterSub}>
-                                代表色 {cluster.representativeHex}（クリックで近似和色を表示）
+                                {t.extract.clusterSubLabel(cluster.representativeHex)}
                               </span>
                             </div>
                           </button>
@@ -608,24 +612,22 @@ export function ImageExtractionPage({
       )}
 
       {selectedCluster && (
-        <section className={styles.card} aria-label="選択クラスタの詳細と近似和色">
+        <section className={styles.card} aria-label={t.extract.selectedClusterAriaLabel}>
           <h2 className={styles.sectionTitle}>
-            第{selectedCluster.rank}位の色詳細と近似和色（上位5件）
+            {t.extract.selectedClusterHeading(selectedCluster.rank)}
           </h2>
 
           <div className={styles.detailBlock}>
             <div className={styles.medoidRow}>
               <ColorSwatch
                 hex={selectedCluster.representativeHex}
-                label={`代表色 ${selectedCluster.representativeHex}`}
+                label={t.extract.repSwatchAriaLabel(selectedCluster.representativeHex)}
                 size="sm"
                 {...(styles.detailSwatch ? { className: styles.detailSwatch } : {})}
               />
               <div>
-                <strong>クラスタ代表色（重み付きLab中央値）</strong>
-                <div className={styles.nearestMeta}>
-                  実データ内の分布中央値から算出した代表色です（収録済み和色そのものではありません）。
-                </div>
+                <strong>{t.extract.repTitle}</strong>
+                <div className={styles.nearestMeta}>{t.extract.repNote}</div>
               </div>
             </div>
 
@@ -634,37 +636,39 @@ export function ImageExtractionPage({
             <div className={styles.medoidRow}>
               <ColorSwatch
                 hex={selectedCluster.medoidHex}
-                label={`メドイド実色 ${selectedCluster.medoidHex}`}
+                label={t.extract.medoidSwatchAriaLabel(selectedCluster.medoidHex)}
                 size="sm"
               />
               <div>
-                <strong>実ピクセル代表（メドイド）: {selectedCluster.medoidHex}</strong>
+                <strong>{t.extract.medoidTitle(selectedCluster.medoidHex)}</strong>
                 <div className={styles.nearestMeta}>
-                  RGB({selectedCluster.medoidRgb.r}, {selectedCluster.medoidRgb.g},{" "}
-                  {selectedCluster.medoidRgb.b}) — 画像内に実際に存在した代表色に最も近いピクセル
+                  {t.extract.medoidNote(
+                    selectedCluster.medoidRgb.r,
+                    selectedCluster.medoidRgb.g,
+                    selectedCluster.medoidRgb.b,
+                  )}
                 </div>
               </div>
             </div>
 
             <div>
-              <h3 className={styles.sectionTitle}>近似和色（CIEDE2000順）</h3>
+              <h3 className={styles.sectionTitle}>{t.extract.nearestHeading}</h3>
               <ul className={styles.nearestList}>
                 {nearestJapaneseColors.map((item) => {
                   const hex = item.entry.preferredValue.calculated.hex;
+                  const primaryName = formatColorPrimaryName(item.entry.color, locale);
+                  const secondaryName = formatColorSecondaryName(item.entry.color, locale);
                   return (
                     <li key={item.entry.color.id} className={styles.nearestItem}>
                       <div className={styles.nearestMain}>
-                        <ColorSwatch
-                          hex={hex}
-                          label={`${item.entry.color.name} (${hex})`}
-                          size="sm"
-                        />
+                        <ColorSwatch hex={hex} label={`${primaryName} (${hex})`} size="sm" />
                         <div>
                           <div className={styles.nearestName}>
-                            {item.entry.color.name}（{item.entry.color.reading}）
+                            <span translate="no">{primaryName}</span>
+                            {secondaryName ? `（${secondaryName}）` : ""}
                           </div>
                           <div className={styles.nearestMeta}>
-                            {hex} ・ ΔE00: {item.deltaE00.toFixed(2)}
+                            <span translate="no">{hex}</span> ・ ΔE00: {item.deltaE00.toFixed(2)}
                           </div>
                         </div>
                       </div>
@@ -674,13 +678,13 @@ export function ImageExtractionPage({
                           to={`/dictionary/${encodeURIComponent(item.entry.color.id)}`}
                           className={styles.inlineLink}
                         >
-                          辞典で見る
+                          {t.extract.viewInDictionary}
                         </Link>
                         <Link
                           to={`/harmony?base=${encodeURIComponent(item.entry.preferredValue.value.id)}`}
                           className={styles.inlineLink}
                         >
-                          この和色で配色提案
+                          {t.extract.proposeHarmony}
                         </Link>
                       </div>
                     </li>

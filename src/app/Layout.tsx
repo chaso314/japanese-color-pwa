@@ -1,35 +1,69 @@
 import { Link, NavLink, Outlet } from "react-router";
+import { LanguageToggle } from "../components/LanguageToggle";
 import { PwaStatusBanner } from "../components/PwaStatusBanner";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { useLocale } from "../hooks/useLocale";
 import styles from "./Layout.module.css";
 
-const NAV_ITEMS = [
-  { to: "/", label: "和色検索", mobileLabel: "検索", end: true },
-  { to: "/harmony", label: "配色提案", mobileLabel: "配色", end: false },
-  { to: "/palette-3d", label: "3Dパレット", mobileLabel: "3D", end: false },
-  { to: "/extract", label: "画像抽出", mobileLabel: "抽出", end: false },
-  { to: "/dictionary", label: "和色辞典", mobileLabel: "辞典", end: false },
-  { to: "/saved", label: "保存一覧", mobileLabel: "保存", end: false },
-] as const;
-
 export function Layout() {
+  const { t } = useLocale();
+
+  const navItems = [
+    {
+      to: "/",
+      label: t.layout.nav.search.label,
+      mobileLabel: t.layout.nav.search.mobileLabel,
+      end: true,
+    },
+    {
+      to: "/harmony",
+      label: t.layout.nav.harmony.label,
+      mobileLabel: t.layout.nav.harmony.mobileLabel,
+      end: false,
+    },
+    {
+      to: "/palette-3d",
+      label: t.layout.nav.palette3d.label,
+      mobileLabel: t.layout.nav.palette3d.mobileLabel,
+      end: false,
+    },
+    {
+      to: "/extract",
+      label: t.layout.nav.extract.label,
+      mobileLabel: t.layout.nav.extract.mobileLabel,
+      end: false,
+    },
+    {
+      to: "/dictionary",
+      label: t.layout.nav.dictionary.label,
+      mobileLabel: t.layout.nav.dictionary.mobileLabel,
+      end: false,
+    },
+    {
+      to: "/saved",
+      label: t.layout.nav.saved.label,
+      mobileLabel: t.layout.nav.saved.mobileLabel,
+      end: false,
+    },
+  ] as const;
+
   return (
     <div className={styles.shell}>
       <a href="#main-content" className={styles.skipLink}>
-        メインコンテンツへスキップ
+        {t.layout.skipToContent}
       </a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.brandGroup}>
             <Link to="/" className={styles.brandLink}>
-              和色パレット
+              {t.layout.brandTitle}
             </Link>
-            <span className={styles.brandTagline}>日本の伝統色・和色検索＆辞典</span>
+            <span className={styles.brandTagline}>{t.layout.brandTagline}</span>
           </div>
 
           <div className={styles.headerActions}>
-            <nav className={styles.desktopNav} aria-label="メインナビゲーション">
-              {NAV_ITEMS.map((item) => (
+            <nav className={styles.desktopNav} aria-label={t.layout.primaryNavAriaLabel}>
+              {navItems.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
@@ -42,6 +76,7 @@ export function Layout() {
                 </NavLink>
               ))}
             </nav>
+            <LanguageToggle />
             <ThemeToggle />
           </div>
         </div>
@@ -55,16 +90,12 @@ export function Layout() {
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
-          <p className={styles.footerText}>
-            ※ 表示する HEX・RGB・HSV
-            値は伝統染料・染織物などの物理色をデジタル表示用に近似した参考値です。和色データの出典およびライセンス条件（CC
-            BY-SA 4.0 帰属表示等）は各色詳細ページで確認できます。
-          </p>
+          <p className={styles.footerText}>{t.layout.footerDisclaimer}</p>
         </div>
       </footer>
 
-      <nav className={styles.mobileNav} aria-label="モバイルナビゲーション">
-        {NAV_ITEMS.map((item) => (
+      <nav className={styles.mobileNav} aria-label={t.layout.mobileNavAriaLabel}>
+        {navItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}

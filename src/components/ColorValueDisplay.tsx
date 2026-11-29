@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { formatColorValues } from "../domain/color/colorFormatter";
 import type { CalculatedColor } from "../domain/color/colorTypes";
+import { useLocale } from "../hooks/useLocale";
 import { copyText } from "../utils/clipboard";
 import styles from "./ColorValueDisplay.module.css";
 import { CopyButton } from "./CopyButton";
@@ -27,6 +28,7 @@ export function ColorValueDisplay({
   variant = "default",
   surfaceTone = "default",
 }: ColorValueDisplayProps) {
+  const { t } = useLocale();
   const formatted = formatColorValues(calculated);
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -46,11 +48,11 @@ export function ColorValueDisplay({
     }
     setFeedback(
       ok
-        ? { status: "success", key, message: `${key} ${value} をコピーしました` }
+        ? { status: "success", key, message: t.colorValueDisplay.copiedFeedback(key, value) }
         : {
             status: "error",
             key,
-            message: `${key} のコピーに失敗しました。手動で選択してコピーしてください。`,
+            message: t.colorValueDisplay.copyFailedFeedback(key),
           },
     );
     timerRef.current = window.setTimeout(() => {
@@ -71,18 +73,21 @@ export function ColorValueDisplay({
         const isCopied = feedback?.status === "success" && feedback.key === row.key;
         return (
           <div key={row.key} className={styles.row}>
-            <span className={styles.label}>{row.key}</span>
+            <span className={styles.label} translate="no">
+              {row.key}
+            </span>
             <button
               type="button"
               className={styles.valueButton}
               onClick={() => void handleCopy(row.key, row.value)}
-              aria-label={`${row.key} 値 ${row.value} をコピー`}
+              aria-label={t.colorValueDisplay.copyValueAria(row.key, row.value)}
               data-testid={`value-button-${row.key}`}
+              translate="no"
             >
               {row.value}
             </button>
             <CopyButton
-              ariaLabel={`${row.key} をコピーアイコンでコピー`}
+              ariaLabel={t.colorValueDisplay.copyIconAria(row.key)}
               copied={isCopied}
               size={variant}
               surfaceTone={surfaceTone}

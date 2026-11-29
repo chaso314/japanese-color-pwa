@@ -45,6 +45,7 @@ function entryMatchesToken(entry: ColorEntry, normalizedToken: string): boolean 
     entry.color.name,
     entry.color.reading ?? "",
     entry.color.romanizedName ?? "",
+    entry.color.englishName ?? "",
     ...entry.color.tags,
   ];
 

@@ -10,6 +10,8 @@ export interface ResolvedSavedPaletteSlot {
   colorId: string | null;
   colorValueId: string | null;
   name: string | null;
+  romanizedName?: string;
+  englishName?: string;
   hex: string | null;
   isBaseColor: boolean;
   isDeprecated: boolean;
@@ -22,6 +24,8 @@ export interface ResolvedSavedPalette {
   baseColorId: string;
   baseColorValueId: string;
   baseName: string;
+  baseRomanizedName?: string;
+  baseEnglishName?: string;
   baseHex: string;
   baseIsDeprecated: boolean;
   seed: number;
@@ -80,6 +84,12 @@ function resolvePaletteRecord(
         colorId: slot.colorId,
         colorValueId: slot.colorValueId,
         name: currentColor.name,
+        ...(currentColor.romanizedName !== undefined
+          ? { romanizedName: currentColor.romanizedName }
+          : {}),
+        ...(currentColor.englishName !== undefined
+          ? { englishName: currentColor.englishName }
+          : {}),
         hex: currentValue.calculated.hex,
         isBaseColor: slot.isBaseColor,
         isDeprecated: false,
@@ -104,6 +114,12 @@ function resolvePaletteRecord(
     baseColorId: record.baseColorId,
     baseColorValueId: record.baseColorValueId,
     baseName: baseActive ? baseColor.name : record.baseNameSnapshot,
+    ...(baseActive && baseColor.romanizedName !== undefined
+      ? { baseRomanizedName: baseColor.romanizedName }
+      : {}),
+    ...(baseActive && baseColor.englishName !== undefined
+      ? { baseEnglishName: baseColor.englishName }
+      : {}),
     baseHex: baseActive ? baseValue.calculated.hex : record.baseHexSnapshot,
     baseIsDeprecated: !baseActive,
     seed: record.seed,

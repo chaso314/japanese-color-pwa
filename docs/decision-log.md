@@ -43,6 +43,7 @@
 | D-037 | 対応ブラウザ最低基準 | Chrome / Edge / Firefox / Safari の直近2メジャー版相当かつ HTTPS（または localhost）・Service Worker・IndexedDB 対応環境を基本対象とし、カメラ/WebGL 非対応時はフォールバックUIを提供 |
 | D-038 | E2E検証とデータ品質自動検査 | `@playwright/test` によりサブパス (`/japanese-color-pwa/`) 上で検索・12色配色・クリップボードコピー・IndexedDB永続化・3Dパレット・動的生成PNG抽出（外部通信0件）・ダークモード・モバイル表示・SWオフライン再起動を自動検証 |
 | D-039 | Dataset v0.2.0 和色拡張方針 | JIS Z 8102:2001 和名147色（rev.111583927）＋Wikipedia日本語版『日本の色の一覧』（rev.108566260）・『Category:色名』個別記事・Wikipedia英語版『Traditional colors of Japan』（rev.1372240562、CC BY-SA 4.0）を精査統合し、387色・851色値（複数出典213色）へ拡張。各出典の色値は統合せず独立保持し、説明文は独自生成して本文転載を行わない |
+| D-040 | アプリ内日英バイリンガル対応（`JA / EN`）・Dataset v0.3.0 | 初期表示言語は常に日本語（`ja`）とし、`localStorage`（`"japanese-color-pwa:locale"`）で明示切替時のみ英語（`en`）を復元。Dataset v0.3.0 で全387色に `englishName` / `englishDescription` を追加し、英語モードでは `Sakurairo (桜色)` + 英語訳名を表示する一方、日本語モードの既存表記は一切変更しない。和色名および HEX / RGB / HSV 値には `translate="no"` を付与。Dependabot の `typescript`・`@types/node` メジャー更新は現行ツールチェーン整合（`typescript-eslint` / Node 24 LTS）のため `ignore` 設定とする |
 
 ## 2. 推奨設計
 

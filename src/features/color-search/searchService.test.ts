@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createColorRepository } from "../../data/colorRepository";
+import { createColorRepository, getDefaultColorRepository } from "../../data/colorRepository";
 import { createValidTestDatasetFixture } from "../../test/fixtures/colorDataset.fixture";
 import { normalizeSearchText, searchColors } from "./searchService";
 
@@ -45,5 +45,13 @@ describe("searchService", () => {
     const second = searchColors(repo, { randomSeed: 99 }).map((e) => e.color.id);
     expect(first).toEqual(second);
     expect(first).toHaveLength(2);
+  });
+
+  it("matches English color glosses across the production dataset", () => {
+    const prodRepo = getDefaultColorRepository();
+    const cherryIds = searchColors(prodRepo, { query: "cherry blossom" }).map((e) => e.color.id);
+    const indigoIds = searchColors(prodRepo, { query: "indigo" }).map((e) => e.color.id);
+    expect(cherryIds).toContain("sakurairo");
+    expect(indigoIds).toContain("aiiro");
   });
 });

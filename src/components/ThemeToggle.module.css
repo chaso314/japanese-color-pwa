@@ -17,3 +17,10 @@
 .button:hover {
   border-color: var(--color-accent);
 }
+
+@media (max-width: 479px) {
+  .button {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+  }
+}

@@ -8,6 +8,7 @@ import { createDatabase, type JapaneseColorDatabase } from "../storage/database"
 import { createFavoritesRepository } from "../storage/favoritesRepository";
 import { createPalettesRepository } from "../storage/palettesRepository";
 import { App } from "./App";
+import { LOCALE_STORAGE_KEY, LocaleProvider } from "./providers/LocaleProvider";
 import { ThemeProvider } from "./providers/ThemeProvider";
 import { AppRoutes } from "./router";
 
@@ -26,6 +27,8 @@ describe("App and Phase 2-3 UI flows", () => {
   }
 
   afterEach(async () => {
+    window.localStorage.removeItem(LOCALE_STORAGE_KEY);
+    document.documentElement.lang = "ja";
     for (const db of openDbs.splice(0)) {
       db.close();
       await db.delete();
@@ -233,5 +236,44 @@ describe("App and Phase 2-3 UI flows", () => {
       ?.getAttribute("data-hex");
     expect(changedHex).toMatch(/^#[0-9A-F]{6}$/);
     expect(changedHex).not.toBe("#F4DEDF");
+  });
+
+  it("defaults to Japanese and toggles bilingual JA / EN display and color naming", () => {
+    const { repository, favoritesService, savedPalettesService } = createIsolatedServices();
+
+    render(
+      <ThemeProvider>
+        <LocaleProvider>
+          <MemoryRouter initialEntries={["/"]}>
+            <AppRoutes
+              repository={repository}
+              favoritesService={favoritesService}
+              savedPalettesService={savedPalettesService}
+            />
+          </MemoryRouter>
+        </LocaleProvider>
+      </ThemeProvider>,
+    );
+
+    expect(document.documentElement.lang).toBe("ja");
+    expect(screen.getByRole("heading", { level: 1, name: "和色検索" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "桜色" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("language-toggle"));
+
+    expect(document.documentElement.lang).toBe("en");
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe("en");
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Japanese Color Search" }),
+    ).toBeInTheDocument();
+    const sakuraCardHeading = screen.getByRole("heading", { level: 2, name: "Sakurairo (桜色)" });
+    expect(sakuraCardHeading).toHaveAttribute("translate", "no");
+    expect(screen.getByText("Cherry blossom pink")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("language-toggle"));
+
+    expect(document.documentElement.lang).toBe("ja");
+    expect(screen.getByRole("heading", { level: 1, name: "和色検索" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "桜色" })).toBeInTheDocument();
   });
 });

@@ -1,5 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { normalizeSearchText } from "../features/color-search/searchService";
+import { useLocale } from "../hooks/useLocale";
+import { formatColorPrimaryName, formatColorSecondaryName } from "../i18n/colorDisplay";
 import styles from "./ColorPickerDropdown.module.css";
 
 export interface ColorPickerOption {
@@ -7,6 +9,7 @@ export interface ColorPickerOption {
   name: string;
   reading?: string;
   romanizedName?: string;
+  englishName?: string;
   hex: string;
   badge?: string;
 }
@@ -29,6 +32,7 @@ export function ColorPickerDropdown({
   selectedValueId,
   onSelect,
 }: ColorPickerDropdownProps) {
+  const { locale, t } = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const [filterQuery, setFilterQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -54,9 +58,13 @@ export function ColorPickerDropdown({
       if (normalized.startsWith("#")) {
         return opt.hex.toLowerCase().includes(normalized);
       }
-      return [opt.name, opt.reading ?? "", opt.romanizedName ?? "", opt.hex].some((candidate) =>
-        normalizeSearchText(candidate).includes(normalized),
-      );
+      return [
+        opt.name,
+        opt.reading ?? "",
+        opt.romanizedName ?? "",
+        opt.englishName ?? "",
+        opt.hex,
+      ].some((candidate) => normalizeSearchText(candidate).includes(normalized));
     });
   }, [options, filterQuery]);
 
@@ -155,9 +163,12 @@ export function ColorPickerDropdown({
             aria-hidden="true"
           />
           <span id={valueTextId} className={styles.triggerText}>
-            {selectedOption.name}
+            <span translate="no">{formatColorPrimaryName(selectedOption, locale)}</span>
             {selectedOption.badge ? `（${selectedOption.badge}）` : ""}
-            {selectedOption.reading ? ` / ${selectedOption.reading}` : ""}（{selectedOption.hex}）
+            {formatColorSecondaryName(selectedOption, locale)
+              ? ` / ${formatColorSecondaryName(selectedOption, locale)}`
+              : ""}
+            （<span translate="no">{selectedOption.hex}</span>）
           </span>
         </span>
         <span className={styles.caret} aria-hidden="true">
@@ -171,8 +182,8 @@ export function ColorPickerDropdown({
             ref={filterInputRef}
             type="search"
             className={styles.filterInput}
-            aria-label="基準色を絞り込む"
-            placeholder="色名・読み・#HEX で絞り込み"
+            aria-label={t.colorPicker.filterAriaLabel}
+            placeholder={t.colorPicker.filterPlaceholder}
             value={filterQuery}
             onChange={(event) => {
               setFilterQuery(event.target.value);
@@ -180,12 +191,13 @@ export function ColorPickerDropdown({
             }}
           />
           {filteredOptions.length === 0 ? (
-            <p className={styles.empty}>一致する和色がありません</p>
+            <p className={styles.empty}>{t.colorPicker.emptyText}</p>
           ) : (
             <ul id={listboxId} role="listbox" aria-labelledby={labelId} className={styles.listbox}>
               {filteredOptions.map((option, index) => {
                 const isSelected = option.valueId === selectedValueId;
                 const isActive = index === activeIndex;
+                const secondary = formatColorSecondaryName(option, locale);
                 return (
                   <li key={option.valueId} role="none">
                     <button
@@ -203,13 +215,13 @@ export function ColorPickerDropdown({
                         aria-hidden="true"
                       />
                       <span className={styles.optionName}>
-                        {option.name}
+                        <span translate="no">{formatColorPrimaryName(option, locale)}</span>
                         {option.badge ? `（${option.badge}）` : ""}
                       </span>
-                      {option.reading ? (
-                        <span className={styles.optionReading}>{option.reading}</span>
-                      ) : null}
-                      <span className={styles.optionHex}>{option.hex}</span>
+                      {secondary ? <span className={styles.optionReading}>{secondary}</span> : null}
+                      <span className={styles.optionHex} translate="no">
+                        {option.hex}
+                      </span>
                     </button>
                   </li>
                 );

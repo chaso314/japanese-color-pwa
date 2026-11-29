@@ -8,6 +8,8 @@ import type { ColorRepository, ColorValueWithSource } from "../../data/colorRepo
 import { getReadableTextColor } from "../../domain/color/colorFormatter";
 import type { FavoritesService } from "../favorites/favoritesService";
 import type { SavedPalettesService } from "../saved-palettes/savedPalettesService";
+import { useLocale } from "../../hooks/useLocale";
+import { formatColorPrimaryName, formatColorSecondaryName } from "../../i18n/colorDisplay";
 import { getDirectionLabel, getTierLabel } from "../../utils/colorLabels";
 import styles from "./HarmonyPage.module.css";
 import { generateHarmonyPalette, pickRandomBaseColorValueId } from "./harmonyService";
@@ -33,17 +35,23 @@ export function HarmonyPage({
   savedPalettesService,
   storageError = null,
 }: HarmonyPageProps) {
+  const { locale, t } = useLocale();
   const [searchParams, setSearchParams] = useSearchParams();
   const baseParam = searchParams.get("base");
   const seed = parseSeed(searchParams.get("seed"));
 
   const sortedEntries = useMemo(() => {
     return [...repository.getPublishedEntries()].sort((a, b) => {
+      if (locale === "en") {
+        const aKey = a.color.romanizedName ?? a.color.name;
+        const bKey = b.color.romanizedName ?? b.color.name;
+        return aKey.localeCompare(bKey, "en");
+      }
       const aKey = a.color.reading ?? a.color.name;
       const bKey = b.color.reading ?? b.color.name;
       return aKey.localeCompare(bKey, "ja");
     });
-  }, [repository]);
+  }, [repository, locale]);
 
   const [initialRandomBaseId] = useState<string | undefined>(() =>
     pickRandomBaseColorValueId(
@@ -113,6 +121,7 @@ export function HarmonyPage({
       ...(entry.color.romanizedName !== undefined
         ? { romanizedName: entry.color.romanizedName }
         : {}),
+      ...(entry.color.englishName !== undefined ? { englishName: entry.color.englishName } : {}),
       hex: entry.preferredValue.calculated.hex,
     }));
 
@@ -127,23 +136,19 @@ export function HarmonyPage({
             ...(altColor.romanizedName !== undefined
               ? { romanizedName: altColor.romanizedName }
               : {}),
+            ...(altColor.englishName !== undefined ? { englishName: altColor.englishName } : {}),
             hex: resolvedBaseValue.calculated.hex,
-            badge: "別解",
+            badge: t.harmony.altBadge,
           },
           ...baseOptions,
         ];
       }
     }
     return baseOptions;
-  }, [sortedEntries, isSelectedBaseAlternative, resolvedBaseValue, repository]);
+  }, [sortedEntries, isSelectedBaseAlternative, resolvedBaseValue, repository, t.harmony.altBadge]);
 
   if (!harmonyResult) {
-    return (
-      <ErrorState
-        title="配色基準となる和色が見つかりません"
-        message="収録済み和色から基準色を選び直してください。"
-      />
-    );
+    return <ErrorState title={t.harmony.notFoundTitle} message={t.harmony.notFoundMessage} />;
   }
 
   const handleBaseChange = (nextBaseValueId: string) => {
@@ -177,11 +182,15 @@ export function HarmonyPage({
     );
   };
 
-  const handleToggleFavorite = async (valueWithSource: ColorValueWithSource, colorName: string) => {
+  const handleToggleFavorite = async (
+    valueWithSource: ColorValueWithSource,
+    colorName: string,
+    displayColorName: string,
+  ) => {
     if (!favoritesService) {
       setFeedback({
         type: "error",
-        text: storageError ?? "端末内ストレージを利用できないためお気に入りを保存できません。",
+        text: storageError ?? t.harmony.storageUnavailableFav,
       });
       return;
     }
@@ -199,13 +208,13 @@ export function HarmonyPage({
       setFeedback({
         type: "ok",
         text: added
-          ? `${colorName}（${valueWithSource.calculated.hex}）をお気に入りに追加しました`
-          : `${colorName}（${valueWithSource.calculated.hex}）をお気に入りから解除しました`,
+          ? t.harmony.favAddedFeedback(displayColorName, valueWithSource.calculated.hex)
+          : t.harmony.favRemovedFeedback(displayColorName, valueWithSource.calculated.hex),
       });
     } catch (error) {
       setFeedback({
         type: "error",
-        text: error instanceof Error ? error.message : "お気に入り保存に失敗しました。",
+        text: error instanceof Error ? error.message : t.harmony.favSaveError,
       });
     }
   };
@@ -215,41 +224,56 @@ export function HarmonyPage({
     if (!savedPalettesService) {
       setFeedback({
         type: "error",
-        text: storageError ?? "端末内ストレージを利用できないため配色セットを保存できません。",
+        text: storageError ?? t.harmony.storageUnavailablePalette,
       });
       return;
     }
     try {
-      const saved = await savedPalettesService.saveHarmonyPalette(harmonyResult, paletteName);
+      const baseDisplayName = formatColorPrimaryName(harmonyResult.baseColor, locale);
+      const resolvedPaletteName =
+        locale === "en" && paletteName.trim().length === 0
+          ? t.harmony.autoPaletteName(baseDisplayName)
+          : paletteName;
+      const saved = await savedPalettesService.saveHarmonyPalette(
+        harmonyResult,
+        resolvedPaletteName,
+      );
       setPaletteName("");
       setFeedback({
         type: "ok",
-        text: `配色セット「${saved.name}」を保存しました`,
+        text: t.harmony.paletteSavedFeedback(saved.name),
       });
     } catch (error) {
       setFeedback({
         type: "error",
-        text: error instanceof Error ? error.message : "配色セットの保存に失敗しました。",
+        text: error instanceof Error ? error.message : t.harmony.paletteSaveError,
       });
     }
   };
 
   const baseIsFavorite = favoriteIds.has(harmonyResult.baseValue.value.id);
+  const basePrimaryName = formatColorPrimaryName(harmonyResult.baseColor, locale);
+  const baseReferenceNote =
+    locale === "ja"
+      ? harmonyResult.groups[0]?.referenceNote
+      : harmonyResult.raw.baseReliability === "achromatic"
+        ? t.harmony.achromaticNote
+        : harmonyResult.raw.baseReliability === "low-chroma"
+          ? t.harmony.lowChromaNote
+          : harmonyResult.groups[0]?.referenceNote;
 
   return (
     <div className={styles.page}>
       <header>
-        <h1 className={styles.heading}>和色配色提案</h1>
-        <p className={styles.lead}>
-          基準色・+120°・-120°・補色（+180°）の4系統×明度3段階（計12色）を収録済み和色のみから提案します。
-        </p>
+        <h1 className={styles.heading}>{t.harmony.heading}</h1>
+        <p className={styles.lead}>{t.harmony.lead}</p>
       </header>
 
-      <section className={styles.basePanel} aria-label="基準色設定と保存">
+      <section className={styles.basePanel} aria-label={t.harmony.basePanelAriaLabel}>
         <div className={styles.controlsGrid}>
           <div className={styles.field}>
             <span id="harmony-base-label" className={styles.label}>
-              基準色を選択
+              {t.harmony.selectBaseLabel}
             </span>
             <ColorPickerDropdown
               id="harmony-base-select"
@@ -262,20 +286,24 @@ export function HarmonyPage({
 
           <div className={styles.actionRow}>
             <button type="button" className={styles.button} onClick={handleRandomBaseColor}>
-              基準色をランダムに変更
+              {t.harmony.randomBaseButton}
             </button>
             <button type="button" className={styles.button} onClick={handleRegenerate}>
-              別の候補を再生成
+              {t.harmony.regenerateButton}
             </button>
             <button
               type="button"
               className={`${styles.button} ${styles.favButton}`}
               aria-pressed={baseIsFavorite}
               onClick={() =>
-                void handleToggleFavorite(harmonyResult.baseValue, harmonyResult.baseColor.name)
+                void handleToggleFavorite(
+                  harmonyResult.baseValue,
+                  harmonyResult.baseColor.name,
+                  basePrimaryName,
+                )
               }
             >
-              {baseIsFavorite ? "★ 基準色をお気に入り済み" : "☆ 基準色をお気に入り登録"}
+              {baseIsFavorite ? t.harmony.favoriteAddedButton : t.harmony.favoriteAddButton}
             </button>
           </div>
         </div>
@@ -283,20 +311,26 @@ export function HarmonyPage({
         <div className={styles.baseTop}>
           <ColorSwatch
             hex={harmonyResult.baseValue.calculated.hex}
-            label={`基準色 ${harmonyResult.baseColor.name}の色見本`}
+            label={t.harmony.baseSwatchAriaLabel(basePrimaryName)}
             size="lg"
           />
           <div className={styles.baseMeta}>
             <div className={styles.baseTitleRow}>
-              <h2 className={styles.baseName}>{harmonyResult.baseColor.name}</h2>
+              <h2 className={styles.baseName} translate="no">
+                {basePrimaryName}
+              </h2>
               <span className={styles.baseSub}>
                 H: {Math.round(harmonyResult.raw.baseHue)}° / C*ab:{" "}
                 {harmonyResult.raw.baseChroma.toFixed(1)}
               </span>
             </div>
             <p className={styles.baseSub}>
-              出典：{harmonyResult.baseValue.source.title}（
-              {harmonyResult.baseValue.value.role === "preferred" ? "代表値" : "別解"}）
+              {t.harmony.sourceLineLabel}
+              {harmonyResult.baseValue.source.title}（
+              {harmonyResult.baseValue.value.role === "preferred"
+                ? t.harmony.prefBadge
+                : t.harmony.altBadge}
+              ）
             </p>
             <ColorValueDisplay calculated={harmonyResult.baseValue.calculated} />
           </div>
@@ -304,7 +338,7 @@ export function HarmonyPage({
 
         <form className={styles.saveForm} onSubmit={(event) => void handleSavePalette(event)}>
           <label htmlFor="palette-name-input" className={styles.label} style={{ width: "100%" }}>
-            配色セットをローカル保存
+            {t.harmony.saveFormLabel}
           </label>
           <input
             id="palette-name-input"
@@ -312,16 +346,16 @@ export function HarmonyPage({
             className={styles.input}
             value={paletteName}
             onChange={(event) => setPaletteName(event.target.value)}
-            placeholder={`例: ${harmonyResult.baseColor.name}のプレゼン配色（空欄で自動命名）`}
+            placeholder={t.harmony.saveInputPlaceholder(basePrimaryName)}
           />
           <button type="submit" className={`${styles.button} ${styles.primaryButton}`}>
-            配色を保存
+            {t.harmony.saveButton}
           </button>
         </form>
 
-        {harmonyResult.raw.baseReliability !== "reliable" ? (
+        {harmonyResult.raw.baseReliability !== "reliable" && baseReferenceNote ? (
           <div className={styles.noticeBox} role="note">
-            {harmonyResult.groups[0]?.referenceNote}
+            {baseReferenceNote}
           </div>
         ) : null}
 
@@ -342,31 +376,41 @@ export function HarmonyPage({
         ) : null}
       </section>
 
-      <section aria-label="4系統の配色候補">
+      <section aria-label={t.harmony.groupsAriaLabel}>
         <div className={styles.groupsGrid}>
           {harmonyResult.groups.map((group) => (
             <section key={group.direction} className={styles.groupCard}>
               <header className={styles.groupHeader}>
-                <h2 className={styles.groupTitle}>{getDirectionLabel(group.direction)}</h2>
+                <h2 className={styles.groupTitle}>{getDirectionLabel(group.direction, locale)}</h2>
                 <p className={styles.groupMeta}>
                   {group.targetHue !== undefined
-                    ? `目標色相: ${Math.round(group.targetHue)}°${group.hueReferenceOnly ? "（参考）" : ""}`
-                    : "色相関係は参考（無彩色基準）"}
+                    ? t.harmony.targetHueLabel(Math.round(group.targetHue), group.hueReferenceOnly)
+                    : t.harmony.achromaticReferenceOnly}
                 </p>
               </header>
 
               <ul className={styles.slotsList}>
                 {group.slots.map((slot) => {
                   if (!slot.resolved) {
+                    const missingReasonText =
+                      locale === "ja"
+                        ? (slot.missingReason ?? t.harmony.missingFallbackReason)
+                        : t.harmony.missingCandidateReasonText(
+                            getTierLabel(slot.tier, locale),
+                            slot.targetLightness,
+                          );
                     return (
                       <li key={`${group.direction}-${slot.tier}`} className={styles.slotMissing}>
                         <div className={styles.slotHeader}>
                           <span className={styles.tierBadge}>
-                            {getTierLabel(slot.tier)}（L*目標 {slot.targetLightness}）
+                            {t.harmony.tierTargetLightness(
+                              getTierLabel(slot.tier, locale),
+                              slot.targetLightness,
+                            )}
                           </span>
-                          <span>候補不足</span>
+                          <span>{t.harmony.insufficientCandidates}</span>
                         </div>
-                        <span>{slot.missingReason ?? "該当する収録和色が見つかりません"}</span>
+                        <span>{missingReasonText}</span>
                       </li>
                     );
                   }
@@ -376,6 +420,8 @@ export function HarmonyPage({
                   const readableTextColor = getReadableTextColor(valueWithSource.calculated.rgb);
                   const cardTone = readableTextColor === "#111111" ? "light" : "dark";
                   const surfaceTone = cardTone === "light" ? "on-light" : "on-dark";
+                  const slotPrimaryName = formatColorPrimaryName(color, locale);
+                  const slotSecondaryName = formatColorSecondaryName(color, locale);
 
                   return (
                     <li
@@ -389,11 +435,13 @@ export function HarmonyPage({
                       <div className={styles.slotHeader}>
                         <div className={styles.slotHeaderLeft}>
                           <span className={styles.tierBadge}>
-                            {getTierLabel(slot.tier)}（L*{" "}
-                            {Math.round(valueWithSource.calculated.lab.l)}）
+                            {t.harmony.tierActualLightness(
+                              getTierLabel(slot.tier, locale),
+                              Math.round(valueWithSource.calculated.lab.l),
+                            )}
                           </span>
                           {candidate.isBaseColor ? (
-                            <span className={styles.baseBadge}>基準色</span>
+                            <span className={styles.baseBadge}>{t.harmony.baseBadge}</span>
                           ) : null}
                         </div>
                         {!candidate.isBaseColor ? (
@@ -402,12 +450,18 @@ export function HarmonyPage({
                             className={styles.iconFavButton}
                             aria-label={
                               isFav
-                                ? `${color.name}をお気に入りから解除`
-                                : `${color.name}をお気に入りに追加`
+                                ? t.harmony.favRemoveAria(slotPrimaryName)
+                                : t.harmony.favAddAria(slotPrimaryName)
                             }
-                            title={isFav ? "お気に入りから解除" : "お気に入りに追加"}
+                            title={isFav ? t.harmony.favRemoveTitle : t.harmony.favAddTitle}
                             aria-pressed={isFav}
-                            onClick={() => void handleToggleFavorite(valueWithSource, color.name)}
+                            onClick={() =>
+                              void handleToggleFavorite(
+                                valueWithSource,
+                                color.name,
+                                slotPrimaryName,
+                              )
+                            }
                           >
                             {isFav ? "★" : "☆"}
                           </button>
@@ -418,17 +472,18 @@ export function HarmonyPage({
                         <Link
                           to={`/dictionary/${color.id}?valueId=${encodeURIComponent(valueWithSource.value.id)}`}
                           className={styles.slotLink}
+                          translate="no"
                         >
-                          {color.name}
+                          {slotPrimaryName}
                         </Link>
-                        {color.reading ? (
-                          <span className={styles.slotReading}>{color.reading}</span>
+                        {slotSecondaryName ? (
+                          <span className={styles.slotReading}>{slotSecondaryName}</span>
                         ) : null}
                       </div>
 
                       <p className={styles.slotMetrics}>
                         {candidate.hueDistance !== undefined
-                          ? `色相差: ${candidate.hueDistance.toFixed(1)}° / `
+                          ? t.harmony.hueDistanceLabel(candidate.hueDistance.toFixed(1))
                           : ""}
                         ΔE00: {candidate.deltaE00.toFixed(1)}
                       </p>

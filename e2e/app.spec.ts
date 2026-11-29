@@ -171,6 +171,49 @@ test.describe("和色パレット E2E シナリオ", () => {
     }
   });
 
+  test("ヘッダーの JA / EN 切替で英語表示・translate=no・モバイルヘッダー幅が正しく動作する", async ({
+    page,
+  }) => {
+    await page.goto("./");
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await expect(page.getByRole("heading", { level: 1, name: "和色検索" })).toBeVisible();
+
+    await page.getByTestId("language-toggle").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Japanese Color Search" }),
+    ).toBeVisible();
+
+    // 英語検索と和色カードの英語＋ローマ字表記、translate="no" 属性の確認
+    await page.getByRole("searchbox").fill("cherry blossom");
+    const sakuraHeading = page.getByRole("heading", { level: 2, name: "Sakurairo (桜色)" });
+    await expect(sakuraHeading).toBeVisible();
+    await expect(sakuraHeading).toHaveAttribute("translate", "no");
+
+    await page
+      .getByRole("link", { name: /Sakurairo/ })
+      .first()
+      .click();
+    await expect(page.getByRole("heading", { level: 1, name: "Sakurairo (桜色)" })).toHaveAttribute(
+      "translate",
+      "no",
+    );
+    await expect(page.getByTestId("value-button-HEX")).toHaveAttribute("translate", "no");
+
+    // 390x844 モバイル画面でもヘッダーに JA / EN ＋ テーマトグルが横溢れせず収まること
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(mobileOverflow).toBe(false);
+
+    // 日本語表示に戻したとき元の和色表記に戻ること
+    await page.getByTestId("language-toggle").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await expect(page.getByRole("heading", { level: 1, name: "桜色" })).toBeVisible();
+  });
+
   test("Service Worker 登録後のオフライン再起動で主要機能が動作する", async ({ page, context }) => {
     await page.goto("./");
 

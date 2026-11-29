@@ -70,6 +70,14 @@ describe("ColorRepository (production MVP dataset integration)", () => {
       expect(entry.color.name).not.toMatch(/[[\]{}<>]/);
       expect(entry.color.reading ?? "").not.toMatch(/[[\]{}<>]/);
       expect(entry.color.description ?? "").not.toMatch(/[[\]{}<>]/);
+      expect((entry.color.englishName ?? "").trim().length).toBeGreaterThan(0);
+      expect((entry.color.englishDescription ?? "").trim().length).toBeGreaterThan(0);
+      expect(entry.color.englishName ?? "").not.toMatch(
+        /[\u3040-\u30ff\u4e00-\u9faf]|(\{\{|\}\}|\[\[|\]\]|''|<ref)/,
+      );
+      expect(entry.color.englishDescription ?? "").not.toMatch(
+        /[\u3040-\u30ff\u4e00-\u9faf]|(\{\{|\}\}|\[\[|\]\]|''|<ref)/,
+      );
 
       const { a, b } = entry.preferredValue.calculated.lab;
       if (Math.hypot(a, b) >= 12) {
