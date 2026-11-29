@@ -125,18 +125,38 @@ test.describe("和色パレット E2E シナリオ", () => {
     await page.getByLabel("高さ (%)").fill("40");
     await page.getByRole("button", { name: "この範囲から色を抽出" }).click();
 
+    await page.getByRole("button", { name: /抽出第1位 #165E83/ }).waitFor();
     await expect(page.getByRole("button", { name: /抽出第1位 #165E83/ })).toBeVisible();
     await expect(page.getByText("占有率 100.0%")).toBeVisible();
 
-    // 近似和色から辞典詳細へ遷移
+    // スクロールした状態から近似和色「辞典で見る」でページ遷移しても先頭へリセットされること
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const scrolledY = await page.evaluate(() => window.scrollY);
+    expect(scrolledY).toBeGreaterThan(0);
+
     await page.getByRole("link", { name: "辞典で見る" }).first().click();
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page).toHaveURL(/#\/dictionary\//);
+    await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("画像からの色抽出");
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
     expect(externalRequests).toEqual([]);
   });
 
-  test("ダークモード切替でスウォッチ色値が変化せず、モバイル幅で横溢れしない", async ({ page }) => {
+  test("ライト/ダークテーマ切替でボタンコントラスト・スウォッチ不変・モバイル表示を保つ", async ({
+    page,
+  }) => {
     await page.goto("./");
+
+    // ライトモードで選択済みボタン文字色が白（高コントラスト）であること
+    const redChip = page.getByRole("button", { name: "赤", exact: true });
+    await redChip.click();
+    const lightChipStyle = await redChip.evaluate((el) => {
+      const style = window.getComputedStyle(el);
+      return { color: style.color, backgroundColor: style.backgroundColor };
+    });
+    expect(lightChipStyle.backgroundColor).toBe("rgb(22, 94, 131)");
+    expect(lightChipStyle.color).toBe("rgb(255, 255, 255)");
 
     const firstSwatch = page.getByRole("img", { name: /の色見本/ }).first();
     await expect(firstSwatch).toBeVisible();
