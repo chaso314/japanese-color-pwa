@@ -102,7 +102,7 @@
 .chip[aria-pressed="true"] {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-  color: #ffffff;
+  color: var(--color-accent-contrast);
 }
 
 .toolbar {
