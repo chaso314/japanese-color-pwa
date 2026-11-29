@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getDefaultColorRepository } from "../data/colorRepository";
 import { createFavoritesService } from "../features/favorites/favoritesService";
 import { createSavedPalettesService } from "../features/saved-palettes/savedPalettesService";
@@ -233,5 +233,28 @@ describe("App and Phase 2-3 UI flows", () => {
       ?.getAttribute("data-hex");
     expect(changedHex).toMatch(/^#[0-9A-F]{6}$/);
     expect(changedHex).not.toBe("#F4DEDF");
+  });
+
+  it("resets window scroll position to top when pathname changes", () => {
+    const scrollToSpy = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    const repository = getDefaultColorRepository();
+
+    try {
+      render(
+        <ThemeProvider>
+          <MemoryRouter initialEntries={["/"]}>
+            <AppRoutes repository={repository} />
+          </MemoryRouter>
+        </ThemeProvider>,
+      );
+
+      scrollToSpy.mockClear();
+      const firstCardLink = screen.getAllByRole("link", { name: /の色見本/ })[0]!;
+      fireEvent.click(firstCardLink);
+
+      expect(scrollToSpy).toHaveBeenCalledWith(0, 0);
+    } finally {
+      scrollToSpy.mockRestore();
+    }
   });
 });
