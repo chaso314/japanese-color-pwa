@@ -1,0 +1,125 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.container[data-variant="compact"] {
+  gap: 0.35rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.container[data-variant="compact"] .row {
+  grid-template-columns: 2.15rem minmax(0, 1fr) auto;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.container[data-variant="compact"] .label {
+  font-size: 0.74rem;
+}
+
+.container[data-tone="on-light"] .label {
+  color: #111111;
+}
+
+.container[data-tone="on-dark"] .label {
+  color: #ffffff;
+}
+
+.valueButton {
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.container[data-variant="compact"] .valueButton {
+  min-height: 32px;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.container[data-tone="on-light"] .valueButton {
+  background-color: #ffffff;
+  color: #111111;
+  border-color: #c8c5bc;
+}
+
+.container[data-tone="on-dark"] .valueButton {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border-color: #4a4a4a;
+}
+
+.valueButton:hover {
+  border-color: var(--color-accent);
+}
+
+.container[data-tone="on-light"] .valueButton:hover {
+  border-color: #0f4c81;
+}
+
+.container[data-tone="on-dark"] .valueButton:hover {
+  border-color: #ffe066;
+}
+
+.feedback {
+  min-height: 1.4rem;
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-accent);
+}
+
+.container[data-variant="compact"] .feedback {
+  min-height: 0;
+  margin: 0;
+  font-size: 0.76rem;
+}
+
+.container[data-variant="compact"] .feedback[data-active="true"] {
+  margin-top: 0.15rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.container[data-tone="on-light"] .feedback[data-active="true"] {
+  background-color: #ffffff;
+  color: #0f4c81;
+  border: 1px solid #c8c5bc;
+}
+
+.container[data-tone="on-dark"] .feedback[data-active="true"] {
+  background-color: #1a1a1a;
+  color: #ffe066;
+  border: 1px solid #4a4a4a;
+}
+
+.feedbackError {
+  color: #c62828;
+}
+
+.container[data-tone="on-dark"] .feedbackError[data-active="true"] {
+  color: #ff8a80;
+}

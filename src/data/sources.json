@@ -1,0 +1,50 @@
+[
+  {
+    "id": "jis-z8102-2001",
+    "title": "JIS Z 8102:2001 物体色の色名（慣用色名・マンセル値およびsRGB参考換算値）",
+    "author": "日本産業標準調査会（JISC）／参考換算値：Wikipedia『JIS慣用色名』編集者",
+    "publisher": "日本規格協会／Wikimedia Foundation",
+    "sourceType": "standard",
+    "url": "https://ja.wikipedia.org/wiki/JIS%E6%85%A3%E7%94%A8%E8%89%B2%E5%90%8D",
+    "license": "CC BY-SA 4.0（Wikipedia掲載の参考換算値・JIS慣用色名マンセル値参照）",
+    "usageTerms": "JIS規格本来の定義はマンセル値でありHEXは表示用近似値。規格本文の転載は行わず独自記述の説明文を使用。",
+    "accessedAt": "2026-11-29",
+    "notes": "Wikipedia『JIS慣用色名』rev.111583927 の和名表（147色）を確認し参照。"
+  },
+  {
+    "id": "wikipedia-jp-colors",
+    "title": "日本の色の一覧（Wikipedia日本語版）",
+    "author": "Wikipedia contributors",
+    "publisher": "Wikimedia Foundation",
+    "sourceType": "website",
+    "url": "https://ja.wikipedia.org/wiki/%E6%97%A5%E6%9C%AC%E3%81%AE%E8%89%B2%E3%81%AE%E4%B8%80%E8%A6%A7",
+    "license": "CC BY-SA 4.0",
+    "usageTerms": "CC BY-SA 4.0（帰属表示・同一条件継承）。記事本文の転載は行わず参考色値参照と独自生成説明のみ使用。",
+    "accessedAt": "2026-11-29",
+    "notes": "Wikipedia『日本の色の一覧』rev.108566260 掲載のHEX・読みを参照。"
+  },
+  {
+    "id": "wikipedia-jp-color-articles",
+    "title": "Wikipedia日本語版 色名個別記事群（Category:色名）",
+    "author": "Wikipedia contributors",
+    "publisher": "Wikimedia Foundation",
+    "sourceType": "website",
+    "url": "https://ja.wikipedia.org/wiki/Category:%E8%89%B2%E5%90%8D",
+    "license": "CC BY-SA 4.0",
+    "usageTerms": "CC BY-SA 4.0（帰属表示・同一条件継承）。個別記事Infoboxの参考HEX値のみ参照し、各色値のnotesに元記事名・revidを記録。",
+    "accessedAt": "2026-11-29",
+    "notes": "Wikipedia『Category:色名』配下の和色個別記事Infobox（126記事）を確認し参照。"
+  },
+  {
+    "id": "wikipedia-en-traditional-colors",
+    "title": "Traditional colors of Japan（Wikipedia英語版）",
+    "author": "Wikipedia contributors",
+    "publisher": "Wikimedia Foundation",
+    "sourceType": "website",
+    "url": "https://en.wikipedia.org/wiki/Traditional_colors_of_Japan",
+    "license": "CC BY-SA 4.0",
+    "usageTerms": "CC BY-SA 4.0（帰属表示・同一条件継承）。和名・ローマ字表記・参考RGB/HEXのみ参照し、説明文は日本語で独自生成。",
+    "accessedAt": "2026-11-29",
+    "notes": "en.wikipedia『Traditional colors of Japan』rev.1372240562 掲載の伝統色表（226色値）を確認し参照。"
+  }
+]

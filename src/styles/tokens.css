@@ -1,0 +1,57 @@
+/*
+ * テーマトークン定義（ライト／ダークモード）
+ * 規約: 和色スウォッチの背景色にはテーマ用変数を適用せず、
+ *       データ原本の sRGB HEX 値を不透明な実色として直接表示すること。
+ */
+:root {
+  color-scheme: light dark;
+  --color-bg: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f2f0eb;
+  --color-text: #1c1b18;
+  --color-text-muted: #5a574f;
+  --color-border: #dedbd2;
+  --color-accent: #165e83;
+  --color-focus-ring: #0f4c81;
+  --radius-md: 10px;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #141413;
+    --color-surface: #1e1e1c;
+    --color-surface-subtle: #282724;
+    --color-text: #f2f0eb;
+    --color-text-muted: #b5b1a8;
+    --color-border: #3a3833;
+    --color-accent: #5fa8d3;
+    --color-focus-ring: #7ec8f5;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f2f0eb;
+  --color-text: #1c1b18;
+  --color-text-muted: #5a574f;
+  --color-border: #dedbd2;
+  --color-accent: #165e83;
+  --color-focus-ring: #0f4c81;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #141413;
+  --color-surface: #1e1e1c;
+  --color-surface-subtle: #282724;
+  --color-text: #f2f0eb;
+  --color-text-muted: #b5b1a8;
+  --color-border: #3a3833;
+  --color-accent: #5fa8d3;
+  --color-focus-ring: #7ec8f5;
+}

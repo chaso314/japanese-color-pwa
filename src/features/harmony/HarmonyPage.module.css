@@ -1,0 +1,377 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.lead {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.basePanel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.baseTop {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.baseMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.baseTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.baseName {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.baseSub {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.controlsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.select,
+.input {
+  min-height: 42px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.saveForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.saveForm .input {
+  flex: 1 1 220px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--color-accent);
+}
+
+.primaryButton {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.favButton[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.statusText {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-accent);
+}
+
+.errorText {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #c62828;
+}
+
+.noticeBox {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+  font-size: 0.9rem;
+}
+
+.groupsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.groupCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.groupHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.groupMeta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.slotsList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.slotCard {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.slotCard[data-tone="light"] {
+  color: #111111;
+}
+
+.slotCard[data-tone="dark"] {
+  color: #ffffff;
+}
+
+.slotCard[data-tone="light"] :focus-visible {
+  outline-color: #0f4c81;
+}
+
+.slotCard[data-tone="dark"] :focus-visible {
+  outline-color: #ffe066;
+}
+
+.slotMissing {
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 0.85rem;
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.slotHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.slotHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.tierBadge,
+.baseBadge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.slotMissing .tierBadge {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.slotCard[data-tone="light"] .tierBadge,
+.slotCard[data-tone="light"] .baseBadge {
+  background-color: #ffffff;
+  color: #111111;
+  border-color: #c8c5bc;
+}
+
+.slotCard[data-tone="dark"] .tierBadge,
+.slotCard[data-tone="dark"] .baseBadge {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border-color: #4a4a4a;
+}
+
+.slotCard[data-tone="light"] .baseBadge {
+  color: #0f4c81;
+  border-color: #0f4c81;
+}
+
+.slotCard[data-tone="dark"] .baseBadge {
+  color: #ffe066;
+  border-color: #ffe066;
+}
+
+.iconFavButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-size: 1.1rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.slotCard[data-tone="light"] .iconFavButton {
+  background-color: #ffffff;
+  color: #111111;
+  border-color: #c8c5bc;
+}
+
+.slotCard[data-tone="dark"] .iconFavButton {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border-color: #4a4a4a;
+}
+
+.slotCard[data-tone="light"] .iconFavButton[aria-pressed="true"] {
+  color: #0f4c81;
+  border-color: #0f4c81;
+}
+
+.slotCard[data-tone="dark"] .iconFavButton[aria-pressed="true"] {
+  color: #ffe066;
+  border-color: #ffe066;
+}
+
+.slotTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+}
+
+.slotLink {
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: inherit;
+}
+
+.slotLink:hover {
+  text-decoration: underline;
+}
+
+.slotReading {
+  font-size: 0.82rem;
+}
+
+.slotMetrics {
+  margin: 0;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.slotCard[data-tone="light"] .slotReading,
+.slotCard[data-tone="light"] .slotMetrics {
+  color: #262626;
+}
+
+.slotCard[data-tone="dark"] .slotReading,
+.slotCard[data-tone="dark"] .slotMetrics {
+  color: #eae8e3;
+}
+
+@media (min-width: 768px) {
+  .baseTop {
+    grid-template-columns: 220px 1fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 960px) {
+  .slotsList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

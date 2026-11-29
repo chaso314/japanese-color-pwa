@@ -1,0 +1,106 @@
+import { describe, expect, it } from "vitest";
+import { COLOR_FAMILY_KEYWORDS } from "../features/color-search/searchService";
+import { createValidTestDatasetFixture } from "../test/fixtures/colorDataset.fixture";
+import { createColorRepository, getDefaultColorRepository } from "./colorRepository";
+
+describe("ColorRepository (with isolated test fixture)", () => {
+  it("loads fixture entries, separates multiple source values, and excludes drafts from published entries", () => {
+    const repo = createColorRepository(createValidTestDatasetFixture());
+
+    expect(repo.getDatasetVersion().version).toBe("0.0.0-test");
+    expect(repo.getAllColors()).toHaveLength(3);
+
+    const published = repo.getPublishedEntries();
+    expect(published).toHaveLength(2);
+    expect(published.some((e) => e.color.id === "test-draft-color")).toBe(false);
+
+    const aiiroValues = repo.getValuesByColorId("test-aiiro");
+    expect(aiiroValues).toHaveLength(2);
+    expect(aiiroValues.map((v) => v.value.hex)).toEqual(["#2E4B71", "#165E83"]);
+
+    const single = repo.getColorValueById("test-aiiro-alt");
+    expect(single?.source.id).toBe("test-source-secondary");
+    expect(single?.calculated.hex).toBe("#165E83");
+    expect(repo.getSourceById("test-source-primary")?.sourceType).toBe("standard");
+  });
+});
+
+describe("ColorRepository (production MVP dataset integration)", () => {
+  it("passes full Zod validation, referential integrity, and source completeness", () => {
+    const repo = getDefaultColorRepository();
+    const version = repo.getDatasetVersion();
+    const published = repo.getPublishedEntries();
+    const sources = repo.getAllSources();
+
+    expect(published.length).toBeGreaterThanOrEqual(100);
+    expect(version.colorCount).toBe(repo.getAllColors().length);
+    expect(sources.length).toBeGreaterThanOrEqual(2);
+
+    const categories = new Set(published.map((e) => e.color.category));
+    expect(categories).toEqual(new Set(["traditional", "modern", "common"]));
+
+    // Every published entry has calculated D50 Lab/HSV/RGB and at least 1 preferred value
+    for (const entry of published) {
+      expect(entry.preferredValue.value.role).toBe("preferred");
+      expect(entry.preferredValue.calculated.hex).toMatch(/^#[0-9A-F]{6}$/);
+      expect(Number.isFinite(entry.preferredValue.calculated.lab.l)).toBe(true);
+      expect(entry.preferredValue.calculated.hsv.h).toBeGreaterThanOrEqual(0);
+      expect(entry.preferredValue.calculated.hsv.h).toBeLessThan(360);
+      expect(entry.preferredValue.source.accessedAt).toBeDefined();
+    }
+
+    // Multiple-source entries keep source-specific records without averaging/merging
+    const multiSourceEntries = published.filter((e) => e.allValues.length > 1);
+    expect(multiSourceEntries.length).toBeGreaterThanOrEqual(150);
+    for (const entry of multiSourceEntries) {
+      const sourceHexPairs = new Set(entry.allValues.map((v) => `${v.source.id}|${v.value.hex}`));
+      expect(sourceHexPairs.size).toBe(entry.allValues.length);
+    }
+
+    // Expanded Dataset v0.2.0 checks: 300-600 colors, clean text, 12 hue sectors, family tag coverage
+    expect(published.length).toBeGreaterThanOrEqual(300);
+    expect(published.length).toBeLessThanOrEqual(600);
+    expect(sources.length).toBeGreaterThanOrEqual(4);
+
+    const familySet = new Set<string>(COLOR_FAMILY_KEYWORDS);
+    const hueSectors = new Array<number>(12).fill(0);
+
+    for (const entry of published) {
+      expect(entry.color.tags.some((tag) => familySet.has(tag))).toBe(true);
+      expect(entry.color.name).not.toMatch(/[[\]{}<>]/);
+      expect(entry.color.reading ?? "").not.toMatch(/[[\]{}<>]/);
+      expect(entry.color.description ?? "").not.toMatch(/[[\]{}<>]/);
+
+      const { a, b } = entry.preferredValue.calculated.lab;
+      if (Math.hypot(a, b) >= 12) {
+        const sector = Math.floor(entry.preferredValue.calculated.hsv.h / 30);
+        hueSectors[sector] = (hueSectors[sector] ?? 0) + 1;
+      }
+    }
+
+    for (const count of hueSectors) {
+      expect(count).toBeGreaterThan(0);
+    }
+
+    // Data quality review: unique IDs, complete source attribution, balanced chromatic/achromatic spread
+    const colorIds = new Set(repo.getAllColors().map((c) => c.id));
+    expect(colorIds.size).toBe(repo.getAllColors().length);
+
+    for (const source of sources) {
+      expect(source.title.trim().length).toBeGreaterThan(0);
+      expect((source.author ?? "").trim().length).toBeGreaterThan(0);
+      expect((source.publisher ?? "").trim().length).toBeGreaterThan(0);
+      expect(source.url).toMatch(/^https?:\/\//);
+      expect((source.license ?? "").trim().length).toBeGreaterThan(0);
+      expect((source.usageTerms ?? "").trim().length).toBeGreaterThan(0);
+      expect(source.accessedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+
+    const lowChromaCount = published.filter((entry) => {
+      const { a, b } = entry.preferredValue.calculated.lab;
+      return Math.hypot(a, b) < 12;
+    }).length;
+    expect(lowChromaCount).toBeGreaterThanOrEqual(5);
+    expect(published.length - lowChromaCount).toBeGreaterThanOrEqual(80);
+  });
+});
