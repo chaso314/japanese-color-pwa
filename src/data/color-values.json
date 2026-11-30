@@ -8068,8 +8068,9 @@
     "role": "preferred",
     "reliability": "A",
     "originalValue": {
-      "format": "MUNSELL",
-      "value": "}"
+      "format": "HEX",
+      "value": "#A0A0A0",
+      "note": "JIS参考メタリック換算値"
     },
     "conversionNote": "JIS Z 8102 マンセル値からの sRGB 参考換算値",
     "reviewedAt": "2026-11-29"
@@ -12265,5 +12266,5045 @@
     },
     "notes": "Wikipedia英語版『Traditional colors of Japan』掲載の参考HEX値",
     "reviewedAt": "2026-11-29"
+  },
+  {
+    "id": "sakurairo-munsell-renot",
+    "colorId": "sakurairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F5DDDF",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10RP 9/2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tokiiro-munsell-renot",
+    "colorId": "tokiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F7A3B8",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7RP 7.5/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nadeshikoiro-munsell-renot",
+    "colorId": "nadeshikoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#DC86A6",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5RP 6.5/9"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "koubaiiro-munsell-renot",
+    "colorId": "koubaiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#DB8A8D",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5R 6.5/7.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "momoiro-munsell-renot",
+    "colorId": "momoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#DF888C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5R 6.5/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sangoiro-munsell-renot",
+    "colorId": "sangoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#FF8990",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5R 7/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sangoshuiro-munsell-renot",
+    "colorId": "sangoshuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#EA6A7E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1R 6/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "karakurenai-munsell-renot",
+    "colorId": "karakurenai",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E2556E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1.5R 5.5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "beniiro-munsell-renot",
+    "colorId": "beniiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#BC1543",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3R 4/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akaneiro-munsell-renot",
+    "colorId": "akaneiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#9F2038",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4R 3.5/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "enji-munsell-renot",
+    "colorId": "enji",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#AC3443",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4R 4/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "suou-munsell-renot",
+    "colorId": "suou",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#95494C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4R 4/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shuiro-munsell-renot",
+    "colorId": "shuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#EA514E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6R 5.5/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hiiro-munsell-renot",
+    "colorId": "hiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#CB2F37",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6R 4.5/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "entaniro-munsell-renot",
+    "colorId": "entaniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#CF4E40",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5R 5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tobiiro-munsell-renot",
+    "colorId": "tobiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#7C443E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5R 3.5/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "azukiiro-munsell-renot",
+    "colorId": "azukiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#935F58",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8R 4.5/4.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "bengalairo-munsell-renot",
+    "colorId": "bengalairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#883C34",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8R 3.5/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ebicha-munsell-renot",
+    "colorId": "ebicha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#6C3934",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8R 3/4.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "beniebicha-munsell-renot",
+    "colorId": "beniebicha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#6F3733",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5R 3/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tsutsujiiro-munsell-renot",
+    "colorId": "tsutsujiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#CE477C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7RP 5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "botaniro-munsell-renot",
+    "colorId": "botaniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#A62E7D",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3RP 4/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "botaniro-munsell-renot-2",
+    "colorId": "botaniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#C94797",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3RP 5/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "benimurasaki-munsell-renot",
+    "colorId": "benimurasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#D85992",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5RP 5.5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "umemurasaki-munsell-renot",
+    "colorId": "umemurasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#BB80AD",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10P 6/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ebiiro-munsell-renot",
+    "colorId": "ebiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#6A3557",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5RP 3/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ouni-munsell-renot",
+    "colorId": "ouni",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E96F42",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10R 6/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kakiiro-munsell-renot",
+    "colorId": "kakiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#DB6135",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10R 5.5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kabairo-munsell-renot",
+    "colorId": "kabairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B84927",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10R 4.5/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "rengairo-munsell-renot",
+    "colorId": "rengairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#944B38",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10R 4/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hiwadairo-munsell-renot",
+    "colorId": "hiwadairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#8A5D4F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1YR 4.3/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kuriiro-munsell-renot",
+    "colorId": "kuriiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#74493A",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2YR 3.5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "taisha-munsell-renot",
+    "colorId": "taisha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B66439",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5YR 5/8.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "rakudairo-munsell-renot",
+    "colorId": "rakudairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B47955",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4YR 5.5/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akakuchiba-munsell-renot",
+    "colorId": "akakuchiba",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#A46D46",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5YR 5/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hadairo-munsell-renot",
+    "colorId": "hadairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F0BE99",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5YR 8/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "daidaiiro-munsell-renot",
+    "colorId": "daidaiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#ED8612",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5YR 6.5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "chairo-munsell-renot",
+    "colorId": "chairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#714B34",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5YR 3.5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kogecha-munsell-renot",
+    "colorId": "kogecha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#584338",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5YR 3/2"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kourozen-munsell-renot",
+    "colorId": "kourozen",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#673D30",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1.5YR 3/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kohakuiro-munsell-renot",
+    "colorId": "kohakuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B07C44",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8YR 5.5/6.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "amairo-munsell-renot",
+    "colorId": "amairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#C2AA8B",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10YR 7/3"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kuchibairo-munsell-renot",
+    "colorId": "kuchibairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#8A765F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10YR 5/2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kuchibairo-munsell-renot-2",
+    "colorId": "kuchibairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#877764",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10YR 5/2"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "oudoiro-munsell-renot",
+    "colorId": "oudoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#BC8A3E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10YR 6/7.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tamagoiro-munsell-renot",
+    "colorId": "tamagoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F3C06E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10YR 8/7.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kogane-munsell-renot",
+    "colorId": "kogane",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E9B300",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 7.5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hachimitsuiro-munsell-renot",
+    "colorId": "hachimitsuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#D4A739",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 7/9"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ukoniro-munsell-renot",
+    "colorId": "ukoniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E9B300",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 7.5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ukoniro-munsell-renot-2",
+    "colorId": "ukoniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#ECB200",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2Y 7.5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kariyasuiro-munsell-renot",
+    "colorId": "kariyasuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#EDC361",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 8/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kariyasuiro-munsell-renot-2",
+    "colorId": "kariyasuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E7D772",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7Y 8.5/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "zougeiro-munsell-renot",
+    "colorId": "zougeiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E6D4AC",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 8.5/3"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "zougeiro-munsell-renot-2",
+    "colorId": "zougeiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#DED5C0",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 8.5/1.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "torinokoiro-munsell-renot",
+    "colorId": "torinokoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#EAD39F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 8.5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "remoniro-munsell-renot",
+    "colorId": "remoniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#FFCE26",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 8.5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kikuchinashi-munsell-renot",
+    "colorId": "kikuchinashi",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F7D403",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 8.5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "yamabukiiro-munsell-renot",
+    "colorId": "yamabukiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#DEB800",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 7.5/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "yamabukiiro-munsell-renot-2",
+    "colorId": "yamabukiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F7AD00",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10YR 7.5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nanohanairo-munsell-renot",
+    "colorId": "nanohanairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F7D403",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 8.5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tanpopoiro-munsell-renot",
+    "colorId": "tanpopoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#ECC600",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 8/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "karashiiro-munsell-renot",
+    "colorId": "karashiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#A4951F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5Y 6/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "karashiiro-munsell-renot-2",
+    "colorId": "karashiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#C9AA62",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3Y 7/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "uguisuiro-munsell-renot",
+    "colorId": "uguisuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#7A6D1E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5Y 4.5/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "uguisuiro-munsell-renot-2",
+    "colorId": "uguisuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#6E6F44",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1GY 4.5/3.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "rikyucha-munsell-renot",
+    "colorId": "rikyucha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#887948",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "miruiro-munsell-renot",
+    "colorId": "miruiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#575533",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10Y 3.5/3"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "miruiro-munsell-renot-2",
+    "colorId": "miruiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#716E4F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9.5Y 4.5/2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hiwairo-munsell-renot",
+    "colorId": "hiwairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#C0C14C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1GY 7.5/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hiwamoegi-munsell-renot",
+    "colorId": "hiwamoegi",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#ABB543",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5GY 7/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "matchairo-munsell-renot",
+    "colorId": "matchairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#777F30",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5GY 5/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "matchairo-munsell-renot-2",
+    "colorId": "matchairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#BBBF85",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2GY 7.5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "yanagiiro-munsell-renot",
+    "colorId": "yanagiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#919956",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5GY 6/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokeiro-munsell-renot",
+    "colorId": "kokeiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#5E6433",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5GY 4/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokeiro-munsell-renot-2",
+    "colorId": "kokeiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#777E3F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5GY 5/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "wakakusairo-munsell-renot",
+    "colorId": "wakakusairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#A7B717",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3GY 7/10"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "moegi-munsell-renot",
+    "colorId": "moegi",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#94AB29",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4GY 6.5/9"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "matsubairo-munsell-renot",
+    "colorId": "matsubairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#688158",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5GY 5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kimidori-munsell-renot",
+    "colorId": "kimidori",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B7C400",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5GY 7.5/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tokiwairo-munsell-renot",
+    "colorId": "tokiwairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#1D7C50",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3G 4.5/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "chitosemidori-munsell-renot",
+    "colorId": "chitosemidori",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#426854",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4G 4/3.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "midori-munsell-renot",
+    "colorId": "midori",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#007249",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5G 4/9"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "midori-munsell-renot-2",
+    "colorId": "midori",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#2FB76E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5G 6.5/10"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "wakatakeiro-munsell-renot",
+    "colorId": "wakatakeiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#38A67E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6G 6/7.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "seijiiro-munsell-renot",
+    "colorId": "seijiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#75AC96",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5G 6.5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "byakuroku-munsell-renot",
+    "colorId": "byakuroku",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B0CFC4",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10G 8/2"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "byakuroku-munsell-renot-2",
+    "colorId": "byakuroku",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#BDDEC4",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5G 8.5/2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "fukagawanezu-munsell-renot",
+    "colorId": "fukagawanezu",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#466757",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5G 4/3"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "asagiiro-munsell-renot",
+    "colorId": "asagiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#00889E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5B 5/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shinbashiiro-munsell-renot",
+    "colorId": "shinbashiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#5BACB8",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5B 6.5/5.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aotakeiro-munsell-renot",
+    "colorId": "aotakeiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#71AC9E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5BG 6.5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tetsuiro-munsell-renot",
+    "colorId": "tetsuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#27413D",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5BG 2.5/2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "mizuasagi-munsell-renot",
+    "colorId": "mizuasagi",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#729A9F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1.5B 6/3"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kamenozoki-munsell-renot",
+    "colorId": "kamenozoki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#83B6C1",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4.5B 7/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nandoiro-munsell-renot",
+    "colorId": "nandoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#006981",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5B 4/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nandoiro-munsell-renot-2",
+    "colorId": "nandoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#006A7F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4B 4/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "mizuiro-munsell-renot",
+    "colorId": "mizuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#9FD0DE",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6B 8/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "wasurenagusairo-munsell-renot",
+    "colorId": "wasurenagusairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#8AC3D8",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5B 7.5/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "wasurenagusairo-munsell-renot-2",
+    "colorId": "wasurenagusairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#8BB1D5",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3PB 7/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sorairo-munsell-renot",
+    "colorId": "sorairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#8AC3DD",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9B 7.5/5.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aiiro-munsell-renot",
+    "colorId": "aiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#244B6A",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2PB 3/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "koiai-munsell-renot",
+    "colorId": "koiai",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#063F64",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5PB 2.5/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "koiai-munsell-renot-2",
+    "colorId": "koiai",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#1D3347",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2PB 2/3.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hanadairo-munsell-renot",
+    "colorId": "hanadairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#2C6492",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3PB 4/7.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tsuyukusairo-munsell-renot",
+    "colorId": "tsuyukusairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#037FC4",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3PB 5/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "konjou-munsell-renot",
+    "colorId": "konjou",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#374864",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5PB 3/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ruriiro-munsell-renot",
+    "colorId": "ruriiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#20519D",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6PB 3.5/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "gunjouiro-munsell-renot",
+    "colorId": "gunjouiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#3F4C9C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5PB 3.5/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "koniro-munsell-renot",
+    "colorId": "koniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#2C2F4B",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5PB 2/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "koniro-munsell-renot-2",
+    "colorId": "koniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#303B58",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6PB 2.5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "konkikyou-munsell-renot",
+    "colorId": "konkikyou",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#252B63",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5PB 2/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tetsukon-munsell-renot",
+    "colorId": "tetsukon",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#242535",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5PB 1.5/2"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kikyoiro-munsell-renot",
+    "colorId": "kikyoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#4D5BA2",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5PB 4/10"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kikyoiro-munsell-renot-2",
+    "colorId": "kikyoiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#5144A5",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9PB 3.5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sumireiro-munsell-renot",
+    "colorId": "sumireiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#63559E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10PB 4/10"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sumireiro-munsell-renot-2",
+    "colorId": "sumireiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#744E9D",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5P 4/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "fujiiro-munsell-renot",
+    "colorId": "fujiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B5A7D1",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5P 7/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "fujiiro-munsell-renot-2",
+    "colorId": "fujiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#9F9BCA",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10PB 6.5/6.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "edomurasaki-munsell-renot",
+    "colorId": "edomurasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#7C4C92",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5P 4/10"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "edomurasaki-munsell-renot-2",
+    "colorId": "edomurasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#63487C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3P 3.5/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ayameiro-munsell-renot",
+    "colorId": "ayameiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#874497",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6P 4/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ayameiro-munsell-renot-2",
+    "colorId": "ayameiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#C57AB4",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10P 6/10"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "murasaki-munsell-renot",
+    "colorId": "murasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#86488A",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5P 4/10"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "murasaki-munsell-renot-2",
+    "colorId": "murasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#A85DAC",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5P 5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shikon-munsell-renot",
+    "colorId": "shikon",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#4F3152",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5P 2.5/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shikon-munsell-renot-2",
+    "colorId": "shikon",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#412842",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8P 2/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kodaimurasaki-munsell-renot",
+    "colorId": "kodaimurasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#824E79",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10P 4/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kodaimurasaki-munsell-renot-2",
+    "colorId": "kodaimurasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#78537B",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5P 4/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nasukon-munsell-renot",
+    "colorId": "nasukon",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#613A5B",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10P 3/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nasukon-munsell-renot-2",
+    "colorId": "nasukon",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#473649",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5P 2.5/2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shiro-munsell-renot",
+    "colorId": "shiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F1F1F1",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 9.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "gofuniro-munsell-renot",
+    "colorId": "gofuniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#EBEBEB",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 9.3"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "gofuniro-munsell-renot-2",
+    "colorId": "gofuniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#ECE8E1",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 9.2/0.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kinariiro-munsell-renot",
+    "colorId": "kinariiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#EDE3BD",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 9/2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kinariiro-munsell-renot-2",
+    "colorId": "kinariiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#EBE2D5",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10YR 9/1"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "unohanairo-munsell-renot",
+    "colorId": "unohanairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E3E4D3",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5GY 9/1"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ginnezu-munsell-renot",
+    "colorId": "ginnezu",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#ADADAD",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nibiiro-munsell-renot",
+    "colorId": "nibiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#868686",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 5.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "rikyunezu-munsell-renot",
+    "colorId": "rikyunezu",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#868780",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5GY 5.5/0.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "rikyunezu-munsell-renot-2",
+    "colorId": "rikyunezu",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#727C75",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5G 5/1"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nezumiiro-munsell-renot",
+    "colorId": "nezumiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#797979",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nezumiiro-munsell-renot-2",
+    "colorId": "nezumiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#868686",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 5.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sumiiro-munsell-renot",
+    "colorId": "sumiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#3C3C3C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sumiiro-munsell-renot-2",
+    "colorId": "sumiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#313131",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 2"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "keshizumiiro-munsell-renot",
+    "colorId": "keshizumiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#3C3C3C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tetsuguro-munsell-renot",
+    "colorId": "tetsuguro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#262626",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 1.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kuro-munsell-renot",
+    "colorId": "kuro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#262626",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 1.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shikkoku-munsell-renot",
+    "colorId": "shikkoku",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#1C1C1C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 1"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "barairo-munsell-renot",
+    "colorId": "barairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#D34566",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1R 5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "beniaka-munsell-renot",
+    "colorId": "beniaka",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B62342",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3.5R 4/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aka-munsell-renot",
+    "colorId": "aka",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#BC1933",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5R 4/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "benikabairo-munsell-renot",
+    "colorId": "benikabairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#9E4340",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6R 4/8.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "benihi-munsell-renot",
+    "colorId": "benihi",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E95247",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6.8R 5.5/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kinaka-munsell-renot",
+    "colorId": "kinaka",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E65631",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9R 5.5/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akacha-munsell-renot",
+    "colorId": "akacha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#903629",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9R 3.5/8.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akasabiiro-munsell-renot",
+    "colorId": "akasabiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#903629",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9R 3.5/8.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akadaidai-munsell-renot",
+    "colorId": "akadaidai",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E45922",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10R 5.5/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nikkeiiro-munsell-renot",
+    "colorId": "nikkeiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B77662",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10R 5.5/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sabiiro-munsell-renot",
+    "colorId": "sabiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#653D36",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10R 3/3.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kiaka-munsell-renot",
+    "colorId": "kiaka",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#D76510",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5YR 5.5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kicha-munsell-renot",
+    "colorId": "kicha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B5652D",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4YR 5/9"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "haicha-munsell-renot",
+    "colorId": "haicha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#856654",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5YR 4.5/3"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "koujiiro-munsell-renot",
+    "colorId": "koujiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F9A963",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5.5YR 7.5/9"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "anzuiro-munsell-renot",
+    "colorId": "anzuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#DAA274",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6YR 7/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "mikaniro-munsell-renot",
+    "colorId": "mikaniro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#E98900",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6YR 6.5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kasshoku-munsell-renot",
+    "colorId": "kasshoku",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#6E3A09",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6YR 3/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tsuchiiro-munsell-renot",
+    "colorId": "tsuchiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#A56E34",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5YR 5/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "komugiiro-munsell-renot",
+    "colorId": "komugiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#D6A46E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8YR 7/6"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kincha-munsell-renot",
+    "colorId": "kincha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#B87906",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9YR 5.5/10"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "himawariiro-munsell-renot",
+    "colorId": "himawariiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#FEBE00",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2Y 8/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sunairo-munsell-renot",
+    "colorId": "sunairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#C6BAA0",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5Y 7.5/2"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kiiro-munsell-renot",
+    "colorId": "kiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#ECC600",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 8/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "uguisucha-munsell-renot",
+    "colorId": "uguisucha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#6D5F37",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 4/3.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "chuuki-munsell-renot",
+    "colorId": "chuuki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#F6D42F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 8.5/11"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kihadairo-munsell-renot",
+    "colorId": "kihadairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#D5CC56",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9Y 8/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kusairo-munsell-renot",
+    "colorId": "kusairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#6F8045",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5GY 5/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "wakabairo-munsell-renot",
+    "colorId": "wakabairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#A8C48B",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7GY 7.5/4.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "rokushouiro-munsell-renot",
+    "colorId": "rokushouiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#56836A",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4G 5/4"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "fukamidori-munsell-renot",
+    "colorId": "fukamidori",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#005438",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5G 3/7"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "moegiiro-munsell-renot",
+    "colorId": "moegiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#11523C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5.5G 3/5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aomidori-munsell-renot",
+    "colorId": "aomidori",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#009297",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5BG 5/12"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sabiasagi-munsell-renot",
+    "colorId": "sabiasagi",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#658D91",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10BG 5.5/3"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "byakugun-munsell-renot",
+    "colorId": "byakugun",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#7AB7C1",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3B 7/4.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ainezu-munsell-renot",
+    "colorId": "ainezu",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#58707B",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7.5B 4.5/2.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ao-munsell-renot",
+    "colorId": "ao",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#006DBA",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10B 4/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB（sRGB色域外クリップ）",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "rurikon-munsell-renot",
+    "colorId": "rurikon",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#28467E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6PB 3/8"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kakitsubatairo-munsell-renot",
+    "colorId": "kakitsubatairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#465CA3",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7PB 4/10"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kachiiro-munsell-renot",
+    "colorId": "kachiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#363B51",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7PB 2.5/3"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "fujinando-munsell-renot",
+    "colorId": "fujinando",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#69679E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9PB 4.5/7.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "konai-munsell-renot",
+    "colorId": "konai",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#3C3176",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9PB 2.5/9.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "fujimurasaki-munsell-renot",
+    "colorId": "fujimurasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#968BCC",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "0.5P 6/9"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aomurasaki-munsell-renot",
+    "colorId": "aomurasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#7B46AB",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5P 4/14"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hatobairo-munsell-renot",
+    "colorId": "hatobairo",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#665B76",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5P 4/3.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shoubuiro-munsell-renot",
+    "colorId": "shoubuiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#665B76",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5P 4/3.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akamurasaki-munsell-renot",
+    "colorId": "akamurasaki",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#D85992",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5RP 5.5/13"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "chanezu-munsell-renot",
+    "colorId": "chanezu",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#9D918B",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5YR 6/1"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "namariiro-munsell-renot",
+    "colorId": "namariiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#757A80",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5PB 5/1"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "haiiro-munsell-renot",
+    "colorId": "haiiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#797979",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "N 5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "susutakeiro-munsell-renot",
+    "colorId": "susutakeiro",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#5F5145",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9.5YR 3.5/1.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kurocha-munsell-renot",
+    "colorId": "kurocha",
+    "sourceId": "jis-z8102-2001-munsell-renotation",
+    "hex": "#3D2D2A",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2.5YR 2/1.5"
+    },
+    "conversionNote": "OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "JIS Z 8102 記載のマンセル記号に対する測色標準テーブル独自換算値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kuro-wd-1",
+    "colorId": "kuro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#000000",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#000000",
+      "note": "Wikidata Q23445"
+    },
+    "notes": "Wikidata Q23445（黒 / black、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kuro-wd-2",
+    "colorId": "kuro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#201010",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#201010",
+      "note": "Wikidata Q17244465"
+    },
+    "notes": "Wikidata Q17244465（黒 / black、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sumireiro-wd-1",
+    "colorId": "sumireiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#7F00FF",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#7F00FF",
+      "note": "Wikidata Q428124"
+    },
+    "notes": "Wikidata Q428124（菫色 / violet、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kuro-wd-3",
+    "colorId": "kuro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#2A2A2A",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#2A2A2A",
+      "note": "Wikidata Q11677908"
+    },
+    "notes": "Wikidata Q11677908（黒、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aomidori-wd-1",
+    "colorId": "aomidori",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#009C8C",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#009C8C",
+      "note": "Wikidata Q646964"
+    },
+    "notes": "Wikidata Q646964（青緑 / blue-green、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aomidori-wd-2",
+    "colorId": "aomidori",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#0D98BA",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#0D98BA",
+      "note": "Wikidata Q646964"
+    },
+    "notes": "Wikidata Q646964（青緑 / blue-green、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aomidori-wd-3",
+    "colorId": "aomidori",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#80FFCE",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#80FFCE",
+      "note": "Wikidata Q646964"
+    },
+    "notes": "Wikidata Q646964（青緑 / blue-green、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kamonohairo-wd-1",
+    "colorId": "kamonohairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#008080",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#008080",
+      "note": "Wikidata Q1078214"
+    },
+    "notes": "Wikidata Q1078214（鴨の羽色 / teal、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "chairo-wd-1",
+    "colorId": "chairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#964B00",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#964B00",
+      "note": "Wikidata Q47071"
+    },
+    "notes": "Wikidata Q47071（茶色 / brown、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "chairo-wd-2",
+    "colorId": "chairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#800000",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#800000",
+      "note": "Wikidata Q17122705"
+    },
+    "notes": "Wikidata Q17122705（茶色 / brown、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "haiiro-wd-1",
+    "colorId": "haiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#808080",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#808080",
+      "note": "Wikidata Q42519"
+    },
+    "notes": "Wikidata Q42519（灰色 / grey、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kiiro-wd-1",
+    "colorId": "kiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FFFF00",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FFFF00",
+      "note": "Wikidata Q27777837"
+    },
+    "notes": "Wikidata Q27777837（黄色 / yellow、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "murasaki-wd-1",
+    "colorId": "murasaki",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#AD5AFF",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#AD5AFF",
+      "note": "Wikidata Q27839441"
+    },
+    "notes": "Wikidata Q27839441（紫 / purple、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "haiiro-wd-2",
+    "colorId": "haiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#707070",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#707070",
+      "note": "Wikidata Q17245659"
+    },
+    "notes": "Wikidata Q17245659（灰色 / gray、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aiiro-wd-1",
+    "colorId": "aiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#4B0082",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#4B0082",
+      "note": "Wikidata Q5967009"
+    },
+    "notes": "Wikidata Q5967009（藍色 / indigo、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "murasaki-wd-2",
+    "colorId": "murasaki",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#800080",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#800080",
+      "note": "Wikidata Q3257809"
+    },
+    "notes": "Wikidata Q3257809（紫 / purple、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aomidori-wd-4",
+    "colorId": "aomidori",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#608070",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#608070",
+      "note": "Wikidata Q3375649"
+    },
+    "notes": "Wikidata Q3375649（青緑 / blue-green、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shiro-wd-1",
+    "colorId": "shiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FFFFFF",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FFFFFF",
+      "note": "Wikidata Q23444"
+    },
+    "notes": "Wikidata Q23444（白 / white、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "giniro-wd-1",
+    "colorId": "giniro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#C0C0C0",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#C0C0C0",
+      "note": "Wikidata Q317802"
+    },
+    "notes": "Wikidata Q317802（銀色 / silver、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kiniro-wd-1",
+    "colorId": "kiniro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FFD700",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FFD700",
+      "note": "Wikidata Q112259529"
+    },
+    "notes": "Wikidata Q112259529（金色 / gold、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kuriiro-wd-1",
+    "colorId": "kuriiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#5A391C",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#5A391C",
+      "note": "Wikidata Q17122740"
+    },
+    "notes": "Wikidata Q17122740（くり色 / hazel、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "oukanshoku-wd-1",
+    "colorId": "oukanshoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#CA6A1F",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#CA6A1F",
+      "note": "Wikidata Q11677710"
+    },
+    "notes": "Wikidata Q11677710（黄かん色、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ao-wd-1",
+    "colorId": "ao",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#608090",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#608090",
+      "note": "Wikidata Q17122834"
+    },
+    "notes": "Wikidata Q17122834（青 / blue、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "remoniro-wd-1",
+    "colorId": "remoniro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FFF700",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FFF700",
+      "note": "Wikidata Q2720565"
+    },
+    "notes": "Wikidata Q2720565（檸檬色 / lemon、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "oudoiro-wd-1",
+    "colorId": "oudoiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#CC7722",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#CC7722",
+      "note": "Wikidata Q194191"
+    },
+    "notes": "Wikidata Q194191（黄土色 / ochre、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "edomurasaki-wd-1",
+    "colorId": "edomurasaki",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#745399",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#745399",
+      "note": "Wikidata Q97379214"
+    },
+    "notes": "Wikidata Q97379214（江戸紫 / Edo purple、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "barairo-wd-1",
+    "colorId": "barairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FF007F",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FF007F",
+      "note": "Wikidata Q533047"
+    },
+    "notes": "Wikidata Q533047（薔薇色 / rose、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "komugiiro-wd-1",
+    "colorId": "komugiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#F5DEB3",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#F5DEB3",
+      "note": "Wikidata Q958363"
+    },
+    "notes": "Wikidata Q958363（小麦色 / wheat、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kohakuiro-wd-1",
+    "colorId": "kohakuiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FFBF00",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FFBF00",
+      "note": "Wikidata Q679355"
+    },
+    "notes": "Wikidata Q679355（琥珀色 / amber、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hisuiiro-wd-1",
+    "colorId": "hisuiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#3F9877",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#3F9877",
+      "note": "Wikidata Q3160411"
+    },
+    "notes": "Wikidata Q3160411（翡翠色 / light jade、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hisuiiro-wd-2",
+    "colorId": "hisuiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#87E990",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#87E990",
+      "note": "Wikidata Q3160411"
+    },
+    "notes": "Wikidata Q3160411（翡翠色 / light jade、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "karashiiro-wd-1",
+    "colorId": "karashiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FFDB58",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FFDB58",
+      "note": "Wikidata Q1169566"
+    },
+    "notes": "Wikidata Q1169566（芥子色 / mustard、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sabiiro-wd-1",
+    "colorId": "sabiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#B7410E",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#B7410E",
+      "note": "Wikidata Q543923"
+    },
+    "notes": "Wikidata Q543923（さび色 / rust、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "toumorokoshiiro-wd-1",
+    "colorId": "toumorokoshiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FBEC5D",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FBEC5D",
+      "note": "Wikidata Q3843568"
+    },
+    "notes": "Wikidata Q3843568（玉蜀黍色 / maize、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kinariiro-wd-1",
+    "colorId": "kinariiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#CDB891",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#CDB891",
+      "note": "Wikidata Q1970335"
+    },
+    "notes": "Wikidata Q1970335（生成色 / ecru、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nasukon-wd-1",
+    "colorId": "nasukon",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#614051",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#614051",
+      "note": "Wikidata Q1403218"
+    },
+    "notes": "Wikidata Q1403218（茄子紺 / eggplant、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "enji-wd-1",
+    "colorId": "enji",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#AE3846",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#AE3846",
+      "note": "Wikidata Q11261134"
+    },
+    "notes": "Wikidata Q11261134（えんじ色 / enji、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sangoiro-wd-1",
+    "colorId": "sangoiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FF7F50",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FF7F50",
+      "note": "Wikidata Q2411228"
+    },
+    "notes": "Wikidata Q2411228（珊瑚色 / coral、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "fujiiro-wd-1",
+    "colorId": "fujiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#AFB4DB",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#AFB4DB",
+      "note": "Wikidata Q13417144"
+    },
+    "notes": "Wikidata Q13417144（藤色 / wisteria、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sumiiro-wd-1",
+    "colorId": "sumiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#343434",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#343434",
+      "note": "Wikidata Q11429442"
+    },
+    "notes": "Wikidata Q11429442（墨色 / sumi-iro、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sangoiro-wd-2",
+    "colorId": "sangoiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FF4040",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FF4040",
+      "note": "Wikidata Q2411228"
+    },
+    "notes": "Wikidata Q2411228（珊瑚色 / coral、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "rakudairo-wd-1",
+    "colorId": "rakudairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#C19A6B",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#C19A6B",
+      "note": "Wikidata Q17082553"
+    },
+    "notes": "Wikidata Q17082553（駱駝色 / camel、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hanadairo-wd-1",
+    "colorId": "hanadairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#267CA7",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#267CA7",
+      "note": "Wikidata Q30950539"
+    },
+    "notes": "Wikidata Q30950539（縹 / Hanada、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aijiro-wd-1",
+    "colorId": "aijiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#EBF6F7",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#EBF6F7",
+      "note": "Wikidata Q11622600"
+    },
+    "notes": "Wikidata Q11622600（藍白 / indigo white、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "moegi-wd-1",
+    "colorId": "moegi",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#A9D159",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#A9D159",
+      "note": "Wikidata Q11620271"
+    },
+    "notes": "Wikidata Q11620271（萌黄 / moegi、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "koniro-wd-1",
+    "colorId": "koniro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#233B6C",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#233B6C",
+      "note": "Wikidata Q11606233"
+    },
+    "notes": "Wikidata Q11606233（紺色 / dark blue、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sakurairo-wd-1",
+    "colorId": "sakurairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FEEEED",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FEEEED",
+      "note": "Wikidata Q11538188"
+    },
+    "notes": "Wikidata Q11538188（桜色 / cherry blossom pink、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kuchinashiiro-wd-1",
+    "colorId": "kuchinashiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FFD768",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FFD768",
+      "note": "Wikidata Q11538718"
+    },
+    "notes": "Wikidata Q11538718（梔子色 / color of safflower、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "neriiro-wd-1",
+    "colorId": "neriiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#EDE4CD",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#EDE4CD",
+      "note": "Wikidata Q55148403"
+    },
+    "notes": "Wikidata Q55148403（練色 / natural silk color、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shinbashiiro-wd-1",
+    "colorId": "shinbashiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#59B9C6",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#59B9C6",
+      "note": "Wikidata Q11502631"
+    },
+    "notes": "Wikidata Q11502631（新橋色 / Shinbashi colour、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ukoniro-wd-1",
+    "colorId": "ukoniro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FABF14",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FABF14",
+      "note": "Wikidata Q11673366"
+    },
+    "notes": "Wikidata Q11673366（鬱金色 / ukon、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hiwairo-wd-1",
+    "colorId": "hiwairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#CBC547",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#CBC547",
+      "note": "Wikidata Q11676208"
+    },
+    "notes": "Wikidata Q11676208（鶸色 / Hiwa-iro、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kyoumurasaki-wd-1",
+    "colorId": "kyoumurasaki",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#772F6D",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#772F6D",
+      "note": "Wikidata Q11374716"
+    },
+    "notes": "Wikidata Q11374716（京紫 / Kyō purple、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akebonoiro-wd-1",
+    "colorId": "akebonoiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#F19072",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#F19072",
+      "note": "Wikidata Q11515057"
+    },
+    "notes": "Wikidata Q11515057（曙色、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "hiwadairo-wd-1",
+    "colorId": "hiwadairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#8A604F",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#8A604F",
+      "note": "Wikidata Q11538290"
+    },
+    "notes": "Wikidata Q11538290（檜皮色、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "suou-wd-1",
+    "colorId": "suou",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#973C3F",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#973C3F",
+      "note": "Wikidata Q11625224"
+    },
+    "notes": "Wikidata Q11625224（蘇芳色、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "wakameiro-wd-1",
+    "colorId": "wakameiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#E0EBAF",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#E0EBAF",
+      "note": "Wikidata Q18459573"
+    },
+    "notes": "Wikidata Q18459573（若芽色 / young shoot color、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "momoiro-wd-1",
+    "colorId": "momoiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FFE5B4",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FFE5B4",
+      "note": "Wikidata Q5148721"
+    },
+    "notes": "Wikidata Q5148721（桃色 / peach、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "gunjouiro-wd-1",
+    "colorId": "gunjouiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#120A8F",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#120A8F",
+      "note": "Wikidata Q17990717"
+    },
+    "notes": "Wikidata Q17990717（群青色 / ultramarine、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kakiiro-wd-1",
+    "colorId": "kakiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#EC5800",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#EC5800",
+      "note": "Wikidata Q11535061"
+    },
+    "notes": "Wikidata Q11535061（柿色 / persimmon、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "seijiiro-wd-1",
+    "colorId": "seijiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#ACE1AF",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#ACE1AF",
+      "note": "Wikidata Q2541418"
+    },
+    "notes": "Wikidata Q2541418（青磁色 / celadon、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "ameiro-wd-1",
+    "colorId": "ameiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#996515",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#996515",
+      "note": "Wikidata Q69362239"
+    },
+    "notes": "Wikidata Q69362239（飴色 / golden brown、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokeiro-wd-1",
+    "colorId": "kokeiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#ADDFAD",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#ADDFAD",
+      "note": "Wikidata Q97376612"
+    },
+    "notes": "Wikidata Q97376612（苔色 / moss green、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokuboushoku-wd-1",
+    "colorId": "kokuboushoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#7B6C3E",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#7B6C3E",
+      "note": "Wikidata Q11422277"
+    },
+    "notes": "Wikidata Q11422277（国防色 / Kokuboushoku、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "chitosemidori-wd-1",
+    "colorId": "chitosemidori",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#316745",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#316745",
+      "note": "Wikidata Q97376472"
+    },
+    "notes": "Wikidata Q97376472（千歳緑、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sorairo-wd-1",
+    "colorId": "sorairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#B2FFFF",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#B2FFFF",
+      "note": "Wikidata Q373160"
+    },
+    "notes": "Wikidata Q373160（空色 / sky blue、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kanariairo-wd-1",
+    "colorId": "kanariairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FFEF00",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FFEF00",
+      "note": "Wikidata Q109437866"
+    },
+    "notes": "Wikidata Q109437866（金糸雀色 / process yellow、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kodaimurasaki-wd-1",
+    "colorId": "kodaimurasaki",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#8C6589",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#8C6589",
+      "note": "Wikidata Q97377848"
+    },
+    "notes": "Wikidata Q97377848（古代紫 / ancient purple、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sorairo-wd-2",
+    "colorId": "sorairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#77B5FE",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#77B5FE",
+      "note": "Wikidata Q373160"
+    },
+    "notes": "Wikidata Q373160（空色 / sky blue、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "torinokoiro-wd-1",
+    "colorId": "torinokoiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#F0EAD6",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#F0EAD6",
+      "note": "Wikidata Q5347944"
+    },
+    "notes": "Wikidata Q5347944（鳥の子色 / eggshell、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "sorairo-wd-3",
+    "colorId": "sorairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#007FFF",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#007FFF",
+      "note": "Wikidata Q373160"
+    },
+    "notes": "Wikidata Q373160（空色 / sky blue、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "asaginezu-wd-1",
+    "colorId": "asaginezu",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#94A8B0",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#94A8B0",
+      "note": "Wikidata Q87647352"
+    },
+    "notes": "Wikidata Q87647352（浅葱鼠、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "rengairo-wd-1",
+    "colorId": "rengairo",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#CB4154",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#CB4154",
+      "note": "Wikidata Q98111784"
+    },
+    "notes": "Wikidata Q98111784（煉瓦色 / brick red、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "namariiro-wd-1",
+    "colorId": "namariiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#7D7D7C",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#7D7D7C",
+      "note": "Wikidata Q115736060"
+    },
+    "notes": "Wikidata Q115736060（鉛色 / lead grey、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nyuuhakushoku-wd-1",
+    "colorId": "nyuuhakushoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#F4ECD7",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#F4ECD7",
+      "note": "Wikidata Q110102849"
+    },
+    "notes": "Wikidata Q110102849（乳白色 / milk white、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nyuuhakushoku-wd-2",
+    "colorId": "nyuuhakushoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FEFCFF",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FEFCFF",
+      "note": "Wikidata Q110102849"
+    },
+    "notes": "Wikidata Q110102849（乳白色 / milk white、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akamurasaki-wd-1",
+    "colorId": "akamurasaki",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#953553",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#953553",
+      "note": "Wikidata Q52367965"
+    },
+    "notes": "Wikidata Q52367965（赤紫 / red purple、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shinku-wd-1",
+    "colorId": "shinku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#DC143C",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#DC143C",
+      "note": "Wikidata Q303826"
+    },
+    "notes": "Wikidata Q303826（深紅 / crimson、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "shuiro-wd-1",
+    "colorId": "shuiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#E34234",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#E34234",
+      "note": "Wikidata Q737438"
+    },
+    "notes": "Wikidata Q737438（朱色 / vermilion、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akaneiro-wd-1",
+    "colorId": "akaneiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#B13546",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#B13546",
+      "note": "Wikidata Q11617258"
+    },
+    "notes": "Wikidata Q11617258（茜色 / madder、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "akaneiro-wd-2",
+    "colorId": "akaneiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#BF3B53",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#BF3B53",
+      "note": "Wikidata Q11617258"
+    },
+    "notes": "Wikidata Q11617258（茜色 / madder、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kimidori-wd-1",
+    "colorId": "kimidori",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#B2D63F",
+    "role": "alternative",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#B2D63F",
+      "note": "Wikidata Q1153119"
+    },
+    "notes": "Wikidata Q1153119（黄緑 / chartreuse、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tenseiiro-wd-1",
+    "colorId": "tenseiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#90D7EC",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#90D7EC",
+      "note": "Wikidata Q20046295"
+    },
+    "notes": "Wikidata Q20046295（天青色、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "koimurasaki-wd-1",
+    "colorId": "koimurasaki",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#301934",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#301934",
+      "note": "Wikidata Q19571398"
+    },
+    "notes": "Wikidata Q19571398（濃紫 / dark purple、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "dodomeiro-wd-1",
+    "colorId": "dodomeiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#572364",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#572364",
+      "note": "Wikidata Q218218"
+    },
+    "notes": "Wikidata Q218218（どどめ色 / mulberry、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "dodomeiro-wd-2",
+    "colorId": "dodomeiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#4A2364",
+    "role": "alternative",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#4A2364",
+      "note": "Wikidata Q218218"
+    },
+    "notes": "Wikidata Q218218（どどめ色 / mulberry、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "dodomeiro-wd-3",
+    "colorId": "dodomeiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#C54B8C",
+    "role": "alternative",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#C54B8C",
+      "note": "Wikidata Q218218"
+    },
+    "notes": "Wikidata Q218218（どどめ色 / mulberry、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "douiro-wd-1",
+    "colorId": "douiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#B87333",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#B87333",
+      "note": "Wikidata Q2722041"
+    },
+    "notes": "Wikidata Q2722041（銅色 / copper、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "chakashoku-wd-1",
+    "colorId": "chakashoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#600000",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#600000",
+      "note": "Wikidata Q17244894"
+    },
+    "notes": "Wikidata Q17244894（茶褐色 / dark brown、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "chakashoku-wd-2",
+    "colorId": "chakashoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#754909",
+    "role": "alternative",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#754909",
+      "note": "Wikidata Q3985184"
+    },
+    "notes": "Wikidata Q3985184（茶褐色 / dark brown、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "tochikurige-wd-1",
+    "colorId": "tochikurige",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#603C1A",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#603C1A",
+      "note": "Wikidata Q536284"
+    },
+    "notes": "Wikidata Q536284（栃栗毛 / liver、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "haikasshoku-wd-1",
+    "colorId": "haikasshoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#483C32",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#483C32",
+      "note": "Wikidata Q2307593"
+    },
+    "notes": "Wikidata Q2307593（灰褐色 / taupe、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "aohaiiro-wd-1",
+    "colorId": "aohaiiro",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#6699CC",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#6699CC",
+      "note": "Wikidata Q4928721"
+    },
+    "notes": "Wikidata Q4928721（青灰色 / blue-gray、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "anryokushoku-wd-1",
+    "colorId": "anryokushoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#006400",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#006400",
+      "note": "Wikidata Q22963901"
+    },
+    "notes": "Wikidata Q22963901（暗緑色 / dark green、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "meiryokushoku-wd-1",
+    "colorId": "meiryokushoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#97BC62",
+    "role": "preferred",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#97BC62",
+      "note": "Wikidata Q4405716"
+    },
+    "notes": "Wikidata Q4405716（明緑色 / light green、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "meiryokushoku-wd-2",
+    "colorId": "meiryokushoku",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#99FF99",
+    "role": "alternative",
+    "reliability": "C",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#99FF99",
+      "note": "Wikidata Q4405716"
+    },
+    "notes": "Wikidata Q4405716（明緑色 / light green、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ao-2-wd-1",
+    "colorId": "kokutetsu-ao-2",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#324C51",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#324C51",
+      "note": "Wikidata Q11660965"
+    },
+    "notes": "Wikidata Q11660965（青2号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ao-3-wd-1",
+    "colorId": "kokutetsu-ao-3",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#2A3444",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#2A3444",
+      "note": "Wikidata Q11660964"
+    },
+    "notes": "Wikidata Q11660964（青3号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ao-15-wd-1",
+    "colorId": "kokutetsu-ao-15",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#234059",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#234059",
+      "note": "Wikidata Q11660960"
+    },
+    "notes": "Wikidata Q11660960（青15号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ao-20-wd-1",
+    "colorId": "kokutetsu-ao-20",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#003F6C",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#003F6C",
+      "note": "Wikidata Q11660961"
+    },
+    "notes": "Wikidata Q11660961（青20号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ao-22-wd-1",
+    "colorId": "kokutetsu-ao-22",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#00859E",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#00859E",
+      "note": "Wikidata Q11660962"
+    },
+    "notes": "Wikidata Q11660962（青22号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ao-23-wd-1",
+    "colorId": "kokutetsu-ao-23",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#004F8A",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#004F8A",
+      "note": "Wikidata Q117286085"
+    },
+    "notes": "Wikidata Q117286085（青23号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ao-24-wd-1",
+    "colorId": "kokutetsu-ao-24",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#00B2E5",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#00B2E5",
+      "note": "Wikidata Q11660963"
+    },
+    "notes": "Wikidata Q11660963（青24号 / blue no. 24、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ao-26-wd-1",
+    "colorId": "kokutetsu-ao-26",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#00ACD1",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#00ACD1",
+      "note": "Wikidata Q117286092"
+    },
+    "notes": "Wikidata Q117286092（青26号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-aka-1-wd-1",
+    "colorId": "kokutetsu-aka-1",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#B2152B",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#B2152B",
+      "note": "Wikidata Q11635157"
+    },
+    "notes": "Wikidata Q11635157（赤1号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-aka-2-wd-1",
+    "colorId": "kokutetsu-aka-2",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#852B32",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#852B32",
+      "note": "Wikidata Q11635158"
+    },
+    "notes": "Wikidata Q11635158（赤2号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-aka-3-wd-1",
+    "colorId": "kokutetsu-aka-3",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#7A453D",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#7A453D",
+      "note": "Wikidata Q11635160"
+    },
+    "notes": "Wikidata Q11635160（赤3号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-aka-7-wd-1",
+    "colorId": "kokutetsu-aka-7",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#563533",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#563533",
+      "note": "Wikidata Q11635162"
+    },
+    "notes": "Wikidata Q11635162（赤7号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-aka-11-wd-1",
+    "colorId": "kokutetsu-aka-11",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#C32829",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#C32829",
+      "note": "Wikidata Q11635154"
+    },
+    "notes": "Wikidata Q11635154（赤11号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-aka-13-wd-1",
+    "colorId": "kokutetsu-aka-13",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#88474B",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#88474B",
+      "note": "Wikidata Q11635156"
+    },
+    "notes": "Wikidata Q11635156（赤13号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-aka-14-wd-1",
+    "colorId": "kokutetsu-aka-14",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#DD3355",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#DD3355",
+      "note": "Wikidata Q11635155"
+    },
+    "notes": "Wikidata Q11635155（赤14号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ki-1-wd-1",
+    "colorId": "kokutetsu-ki-1",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#FDBC00",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#FDBC00",
+      "note": "Wikidata Q11677707"
+    },
+    "notes": "Wikidata Q11677707（黄1号 / yellow no. 1、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ki-5-wd-1",
+    "colorId": "kokutetsu-ki-5",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#E3B144",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#E3B144",
+      "note": "Wikidata Q11677708"
+    },
+    "notes": "Wikidata Q11677708（黄5号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-ki-6-wd-1",
+    "colorId": "kokutetsu-ki-6",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#F7E19E",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#F7E19E",
+      "note": "Wikidata Q97342238"
+    },
+    "notes": "Wikidata Q97342238（黄6号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-kimidori-6-wd-1",
+    "colorId": "kokutetsu-kimidori-6",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#7BAB4F",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#7BAB4F",
+      "note": "Wikidata Q11677801"
+    },
+    "notes": "Wikidata Q11677801（黄緑6号 / Yellow Green No. 6、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-midori-1-wd-1",
+    "colorId": "kokutetsu-midori-1",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#006157",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#006157",
+      "note": "Wikidata Q11607728"
+    },
+    "notes": "Wikidata Q11607728（緑1号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-midori-2-wd-1",
+    "colorId": "kokutetsu-midori-2",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#354F33",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#354F33",
+      "note": "Wikidata Q11607730"
+    },
+    "notes": "Wikidata Q11607730（緑2号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-midori-14-wd-1",
+    "colorId": "kokutetsu-midori-14",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#246029",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#246029",
+      "note": "Wikidata Q11607727"
+    },
+    "notes": "Wikidata Q11607727（緑14号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-midori-15-wd-1",
+    "colorId": "kokutetsu-midori-15",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#2E8B57",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#2E8B57",
+      "note": "Wikidata Q11607726"
+    },
+    "notes": "Wikidata Q11607726（緑15号 / Green No. 15、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-usumidori-5-wd-1",
+    "colorId": "kokutetsu-usumidori-5",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#546C55",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#546C55",
+      "note": "Wikidata Q11559789"
+    },
+    "notes": "Wikidata Q11559789（淡緑5号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-aomidori-1-wd-1",
+    "colorId": "kokutetsu-aomidori-1",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#009786",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#009786",
+      "note": "Wikidata Q11662688"
+    },
+    "notes": "Wikidata Q11662688（青緑1号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-aomidori-6-wd-1",
+    "colorId": "kokutetsu-aomidori-6",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#003835",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#003835",
+      "note": "Wikidata Q11662689"
+    },
+    "notes": "Wikidata Q11662689（青緑6号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-haimidori-3-wd-1",
+    "colorId": "kokutetsu-haimidori-3",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#43625B",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#43625B",
+      "note": "Wikidata Q11567021"
+    },
+    "notes": "Wikidata Q11567021（灰緑色3号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-shuiro-1-wd-1",
+    "colorId": "kokutetsu-shuiro-1",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#C16543",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#C16543",
+      "note": "Wikidata Q11521542"
+    },
+    "notes": "Wikidata Q11521542（朱色1号 / orange vermilion、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-shuiro-3-wd-1",
+    "colorId": "kokutetsu-shuiro-3",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#E03625",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#E03625",
+      "note": "Wikidata Q11521543"
+    },
+    "notes": "Wikidata Q11521543（朱色3号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-shuiro-4-wd-1",
+    "colorId": "kokutetsu-shuiro-4",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#B53D27",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#B53D27",
+      "note": "Wikidata Q11521544"
+    },
+    "notes": "Wikidata Q11521544（朱色4号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-shuiro-5-wd-1",
+    "colorId": "kokutetsu-shuiro-5",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#CA4F3C",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#CA4F3C",
+      "note": "Wikidata Q11521545"
+    },
+    "notes": "Wikidata Q11521545（朱色5号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-budou-1-wd-1",
+    "colorId": "kokutetsu-budou-1",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#35271D",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#35271D",
+      "note": "Wikidata Q11277446"
+    },
+    "notes": "Wikidata Q11277446（ぶどう色1号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-budou-2-wd-1",
+    "colorId": "kokutetsu-budou-2",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#413027",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#413027",
+      "note": "Wikidata Q11277448"
+    },
+    "notes": "Wikidata Q11277448（ぶどう色2号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-budou-3-wd-1",
+    "colorId": "kokutetsu-budou-3",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#561E21",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#561E21",
+      "note": "Wikidata Q11277447"
+    },
+    "notes": "Wikidata Q11277447（ぶどう色3号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-tobiiro-2-wd-1",
+    "colorId": "kokutetsu-tobiiro-2",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#735340",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#735340",
+      "note": "Wikidata Q11273328"
+    },
+    "notes": "Wikidata Q11273328（とび色2号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-kikasshoku-2-wd-1",
+    "colorId": "kokutetsu-kikasshoku-2",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#988054",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#988054",
+      "note": "Wikidata Q11677709"
+    },
+    "notes": "Wikidata Q11677709（黄かっ色2号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-nezumi-1-wd-1",
+    "colorId": "kokutetsu-nezumi-1",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#767676",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#767676",
+      "note": "Wikidata Q11275076"
+    },
+    "notes": "Wikidata Q11275076（ねずみ色1号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-haiiro-8-wd-1",
+    "colorId": "kokutetsu-haiiro-8",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#AAAAAA",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#AAAAAA",
+      "note": "Wikidata Q11567022"
+    },
+    "notes": "Wikidata Q11567022（灰色8号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-haiiro-9-wd-1",
+    "colorId": "kokutetsu-haiiro-9",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#C5C5C5",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#C5C5C5",
+      "note": "Wikidata Q11567023"
+    },
+    "notes": "Wikidata Q11567023（灰色9号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "kokutetsu-shiro-3-wd-1",
+    "colorId": "kokutetsu-shiro-3",
+    "sourceId": "wikidata-cc0-colors",
+    "hex": "#E7E7E8",
+    "role": "preferred",
+    "reliability": "B",
+    "originalValue": {
+      "format": "HEX",
+      "value": "#E7E7E8",
+      "note": "Wikidata Q11579208"
+    },
+    "notes": "Wikidata Q11579208（白3号、CC0 1.0）掲載値",
+    "reviewedAt": "2026-11-30"
   }
 ]

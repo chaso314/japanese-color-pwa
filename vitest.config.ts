@@ -9,7 +9,7 @@ export default mergeConfig(
     test: {
       environment: "happy-dom",
       setupFiles: ["./src/test/setup.ts"],
-      include: ["src/**/*.test.{ts,tsx}"],
+      include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
       css: true,
       globals: false,
       testTimeout: 15000,

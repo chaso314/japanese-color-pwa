@@ -57,10 +57,13 @@ describe("ColorRepository (production MVP dataset integration)", () => {
       expect(sourceHexPairs.size).toBe(entry.allValues.length);
     }
 
-    // Expanded Dataset v0.2.0 checks: 300-600 colors, clean text, 12 hue sectors, family tag coverage
-    expect(published.length).toBeGreaterThanOrEqual(300);
+    // Expanded Dataset v0.4.0 checks: 430-600 colors, >= 6 sources including non-Wikipedia sources
+    expect(published.length).toBeGreaterThanOrEqual(430);
     expect(published.length).toBeLessThanOrEqual(600);
-    expect(sources.length).toBeGreaterThanOrEqual(4);
+    expect(sources.length).toBeGreaterThanOrEqual(6);
+    const sourceIds = new Set(sources.map((s) => s.id));
+    expect(sourceIds.has("jis-z8102-2001-munsell-renotation")).toBe(true);
+    expect(sourceIds.has("wikidata-cc0-colors")).toBe(true);
 
     const familySet = new Set<string>(COLOR_FAMILY_KEYWORDS);
     const hueSectors = new Array<number>(12).fill(0);
@@ -70,6 +73,11 @@ describe("ColorRepository (production MVP dataset integration)", () => {
       expect(entry.color.name).not.toMatch(/[[\]{}<>]/);
       expect(entry.color.reading ?? "").not.toMatch(/[[\]{}<>]/);
       expect(entry.color.description ?? "").not.toMatch(/[[\]{}<>]/);
+      for (const v of entry.allValues) {
+        if (v.value.originalValue) {
+          expect(v.value.originalValue.value).not.toMatch(/[[\]{}]/);
+        }
+      }
       expect((entry.color.englishName ?? "").trim().length).toBeGreaterThan(0);
       expect((entry.color.englishDescription ?? "").trim().length).toBeGreaterThan(0);
       expect(entry.color.englishName ?? "").not.toMatch(

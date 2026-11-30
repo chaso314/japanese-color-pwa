@@ -2,22 +2,24 @@
 
 ## 1. 技術構成
 
-| 領域 | 推奨 |
-|---|---|
-| 言語 | TypeScript |
-| UI | React |
-| 開発・ビルド | Vite |
-| PWA | vite-plugin-pwa |
-| 3D | Three.js |
-| 色変換 | Color.js |
-| JSON検証 | Zod |
-| ローカル保存 | IndexedDB（必要に応じてDexie等） |
-| 単体・統合テスト | Vitest |
-| E2E | Playwright |
-| 画像解析 | Canvas API＋Web Worker |
-| 公開 | GitHub Pagesを初期候補 |
+| 領域 | 採用技術 / 推奨構成 | 採用理由・補足 |
+|---|---|---|
+| UI | React / React DOM | コンポーネント分離と宣言的UI構築 |
+| ルーティング | React Router (`HashRouter`) | GitHub Pages 等の静的ホスティングでのリロード対応 |
+| 開発・ビルド | Vite + `@vitejs/plugin-react` | 高速な開発サーバー・本番バンドル最適化 |
+| 言語 | TypeScript (`strict: true`) | 厳格な型検査（`noUncheckedIndexedAccess` / `exactOptionalPropertyTypes`） |
+| PWA | `vite-plugin-pwa` | Workbox precache と手動更新プロンプト制御 |
+| 3D描画 | Three.js（遅延読み込み） | HSV 円柱パレット描画（`InstancedMesh`＋`OrbitControls`） |
+| 色変換 | `colorjs.io` | sRGB (D65) / CIELAB (D50) / HSV 変換と CIEDE2000（ΔE00）計算 |
+| JSON検証 | Zod | `exactOptional` による厳格型整合と外部JSONの実行時データ検証 |
+| ローカル保存 | Dexie (IndexedDB ラッパー) | お気に入り・保存配色の端末内永続化 |
+| 単体・統合テスト | Vitest + Testing Library + `happy-dom` + `fake-indexeddb` | ドメイン計算・データ検証・UI・IndexedDB テスト |
+| E2Eテスト | Playwright | 実ブラウザ（Chromium）でのサブパス・オフライン・PWA検証 |
+| Lint / Format | ESLint (Flat Config) + `typescript-eslint` + Prettier | `any` 禁止・コード品質と整形の統一 |
+| 画像解析 | Canvas API＋Web Worker | メインスレッド非ブロックでの Lab サンプリング＆k-means++ |
+| 公開 | GitHub Pages + GitHub Actions | `base: "/japanese-color-pwa/"` 対応の自動デプロイ |
 
-導入時にパッケージの現行安定版・相互互換性を確認する。具体的なバージョンは実装開始時に決定し、lockfileで固定する。
+導入済みパッケージの具体的なバージョン正本は [package.json](../package.json) および `package-lock.json` で管理します（Dependabot 更新に伴うドキュメント陳腐化防止のため、本表ではパッチ番号を固定記載しません）。全色空間計算は **sRGB（D65）↔ CIELAB（D50 / CIE 1931 2° / Bradford色順応）** に統一しています。
 
 ## 2. 論理アーキテクチャ
 
