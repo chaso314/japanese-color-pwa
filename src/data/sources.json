@@ -46,5 +46,29 @@
     "usageTerms": "CC BY-SA 4.0（帰属表示・同一条件継承）。和名・ローマ字表記・参考RGB/HEXのみ参照し、説明文は日本語で独自生成。",
     "accessedAt": "2026-11-29",
     "notes": "en.wikipedia『Traditional colors of Japan』rev.1372240562 掲載の伝統色表（226色値）を確認し参照。"
+  },
+  {
+    "id": "jis-z8102-2001-munsell-renotation",
+    "title": "JIS Z 8102:2001 マンセル規格値からの標準測色換算（OSA 1943 Munsell Renotation / ASTM D1535）",
+    "author": "日本産業標準調査会（JISC）／変換テーブル：OSA Munsell Renotation Data (1943) / RIT Munsell Color Science Laboratory",
+    "publisher": "Rochester Institute of Technology (MCSL) / colour-science",
+    "sourceType": "standard",
+    "url": "https://www.rit.edu/science/munsell-color-science-lab-educational-resources",
+    "license": "Public scientific dataset (OSA 1943 Munsell Renotation Data; colour-science packaging BSD-3-Clause)",
+    "usageTerms": "JIS Z 8102:2001 和名等のマンセル記号（H V/C・N V）から、ASTM D1535-08e1 明度式・OSA 1943 修正マンセル色度表・CIE Illuminant C→D65 Bradford色順応を用いて独自算出したsRGB近似値。規格本文の転載なし。",
+    "accessedAt": "2026-11-30",
+    "notes": "scripts/munsell/munsellConverter.ts および OSA 1943 all.dat テーブルを用いて変換を再現検証済み。"
+  },
+  {
+    "id": "wikidata-cc0-colors",
+    "title": "Wikidata 色彩エンティティ構造化データ（P465 sRGB HEX / CC0 1.0）",
+    "author": "Wikidata contributors",
+    "publisher": "Wikimedia Foundation",
+    "sourceType": "public",
+    "url": "https://www.wikidata.org/wiki/Wikidata:Main_Page",
+    "license": "CC0 1.0 Universal (Public Domain Dedication)",
+    "usageTerms": "CC0 1.0 公開データから和色・国鉄制定色等の日本語色名エンティティを精査抽出。各色値のnotesにWikidata QIDを記録し、解説文は独自記述。",
+    "accessedAt": "2026-11-30",
+    "notes": "Wikidata SPARQL エンドポイント（wdt:P31/P279* wd:Q1075, wdt:P465）から取得し精査。"
   }
 ]

@@ -1,8 +1,8 @@
 {
-  "version": "0.3.0",
-  "updatedAt": "2026-11-29",
-  "colorCount": 387,
-  "valueCount": 851,
-  "sourceCount": 4,
-  "notes": "和色データ v0.3.0（全387色に英訳名・英語解説を追加。JIS Z 8102 和名147色網羅・Wikipedia日本語版/英語版 CC BY-SA 4.0 出典統合：387色・851色値）"
+  "version": "0.4.0",
+  "updatedAt": "2026-11-30",
+  "colorCount": 437,
+  "valueCount": 1187,
+  "sourceCount": 6,
+  "notes": "和色データ v0.4.0（非Wikipedia出典拡張：OSA 1943 マンセル標準換算 ＋ Wikidata CC0 1.0 和色・国鉄制定色統合。公開437色・1187色値・6出典）"
 }
