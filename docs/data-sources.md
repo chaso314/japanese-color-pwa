@@ -64,3 +64,19 @@
    - `description`, `englishDescription`（独自の簡潔な説明・Wikitext や日英混在不可）
    - `origin` および色系統キーワード（`赤`〜`黒`）を1つ以上含む `tags`
 5. 最後に必ず `npm run typecheck && npm run lint && npm run test` を実行し、Zod 検証・参照整合性・`englishName` / `englishDescription` 品質・`(sourceId, hex)` 重複なしを確認する。
+
+---
+
+## 5. `preferred` 代表値の選定ルールとレビュー手順
+
+同一色名に複数の出典別色値が存在する場合、`role: "preferred"`（色名あたり最大1件）は以下の優先順位で選定します（[color-data schema](./data-schema.md#4-色値の代表値ポリシー) 準拠）。
+
+1. **公的規格の既存代表値（`jis-z8102-2001`）**：既存公開色の色見本および保存済みお気に入り（`colorValueId`）との後方互換性を保つため、原則として既存の JIS 代表値を維持し、OSA 1943 標準再換算値（`jis-z8102-2001-munsell-renotation`）や学術出典値は `role: "alternative"` として独立併記します。
+2. **査読済み学術論文（`sourceType: "academic"`、信頼度 A）**：JIS 非採録の伝統色・平安襲色目（例：`jstage-jhej-ohmae-1988`）で一次測色表を有する場合は、学術出典値を `preferred` とします。
+3. **構造化オープンデータ（`wikidata-cc0-colors`、`CC0 1.0`）**：JIS・学術出典のない近現代和色・国鉄制定色等の代表候補とします。
+4. **Wikimedia 系出典（`wikipedia-jp-colors` → `wikipedia-jp-color-articles` → `wikipedia-en-traditional-colors`）**：上記いずれにも未収録の伝統色・慣用色について、参考 HEX・閲覧参照性を考慮して代表値を定めます。
+
+### レビュー手順
+
+- 新規追加色については上記 1〜4 に従って `preferred` を 1 件決定し、`color-values.json` の `notes` に選定根拠を残します。
+- 既存公開色の `preferred` を変更する場合は、変更理由・視感/色差上の影響・保存済みデータ互換性を [decision-log.md](./decision-log.md) に記録した上で、[colorRepository.test.ts](../src/data/colorRepository.test.ts) および [harmonyQuality.test.ts](../src/domain/harmony/harmonyQuality.test.ts) の全通過を確認します。

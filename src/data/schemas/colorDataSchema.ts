@@ -54,6 +54,7 @@ export const JapaneseColorSchema = z.object({
   description: z.string().min(1).exactOptional(),
   englishDescription: z.string().min(1).exactOptional(),
   origin: z.string().min(1).exactOptional(),
+  englishOrigin: z.string().min(1).exactOptional(),
   tags: z.array(z.string().min(1)),
   status: PublicationStatusSchema,
   createdAt: IsoDateSchema,
@@ -75,21 +76,29 @@ export const ColorValueSchema = z.object({
   reliability: ReliabilitySchema,
   originalValue: OriginalColorNotationSchema.exactOptional(),
   conversionNote: z.string().min(1).exactOptional(),
+  englishConversionNote: z.string().min(1).exactOptional(),
   notes: z.string().min(1).exactOptional(),
+  englishNotes: z.string().min(1).exactOptional(),
   reviewedAt: IsoDateSchema.exactOptional(),
 });
 
 export const ColorSourceSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
+  englishTitle: z.string().min(1).exactOptional(),
   author: z.string().min(1).exactOptional(),
+  englishAuthor: z.string().min(1).exactOptional(),
   publisher: z.string().min(1).exactOptional(),
+  englishPublisher: z.string().min(1).exactOptional(),
   sourceType: SourceTypeSchema,
   url: z.string().url().exactOptional(),
   license: z.string().min(1).exactOptional(),
+  englishLicense: z.string().min(1).exactOptional(),
   usageTerms: z.string().min(1).exactOptional(),
+  englishUsageTerms: z.string().min(1).exactOptional(),
   accessedAt: IsoDateSchema.exactOptional(),
   notes: z.string().min(1).exactOptional(),
+  englishNotes: z.string().min(1).exactOptional(),
 });
 
 export const DatasetVersionSchema = z.object({

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COLOR_FAMILY_KEYWORDS } from "../features/color-search/searchService";
+import { TAG_EN_MAP, formatValueConversionNote, formatValueNotes } from "../i18n/colorDisplay";
 import { createValidTestDatasetFixture } from "../test/fixtures/colorDataset.fixture";
 import { createColorRepository, getDefaultColorRepository } from "./colorRepository";
 
@@ -87,6 +88,25 @@ describe("ColorRepository (production MVP dataset integration)", () => {
       expect(entry.color.englishDescription ?? "").not.toMatch(
         /[\u3040-\u30ff\u4e00-\u9faf]|(\{\{|\}\}|\[\[|\]\]|''|<ref)/,
       );
+      if (entry.color.origin) {
+        expect((entry.color.englishOrigin ?? "").trim().length).toBeGreaterThan(0);
+        expect(entry.color.englishOrigin ?? "").not.toMatch(
+          /[\u3040-\u30ff\u4e00-\u9faf]|(\{\{|\}\}|\[\[|\]\]|''|<ref)/,
+        );
+      }
+      for (const tag of entry.color.tags) {
+        expect(TAG_EN_MAP[tag]).toBeDefined();
+      }
+      for (const v of entry.allValues) {
+        if (v.value.conversionNote) {
+          expect(formatValueConversionNote(v.value, "en") ?? "").not.toMatch(
+            /[\u3040-\u30ff\u4e00-\u9faf]/,
+          );
+        }
+        if (v.value.notes) {
+          expect(formatValueNotes(v.value, "en") ?? "").not.toMatch(/[\u3040-\u30ff\u4e00-\u9faf]/);
+        }
+      }
 
       const { a, b } = entry.preferredValue.calculated.lab;
       if (Math.hypot(a, b) >= 12) {
@@ -111,6 +131,17 @@ describe("ColorRepository (production MVP dataset integration)", () => {
       expect((source.license ?? "").trim().length).toBeGreaterThan(0);
       expect((source.usageTerms ?? "").trim().length).toBeGreaterThan(0);
       expect(source.accessedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect((source.englishTitle ?? "").trim().length).toBeGreaterThan(0);
+      expect((source.englishAuthor ?? "").trim().length).toBeGreaterThan(0);
+      expect((source.englishPublisher ?? "").trim().length).toBeGreaterThan(0);
+      expect((source.englishLicense ?? "").trim().length).toBeGreaterThan(0);
+      expect((source.englishUsageTerms ?? "").trim().length).toBeGreaterThan(0);
+      expect(source.englishTitle ?? "").not.toMatch(/[\u3040-\u30ff\u4e00-\u9faf]/);
+      expect(source.englishAuthor ?? "").not.toMatch(/[\u3040-\u30ff\u4e00-\u9faf]/);
+      expect(source.englishPublisher ?? "").not.toMatch(/[\u3040-\u30ff\u4e00-\u9faf]/);
+      expect(source.englishLicense ?? "").not.toMatch(/[\u3040-\u30ff\u4e00-\u9faf]/);
+      expect(source.englishUsageTerms ?? "").not.toMatch(/[\u3040-\u30ff\u4e00-\u9faf]/);
+      expect(source.englishNotes ?? "").not.toMatch(/[\u3040-\u30ff\u4e00-\u9faf]/);
     }
 
     const lowChromaCount = published.filter((entry) => {

@@ -1,5 +1,6 @@
 import type { ColorEntry, ColorRepository } from "../../data/colorRepository";
 import type { ColorCategory } from "../../data/schemas/colorDataSchema";
+import { formatTagLabel } from "../../i18n/colorDisplay";
 import { shuffleWithSeed } from "../../utils/prng";
 
 export const COLOR_FAMILY_KEYWORDS = [
@@ -47,6 +48,7 @@ function entryMatchesToken(entry: ColorEntry, normalizedToken: string): boolean 
     entry.color.romanizedName ?? "",
     entry.color.englishName ?? "",
     ...entry.color.tags,
+    ...entry.color.tags.map((tag) => formatTagLabel(tag, "en")),
   ];
 
   return candidates.some((candidate) => normalizeSearchText(candidate).includes(normalizedToken));

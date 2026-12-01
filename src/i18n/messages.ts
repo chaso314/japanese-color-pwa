@@ -122,6 +122,12 @@ export interface MessageCatalog {
     lowChromaNote: string;
     achromaticNote: string;
     missingCandidateReasonText: (tierLabel: string, lStar: number) => string;
+    bulkCopyLabel: string;
+    bulkCopyCssButton: string;
+    bulkCopyJsonButton: string;
+    bulkCopyCsvButton: string;
+    bulkCopySuccess: (formatLabel: string) => string;
+    bulkCopyFailed: (formatLabel: string) => string;
   };
   palette3d: {
     heading: string;
@@ -300,6 +306,22 @@ export interface MessageCatalog {
     openInHarmony: string;
     insufficientCandidates: string;
     deprecatedSuffix: string;
+    copyPaletteAria: (formatLabel: string, paletteName: string) => string;
+    bulkCopySuccess: (paletteName: string, formatLabel: string) => string;
+    bulkCopyFailed: (formatLabel: string) => string;
+    backupHeading: string;
+    backupLead: string;
+    exportBackupButton: string;
+    importBackupButton: string;
+    exportSuccess: (favCount: number, paletteCount: number) => string;
+    importSuccess: (
+      addedFavs: number,
+      updatedFavs: number,
+      addedPalettes: number,
+      updatedPalettes: number,
+    ) => string;
+    backupUnavailable: string;
+    backupErrorDefault: string;
   };
 }
 
@@ -441,6 +463,13 @@ export const MESSAGES: Readonly<Record<Locale, MessageCatalog>> = {
         "無彩色寄りの基準色であるため色相が安定せず、+120°/-120°/補色の色相関係は参考表示となります。",
       missingCandidateReasonText: (tierLabel, lStar) =>
         `目標色相・明度帯（${tierLabel} L*≈${lStar}）に合致する収録和色候補が不足しています`,
+      bulkCopyLabel: "配色を一括コピー：",
+      bulkCopyCssButton: "CSS変数",
+      bulkCopyJsonButton: "JSON",
+      bulkCopyCsvButton: "CSV",
+      bulkCopySuccess: (formatLabel) => `${formatLabel} 形式で配色をコピーしました`,
+      bulkCopyFailed: (formatLabel) =>
+        `${formatLabel} 形式のコピーに失敗しました。ブラウザのコピー権限を確認してください。`,
     },
     palette3d: {
       heading: "3D HSV色空間パレット",
@@ -644,6 +673,21 @@ export const MESSAGES: Readonly<Record<Locale, MessageCatalog>> = {
       openInHarmony: "配色画面で開く",
       insufficientCandidates: "候補不足",
       deprecatedSuffix: "（非公開）",
+      copyPaletteAria: (formatLabel, paletteName) => `${paletteName}を${formatLabel}形式でコピー`,
+      bulkCopySuccess: (paletteName, formatLabel) =>
+        `配色セット「${paletteName}」を ${formatLabel} 形式でコピーしました`,
+      bulkCopyFailed: (formatLabel) => `${formatLabel} 形式のコピーに失敗しました。`,
+      backupHeading: "ローカルバックアップ（JSON）",
+      backupLead:
+        "お気に入り・保存配色を JSON ファイルとして書き出し、非破壊マージで再読み込みできます。",
+      exportBackupButton: "JSON をエクスポート",
+      importBackupButton: "JSON をインポート",
+      exportSuccess: (favCount, paletteCount) =>
+        `バックアップを書き出しました（お気に入り ${favCount}件 / 保存配色 ${paletteCount}件）`,
+      importSuccess: (addedFavs, updatedFavs, addedPalettes, updatedPalettes) =>
+        `バックアップを読み込みました（お気に入り 新規${addedFavs}・更新${updatedFavs} / 保存配色 新規${addedPalettes}・更新${updatedPalettes}）`,
+      backupUnavailable: "端末内ストレージを利用できないためバックアップを操作できません。",
+      backupErrorDefault: "バックアップ処理に失敗しました。",
     },
   },
   en: {
@@ -785,6 +829,13 @@ export const MESSAGES: Readonly<Record<Locale, MessageCatalog>> = {
         "Because the base color is near-achromatic and its hue angle is unstable, the +120° / -120° / complement relationships are shown for reference.",
       missingCandidateReasonText: (tierLabel, lStar) =>
         `Insufficient recorded candidates matching target hue and lightness (${tierLabel}, L*≈${lStar})`,
+      bulkCopyLabel: "Bulk copy palette:",
+      bulkCopyCssButton: "CSS Vars",
+      bulkCopyJsonButton: "JSON",
+      bulkCopyCsvButton: "CSV",
+      bulkCopySuccess: (formatLabel) => `Copied palette in ${formatLabel} format`,
+      bulkCopyFailed: (formatLabel) =>
+        `Failed to copy palette in ${formatLabel} format. Please check clipboard permissions.`,
     },
     palette3d: {
       heading: "3D HSV Color Space Palette",
@@ -932,7 +983,7 @@ export const MESSAGES: Readonly<Record<Locale, MessageCatalog>> = {
       backToSearch: "← Back to Search",
       backToDictionary: "Dictionary Index",
       swatchAriaLabel: (name, hex) => `Color swatch for ${name} (${hex})`,
-      originLabel: "Origin (JA): ",
+      originLabel: "Origin: ",
       tagsAriaLabel: "Related tags",
       proposeHarmony: "Propose Harmony",
       viewIn3d: "View in 3D Palette",
@@ -986,6 +1037,21 @@ export const MESSAGES: Readonly<Record<Locale, MessageCatalog>> = {
       openInHarmony: "Open in Harmony",
       insufficientCandidates: "No match",
       deprecatedSuffix: " (Archived)",
+      copyPaletteAria: (formatLabel, paletteName) => `Copy ${paletteName} as ${formatLabel}`,
+      bulkCopySuccess: (paletteName, formatLabel) =>
+        `Copied "${paletteName}" in ${formatLabel} format`,
+      bulkCopyFailed: (formatLabel) => `Failed to copy palette in ${formatLabel} format.`,
+      backupHeading: "Local Backup (JSON)",
+      backupLead:
+        "Export favorites and saved palettes to a JSON file, or import a backup non-destructively.",
+      exportBackupButton: "Export JSON",
+      importBackupButton: "Import JSON",
+      exportSuccess: (favCount, paletteCount) =>
+        `Exported backup (${favCount} favorites / ${paletteCount} palettes)`,
+      importSuccess: (addedFavs, updatedFavs, addedPalettes, updatedPalettes) =>
+        `Imported backup (favorites: +${addedFavs} new, ${updatedFavs} updated / palettes: +${addedPalettes} new, ${updatedPalettes} updated)`,
+      backupUnavailable: "Local storage is unavailable for backup operations.",
+      backupErrorDefault: "Backup operation failed.",
     },
   },
 };

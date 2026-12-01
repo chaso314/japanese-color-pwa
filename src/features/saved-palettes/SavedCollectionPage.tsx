@@ -1,9 +1,16 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Link } from "react-router";
 import { ColorSwatch } from "../../components/ColorSwatch";
 import { ErrorState } from "../../components/ErrorState";
+import {
+  formatPaletteExport,
+  fromResolvedSavedPalette,
+  type PaletteExportFormat,
+} from "../../domain/harmony/paletteExporter";
 import { useLocale } from "../../hooks/useLocale";
 import { formatColorPrimaryName, formatColorSecondaryName } from "../../i18n/colorDisplay";
+import type { StorageBackupService } from "../../storage/backupService";
+import { copyText } from "../../utils/clipboard";
 import { getDirectionLabel, getTierLabel } from "../../utils/colorLabels";
 import type { FavoritesService, ResolvedFavorite } from "../favorites/favoritesService";
 import styles from "./SavedCollectionPage.module.css";
@@ -12,21 +19,40 @@ import type { ResolvedSavedPalette, SavedPalettesService } from "./savedPalettes
 export interface SavedCollectionPageProps {
   favoritesService: FavoritesService | null;
   savedPalettesService: SavedPalettesService | null;
+  backupService?: StorageBackupService | null;
   storageError?: string | null;
 }
 
 export function SavedCollectionPage({
   favoritesService,
   savedPalettesService,
+  backupService = null,
   storageError = null,
 }: SavedCollectionPageProps) {
   const { locale, t } = useLocale();
   const [favorites, setFavorites] = useState<readonly ResolvedFavorite[]>([]);
   const [palettes, setPalettes] = useState<readonly ResolvedSavedPalette[]>([]);
   const [loadError, setLoadError] = useState<string | null>(storageError);
+  const [actionFeedback, setActionFeedback] = useState<{
+    type: "ok" | "error";
+    text: string;
+  } | null>(null);
   const [loading, setLoading] = useState(
     Boolean(favoritesService && savedPalettesService && !storageError),
   );
+  const importInputRef = useRef<HTMLInputElement | null>(null);
+
+  const reloadCollections = useCallback(async () => {
+    if (!favoritesService || !savedPalettesService) {
+      return;
+    }
+    const [favList, paletteList] = await Promise.all([
+      favoritesService.listFavorites(),
+      savedPalettesService.listPalettes(),
+    ]);
+    setFavorites(favList);
+    setPalettes(paletteList);
+  }, [favoritesService, savedPalettesService]);
 
   useEffect(() => {
     if (!favoritesService || !savedPalettesService) {
@@ -69,6 +95,89 @@ export function SavedCollectionPage({
       setPalettes((prev) => prev.filter((item) => item.id !== paletteId));
     } catch (error) {
       setLoadError(error instanceof Error ? error.message : t.saved.deleteErrorDefault);
+    }
+  };
+
+  const handleBulkCopyPalette = async (
+    palette: ResolvedSavedPalette,
+    format: PaletteExportFormat,
+    formatLabel: string,
+  ) => {
+    const exported = formatPaletteExport(fromResolvedSavedPalette(palette), format);
+    const copied = await copyText(exported);
+    setActionFeedback({
+      type: copied ? "ok" : "error",
+      text: copied
+        ? t.saved.bulkCopySuccess(palette.name, formatLabel)
+        : t.saved.bulkCopyFailed(formatLabel),
+    });
+  };
+
+  const handleExportBackup = async () => {
+    if (!backupService) {
+      setActionFeedback({
+        type: "error",
+        text: storageError ?? t.saved.backupUnavailable,
+      });
+      return;
+    }
+    try {
+      const payload = await backupService.exportBackup();
+      const json = `${JSON.stringify(payload, null, 2)}\n`;
+      if (typeof URL.createObjectURL === "function") {
+        const blob = new Blob([json], { type: "application/json" });
+        const downloadUrl = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = downloadUrl;
+        anchor.download = `japanese-color-pwa-backup-${payload.exportedAt.slice(0, 10)}.json`;
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        URL.revokeObjectURL(downloadUrl);
+      }
+      setActionFeedback({
+        type: "ok",
+        text: t.saved.exportSuccess(payload.favorites.length, payload.savedPalettes.length),
+      });
+    } catch (error) {
+      setActionFeedback({
+        type: "error",
+        text: error instanceof Error ? error.message : t.saved.backupErrorDefault,
+      });
+    }
+  };
+
+  const handleImportFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) {
+      return;
+    }
+    if (!backupService) {
+      setActionFeedback({
+        type: "error",
+        text: storageError ?? t.saved.backupUnavailable,
+      });
+      return;
+    }
+    try {
+      const rawText = await file.text();
+      const result = await backupService.importBackupJson(rawText);
+      await reloadCollections();
+      setActionFeedback({
+        type: "ok",
+        text: t.saved.importSuccess(
+          result.importedFavorites,
+          result.updatedFavorites,
+          result.importedPalettes,
+          result.updatedPalettes,
+        ),
+      });
+    } catch (error) {
+      setActionFeedback({
+        type: "error",
+        text: error instanceof Error ? error.message : t.saved.backupErrorDefault,
+      });
     }
   };
 
@@ -193,6 +302,30 @@ export function SavedCollectionPage({
                       ) : null}
                       <button
                         type="button"
+                        className={styles.linkButton}
+                        aria-label={t.saved.copyPaletteAria("CSS", palette.name)}
+                        onClick={() => void handleBulkCopyPalette(palette, "css", "CSS")}
+                      >
+                        CSS
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.linkButton}
+                        aria-label={t.saved.copyPaletteAria("JSON", palette.name)}
+                        onClick={() => void handleBulkCopyPalette(palette, "json", "JSON")}
+                      >
+                        JSON
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.linkButton}
+                        aria-label={t.saved.copyPaletteAria("CSV", palette.name)}
+                        onClick={() => void handleBulkCopyPalette(palette, "csv", "CSV")}
+                      >
+                        CSV
+                      </button>
+                      <button
+                        type="button"
                         className={styles.dangerButton}
                         onClick={() => void handleRemovePalette(palette.id)}
                       >
@@ -247,6 +380,46 @@ export function SavedCollectionPage({
             })}
           </ul>
         )}
+      </section>
+
+      <section className={styles.section} aria-labelledby="saved-backup-heading">
+        <h2 id="saved-backup-heading" className={styles.sectionTitle}>
+          {t.saved.backupHeading}
+        </h2>
+        <p className={styles.emptyText}>{t.saved.backupLead}</p>
+        <div className={styles.backupActions}>
+          <button
+            type="button"
+            className={styles.linkButton}
+            onClick={() => void handleExportBackup()}
+          >
+            {t.saved.exportBackupButton}
+          </button>
+          <button
+            type="button"
+            className={styles.linkButton}
+            onClick={() => importInputRef.current?.click()}
+          >
+            {t.saved.importBackupButton}
+          </button>
+          <input
+            ref={importInputRef}
+            type="file"
+            accept="application/json,.json"
+            className={styles.hiddenFileInput}
+            aria-label={t.saved.importBackupButton}
+            onChange={(event) => void handleImportFileChange(event)}
+          />
+        </div>
+        {actionFeedback ? (
+          <p
+            className={actionFeedback.type === "error" ? styles.errorText : styles.statusText}
+            role="status"
+            aria-live="polite"
+          >
+            {actionFeedback.text}
+          </p>
+        ) : null}
       </section>
     </div>
   );

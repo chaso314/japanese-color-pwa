@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getDefaultColorRepository } from "../data/colorRepository";
 import { createFavoritesService } from "../features/favorites/favoritesService";
 import { createSavedPalettesService } from "../features/saved-palettes/savedPalettesService";
+import { createStorageBackupService } from "../storage/backupService";
 import { createDatabase, type JapaneseColorDatabase } from "../storage/database";
 import { createFavoritesRepository } from "../storage/favoritesRepository";
 import { createPalettesRepository } from "../storage/palettesRepository";
@@ -19,10 +20,13 @@ describe("App and Phase 2-3 UI flows", () => {
     const repository = getDefaultColorRepository();
     const db = createDatabase(`test-ui-${Date.now()}-${Math.random()}`);
     openDbs.push(db);
+    const favRepo = createFavoritesRepository(db);
+    const palRepo = createPalettesRepository(db);
     return {
       repository,
-      favoritesService: createFavoritesService(repository, createFavoritesRepository(db)),
-      savedPalettesService: createSavedPalettesService(repository, createPalettesRepository(db)),
+      favoritesService: createFavoritesService(repository, favRepo),
+      savedPalettesService: createSavedPalettesService(repository, palRepo),
+      backupService: createStorageBackupService(favRepo, palRepo),
     };
   }
 
@@ -297,6 +301,101 @@ describe("App and Phase 2-3 UI flows", () => {
       expect(scrollToSpy).toHaveBeenCalledWith(0, 0);
     } finally {
       scrollToSpy.mockRestore();
+    }
+  });
+
+  it("supports palette bulk copy (CSS/JSON/CSV) on HarmonyPage and JSON backup export/import on SavedCollectionPage", async () => {
+    const writeTextMock = vi.fn().mockResolvedValue(undefined);
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: writeTextMock },
+      configurable: true,
+    });
+
+    try {
+      const { repository, favoritesService, savedPalettesService, backupService } =
+        createIsolatedServices();
+
+      render(
+        <ThemeProvider>
+          <MemoryRouter initialEntries={["/harmony?base=aiiro-jis-01&seed=1"]}>
+            <AppRoutes
+              repository={repository}
+              favoritesService={favoritesService}
+              savedPalettesService={savedPalettesService}
+              backupService={backupService}
+            />
+          </MemoryRouter>
+        </ThemeProvider>,
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "CSS変数" }));
+      await waitFor(() =>
+        expect(screen.getByText("CSS変数 形式で配色をコピーしました")).toBeInTheDocument(),
+      );
+      expect(writeTextMock).toHaveBeenCalledWith(expect.stringContaining("--wasoku-base-"));
+
+      fireEvent.click(screen.getByRole("button", { name: "JSON" }));
+      await waitFor(() =>
+        expect(screen.getByText("JSON 形式で配色をコピーしました")).toBeInTheDocument(),
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "CSV" }));
+      await waitFor(() =>
+        expect(screen.getByText("CSV 形式で配色をコピーしました")).toBeInTheDocument(),
+      );
+
+      // 保存一覧画面でエクスポート・インポートを実行
+      fireEvent.click(screen.getAllByRole("link", { name: "保存一覧" })[0]!);
+      await waitFor(() =>
+        expect(
+          screen.getByRole("heading", { level: 2, name: "ローカルバックアップ（JSON）" }),
+        ).toBeInTheDocument(),
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "JSON をエクスポート" }));
+      await waitFor(() =>
+        expect(
+          screen.getByText("バックアップを書き出しました（お気に入り 0件 / 保存配色 0件）"),
+        ).toBeInTheDocument(),
+      );
+
+      const backupJson = JSON.stringify({
+        app: "japanese-color-pwa",
+        schemaVersion: 1,
+        exportedAt: "2026-12-01T00:00:00.000Z",
+        favorites: [
+          {
+            colorValueId: "sakurairo-jis-01",
+            colorId: "sakurairo",
+            nameSnapshot: "桜色",
+            hexSnapshot: "#F4DEDF",
+            createdAt: "2026-12-01T00:00:00.000Z",
+          },
+        ],
+        savedPalettes: [],
+      });
+      const fileInput = screen.getByLabelText("JSON をインポート") as HTMLInputElement;
+      const mockFile = {
+        text: async () => backupJson,
+      } as unknown as File;
+      fireEvent.change(fileInput, { target: { files: [mockFile] } });
+
+      await waitFor(() =>
+        expect(
+          screen.getByText(
+            "バックアップを読み込みました（お気に入り 新規1・更新0 / 保存配色 新規0・更新0）",
+          ),
+        ).toBeInTheDocument(),
+      );
+      expect(
+        screen.getByRole("heading", { level: 2, name: "お気に入り和色（1件）" }),
+      ).toBeInTheDocument();
+    } finally {
+      Object.defineProperty(navigator, "clipboard", {
+        value: originalClipboard,
+        configurable: true,
+      });
     }
   });
 });

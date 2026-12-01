@@ -36,9 +36,12 @@ export interface JapaneseColor {
   name: string;
   reading?: string;
   romanizedName?: string;
+  englishName?: string;
   category: ColorCategory;
   description?: string;
+  englishDescription?: string;
   origin?: string;
+  englishOrigin?: string;
   tags: string[];
   status: PublicationStatus;
   createdAt: string; // ISO 8601 date
@@ -60,15 +63,20 @@ export interface ColorValue {
   reliability: Reliability;
   originalValue?: OriginalColorNotation;
   conversionNote?: string;
+  englishConversionNote?: string;
   notes?: string;
+  englishNotes?: string;
   reviewedAt?: string;
 }
 
 export interface ColorSource {
   id: string;
   title: string;
+  englishTitle?: string;
   author?: string;
+  englishAuthor?: string;
   publisher?: string;
+  englishPublisher?: string;
   sourceType:
     | "public"
     | "academic"
@@ -79,9 +87,12 @@ export interface ColorSource {
     | "other";
   url?: string;
   license?: string;
+  englishLicense?: string;
   usageTerms?: string;
+  englishUsageTerms?: string;
   accessedAt?: string;
   notes?: string;
+  englishNotes?: string;
 }
 ```
 
@@ -168,32 +179,33 @@ import { z } from "zod";
 export const JapaneseColorSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
-  reading: z.string().optional(),
-  romanizedName: z.string().optional(),
+  reading: z.string().min(1).exactOptional(),
+  romanizedName: z.string().min(1).exactOptional(),
+  englishName: z.string().min(1).exactOptional(),
   category: z.enum(["traditional", "modern", "common"]),
-  description: z.string().optional(),
-  origin: z.string().optional(),
-  tags: z.array(z.string()),
+  description: z.string().min(1).exactOptional(),
+  englishDescription: z.string().min(1).exactOptional(),
+  origin: z.string().min(1).exactOptional(),
+  englishOrigin: z.string().min(1).exactOptional(),
+  tags: z.array(z.string().min(1)),
   status: z.enum(["draft", "published", "deprecated"]),
-  createdAt: z.string(),
-  updatedAt: z.string()
+  createdAt: IsoDateSchema,
+  updatedAt: IsoDateSchema
 });
 
 export const ColorValueSchema = z.object({
   id: z.string().min(1),
   colorId: z.string().min(1),
   sourceId: z.string().min(1),
-  hex: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  hex: NormalizedHexSchema,
   role: z.enum(["preferred", "alternative"]),
   reliability: z.enum(["A", "B", "C"]),
-  originalValue: z.object({
-    format: z.enum(["HEX", "RGB", "MUNSELL", "CMYK", "OTHER"]),
-    value: z.string(),
-    note: z.string().optional()
-  }).optional(),
-  conversionNote: z.string().optional(),
-  notes: z.string().optional(),
-  reviewedAt: z.string().optional()
+  originalValue: OriginalColorNotationSchema.exactOptional(),
+  conversionNote: z.string().min(1).exactOptional(),
+  englishConversionNote: z.string().min(1).exactOptional(),
+  notes: z.string().min(1).exactOptional(),
+  englishNotes: z.string().min(1).exactOptional(),
+  reviewedAt: IsoDateSchema.exactOptional()
 });
 ```
 

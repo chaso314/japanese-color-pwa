@@ -12,7 +12,8 @@
     "tags": ["赤", "ピンク", "桜", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the pale petals of mountain cherry blossoms (yamazakura)."
   },
   {
     "id": "tokiiro",
@@ -27,7 +28,8 @@
     "tags": ["赤", "ピンク", "鳥", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the soft rosy-pink plumage of the Japanese crested ibis (toki)."
   },
   {
     "id": "nadeshikoiro",
@@ -42,7 +44,8 @@
     "tags": ["赤", "ピンク", "植物", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from fringed pink blossoms (kawaranadeshiko) and Heian Kasane-no-Irome palettes."
   },
   {
     "id": "koubaiiro",
@@ -57,7 +60,8 @@
     "tags": ["赤", "ピンク", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Traditional color named after early spring red plum blossoms (koubai)."
   },
   {
     "id": "momoiro",
@@ -72,7 +76,8 @@
     "tags": ["赤", "ピンク", "植物", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after peach blossoms."
   },
   {
     "id": "sangoiro",
@@ -87,7 +92,8 @@
     "tags": ["赤", "ピンク", "鉱物・宝石", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from precious pink and red coral used in jewelry and ornaments."
   },
   {
     "id": "sangoshuiro",
@@ -102,7 +108,8 @@
     "tags": ["赤", "橙", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Modern hue derived from coral (sango) with heightened vermilion saturation."
   },
   {
     "id": "karakurenai",
@@ -117,7 +124,8 @@
     "tags": ["赤", "ピンク", "染色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after deeply dyed safflower crimson produced by traditional intensive dyeing."
   },
   {
     "id": "beniiro",
@@ -132,7 +140,8 @@
     "tags": ["赤", "染色", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from beni, the precious red dye extracted from safflower petals."
   },
   {
     "id": "akaneiro",
@@ -147,7 +156,8 @@
     "tags": ["赤", "染色", "植物", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Ancient color named after madder root (akane), one of Japan's oldest red plant dyes."
   },
   {
     "id": "enji",
@@ -162,7 +172,8 @@
     "tags": ["赤", "染色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from enji, a classical deep crimson dye and cosmetic pigment."
   },
   {
     "id": "suou",
@@ -177,7 +188,8 @@
     "tags": ["赤", "茶", "染色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after dyeing with heartwood from the sappanwood tree (suou)."
   },
   {
     "id": "shuiro",
@@ -192,7 +204,8 @@
     "tags": ["赤", "橙", "顔料", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after shu (vermilion), the bright red mineral pigment made from cinnabar (mercuric sulfide)."
   },
   {
     "id": "hiiro",
@@ -207,7 +220,8 @@
     "tags": ["赤", "染色", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Ancient deep scarlet dyed using madder root and wood-ash lye mordant."
   },
   {
     "id": "entaniro",
@@ -222,7 +236,8 @@
     "tags": ["赤", "橙", "顔料", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after entan (red lead), historically used in pigments and anti-rust primers."
   },
   {
     "id": "tobiiro",
@@ -237,7 +252,8 @@
     "tags": ["赤", "茶", "鳥", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the reddish-brown plumage of the black kite (tobi) bird of prey."
   },
   {
     "id": "azukiiro",
@@ -252,7 +268,8 @@
     "tags": ["赤", "茶", "植物", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the deep reddish-brown skin of azuki red beans."
   },
   {
     "id": "bengalairo",
@@ -267,7 +284,8 @@
     "tags": ["赤", "茶", "顔料", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from Bengara iron-oxide red pigment originally imported via Bengal, India."
   },
   {
     "id": "ebicha",
@@ -282,7 +300,8 @@
     "tags": ["赤", "茶", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the reddish-brown shell color of the Japanese spiny lobster (ise-ebi)."
   },
   {
     "id": "beniebicha",
@@ -297,7 +316,8 @@
     "tags": ["赤", "茶", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Crimson-tinted maroon variant popularized for Meiji-era schoolgirl hakama skirts."
   },
   {
     "id": "tsutsujiiro",
@@ -312,7 +332,8 @@
     "tags": ["赤", "紫", "植物", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after vivid magenta-pink azalea blossoms (tsutsuji)."
   },
   {
     "id": "botaniro",
@@ -327,7 +348,8 @@
     "tags": ["赤", "紫", "植物", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from the vibrant petals of the tree peony (botan)."
   },
   {
     "id": "benimurasaki",
@@ -342,7 +364,8 @@
     "tags": ["紫", "赤", "染色", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from combined dyeing with safflower crimson (beni) and gromwell-root purple (murasaki)."
   },
   {
     "id": "umemurasaki",
@@ -357,7 +380,8 @@
     "tags": ["紫", "赤", "植物", "JIS慣用色名", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Edo-period purple hue styled after dark red plum blossoms."
   },
   {
     "id": "ebiiro",
@@ -372,7 +396,8 @@
     "tags": ["紫", "赤", "植物", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the dark purple berries of the wild crimson glory vine (ebikazura)."
   },
   {
     "id": "ouni",
@@ -387,7 +412,8 @@
     "tags": ["橙", "赤", "染色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the imperial sun-orange robe hue of the Crown Prince, dyed with safflower and gardenia."
   },
   {
     "id": "kakiiro",
@@ -402,7 +428,8 @@
     "tags": ["橙", "植物", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after ripe Japanese persimmon fruit (kaki)."
   },
   {
     "id": "kabairo",
@@ -417,7 +444,8 @@
     "tags": ["橙", "茶", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from the warm russet bark of birch-cherry trees or cattail spikes."
   },
   {
     "id": "rengairo",
@@ -432,7 +460,8 @@
     "tags": ["茶", "赤", "建築", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after red fired bricks used in modernizing Meiji-era architecture."
   },
   {
     "id": "hiwadairo",
@@ -447,7 +476,8 @@
     "tags": ["茶", "植物", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the reddish-brown bark of hinoki cypress used in traditional shingle roofing."
   },
   {
     "id": "kuriiro",
@@ -462,7 +492,8 @@
     "tags": ["茶", "植物", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the glossy dark brown shell of chestnuts (kuri)."
   },
   {
     "id": "taisha",
@@ -477,7 +508,8 @@
     "tags": ["橙", "茶", "顔料", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after red ochre (taishaseki), a natural iron-oxide clay mineral pigment."
   },
   {
     "id": "rakudairo",
@@ -492,7 +524,8 @@
     "tags": ["茶", "橙", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Modern conventional name derived from camel hair coat colors."
   },
   {
     "id": "akakuchiba",
@@ -507,7 +540,8 @@
     "tags": ["橙", "茶", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from one of the Heian Kasane-no-Irome autumn layered combinations called kuchiba."
   },
   {
     "id": "hadairo",
@@ -522,7 +556,8 @@
     "tags": ["橙", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "JIS conventional color name historically derived from fair peach skin tones."
   },
   {
     "id": "daidaiiro",
@@ -537,7 +572,8 @@
     "tags": ["橙", "植物", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the bright orange peel of the bitter orange (daidai) citrus."
   },
   {
     "id": "chairo",
@@ -552,7 +588,8 @@
     "tags": ["茶", "染色", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from textile dyeing with boiled tea-leaf infusions."
   },
   {
     "id": "kogecha",
@@ -567,7 +604,8 @@
     "tags": ["茶", "黒", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Traditional descriptive color name meaning dark scorched-tea brown."
   },
   {
     "id": "kourozen",
@@ -582,7 +620,8 @@
     "tags": ["茶", "染色", "禁色", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from the sumac-and-sappanwood forbidden color (kinjiki) reserved for the Emperor's ceremonial robes."
   },
   {
     "id": "kohakuiro",
@@ -597,7 +636,8 @@
     "tags": ["茶", "黄", "鉱物・宝石", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after translucent fossilized tree resin (amber / kohaku)."
   },
   {
     "id": "amairo",
@@ -612,7 +652,8 @@
     "tags": ["茶", "白", "植物", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after unbleached flax fibers (ama)."
   },
   {
     "id": "kuchibairo",
@@ -627,7 +668,8 @@
     "tags": ["茶", "植物", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after fallen, decaying autumn-to-winter leaves (kuchiba)."
   },
   {
     "id": "oudoiro",
@@ -642,7 +684,8 @@
     "tags": ["黄", "茶", "顔料", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after natural yellow ochre (oudo) mineral earth pigment."
   },
   {
     "id": "tamagoiro",
@@ -657,7 +700,8 @@
     "tags": ["黄", "JIS慣用色名", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the warm golden yellow of egg yolks."
   },
   {
     "id": "kogane",
@@ -672,7 +716,8 @@
     "tags": ["黄", "鉱物・宝石", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after metallic gold (kogane)."
   },
   {
     "id": "hachimitsuiro",
@@ -687,7 +732,8 @@
     "tags": ["黄", "茶", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the warm golden hue of natural honey."
   },
   {
     "id": "ukoniro",
@@ -702,7 +748,8 @@
     "tags": ["黄", "染色", "植物", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from plant dyeing with turmeric root (ukon)."
   },
   {
     "id": "kariyasuiro",
@@ -717,7 +764,8 @@
     "tags": ["黄", "染色", "植物", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from plant dyeing with kariyasu (Arthraxon hispidus) grass."
   },
   {
     "id": "zougeiro",
@@ -732,7 +780,8 @@
     "tags": ["白", "黄", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the warm off-white tone of natural ivory."
   },
   {
     "id": "torinokoiro",
@@ -747,7 +796,8 @@
     "tags": ["白", "黄", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after bird eggshells and traditional torinoko handmade washi paper."
   },
   {
     "id": "remoniro",
@@ -762,7 +812,8 @@
     "tags": ["黄", "植物", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Modern color name derived from lemon citrus fruit."
   },
   {
     "id": "kikuchinashi",
@@ -777,7 +828,8 @@
     "tags": ["黄", "染色", "植物", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from yellow dyeing with dried cape jasmine / gardenia pods (kuchinashi)."
   },
   {
     "id": "yamabukiiro",
@@ -792,7 +844,8 @@
     "tags": ["黄", "橙", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after golden-yellow Japanese kerria blossoms (yamabuki)."
   },
   {
     "id": "nanohanairo",
@@ -807,7 +860,8 @@
     "tags": ["黄", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after bright yellow rapeseed (canola) flowers."
   },
   {
     "id": "tanpopoiro",
@@ -822,7 +876,8 @@
     "tags": ["黄", "植物", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after yellow dandelion blossoms (tanpopo)."
   },
   {
     "id": "karashiiro",
@@ -837,7 +892,8 @@
     "tags": ["黄", "茶", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after prepared yellow mustard paste (karashi)."
   },
   {
     "id": "uguisuiro",
@@ -852,7 +908,8 @@
     "tags": ["黄緑", "茶", "鳥", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the olive-green plumage of the Japanese bush warbler (uguisu)."
   },
   {
     "id": "rikyucha",
@@ -867,7 +924,8 @@
     "tags": ["茶", "黄緑", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Edo-period fashionable color named after tea master Sen no Rikyu."
   },
   {
     "id": "nataneyuiro",
@@ -882,7 +940,8 @@
     "tags": ["黄", "黄緑", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after pressed rapeseed lamp oil (nataneyu)."
   },
   {
     "id": "miruiro",
@@ -897,7 +956,8 @@
     "tags": ["緑", "黄緑", "茶", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the dark olive-green seaweed miru (Codium fragile)."
   },
   {
     "id": "hiwairo",
@@ -912,7 +972,8 @@
     "tags": ["黄緑", "黄", "鳥", "JIS慣用色名", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the yellowish-green plumage of the Eurasian siskin songbird (hiwa)."
   },
   {
     "id": "hiwamoegi",
@@ -927,7 +988,8 @@
     "tags": ["黄緑", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Compound color combining siskin yellow-green (hiwa) and fresh sprout green (moegi)."
   },
   {
     "id": "matchairo",
@@ -942,7 +1004,8 @@
     "tags": ["緑", "黄緑", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after stone-ground powdered green tea (matcha) used in tea ceremony."
   },
   {
     "id": "yanagiiro",
@@ -957,7 +1020,8 @@
     "tags": ["黄緑", "緑", "植物", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from fresh willow leaves and Heian Kasane-no-Irome layered robes."
   },
   {
     "id": "kokeiro",
@@ -972,7 +1036,8 @@
     "tags": ["緑", "黄緑", "植物", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after forest moss (koke)."
   },
   {
     "id": "wakakusairo",
@@ -987,7 +1052,8 @@
     "tags": ["黄緑", "緑", "植物", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after fresh spring meadow grass (wakakusa)."
   },
   {
     "id": "moegi",
@@ -1002,7 +1068,8 @@
     "tags": ["黄緑", "緑", "植物", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after young spring shoots and budding leaves sprouting in early spring."
   },
   {
     "id": "matsubairo",
@@ -1017,7 +1084,8 @@
     "tags": ["緑", "植物", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after evergreen pine needles (matsuba)."
   },
   {
     "id": "kimidori",
@@ -1032,7 +1100,8 @@
     "tags": ["黄緑", "緑", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Basic descriptive color term sitting between yellow and green."
   },
   {
     "id": "tokiwairo",
@@ -1047,7 +1116,8 @@
     "tags": ["緑", "植物", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after evergreen trees (tokiwa), such as pines and Japanese cedars."
   },
   {
     "id": "chitosemidori",
@@ -1062,7 +1132,8 @@
     "tags": ["緑", "植物", "JIS慣用色名", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from deep pine green symbolizing longevity of a thousand years."
   },
   {
     "id": "midori",
@@ -1077,7 +1148,8 @@
     "tags": ["緑", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Fundamental Japanese color word rooted in midori (fresh spring sprouts)."
   },
   {
     "id": "wakatakeiro",
@@ -1092,7 +1164,8 @@
     "tags": ["緑", "青緑", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after young green bamboo culms (wakatake)."
   },
   {
     "id": "seijiiro",
@@ -1107,7 +1180,8 @@
     "tags": ["緑", "青緑", "陶磁器", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after pale blue-green celadon porcelain glaze (seiji) fired in East Asia."
   },
   {
     "id": "byakuroku",
@@ -1122,7 +1196,8 @@
     "tags": ["緑", "白", "顔料", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after byakuroku, a finely ground mineral pigment made from malachite."
   },
   {
     "id": "fukagawanezu",
@@ -1137,7 +1212,8 @@
     "tags": ["灰", "緑", "青緑", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Edo-era chic greenish-gray popularized by geisha in Tokyo's Fukagawa district."
   },
   {
     "id": "asagiiro",
@@ -1152,7 +1228,8 @@
     "tags": ["青緑", "青", "染色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from light indigo dyeing or the pale blue-green hue of Welsh onion leaves."
   },
   {
     "id": "shinbashiiro",
@@ -1167,7 +1244,8 @@
     "tags": ["青", "青緑", "染色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Modern synthetic turquoise dye color popularized by geisha in Tokyo's Shinbashi district."
   },
   {
     "id": "aotakeiro",
@@ -1182,7 +1260,8 @@
     "tags": ["青緑", "緑", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after freshly cut verdant bamboo stems."
   },
   {
     "id": "tetsuiro",
@@ -1197,7 +1276,8 @@
     "tags": ["青緑", "黒", "JIS慣用色名", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from the dark blue-green cast of tempered or blackened iron."
   },
   {
     "id": "mizuasagi",
@@ -1212,7 +1292,8 @@
     "tags": ["青", "青緑", "染色", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after a lighter, watery indigo dye bath paler than standard asagiiro."
   },
   {
     "id": "kamenozoki",
@@ -1227,7 +1308,8 @@
     "tags": ["青", "染色", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from the very first pale dip into an indigo dye vat, as though glimpsing into the jar."
   },
   {
     "id": "nandoiro",
@@ -1242,7 +1324,8 @@
     "tags": ["青", "青緑", "染色", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Traditionally attributed to the blue-green curtains or storage cloths of household storerooms (nando)."
   },
   {
     "id": "mizuiro",
@@ -1257,7 +1340,8 @@
     "tags": ["青", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Basic Japanese color term inspired by clear, shallow water."
   },
   {
     "id": "wasurenagusairo",
@@ -1272,7 +1356,8 @@
     "tags": ["青", "植物", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after sky-blue forget-me-not blossoms (wasurenagusa)."
   },
   {
     "id": "sorairo",
@@ -1287,7 +1372,8 @@
     "tags": ["青", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Basic color term derived from a clear daytime sky."
   },
   {
     "id": "aiiro",
@@ -1302,7 +1388,8 @@
     "tags": ["青", "染色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Traditional blue color obtained by dyeing with Japanese indigo (tadeai)."
   },
   {
     "id": "koiai",
@@ -1317,7 +1404,8 @@
     "tags": ["青", "染色", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from deeply and repeatedly dyed indigo fabric."
   },
   {
     "id": "hanadairo",
@@ -1332,7 +1420,8 @@
     "tags": ["青", "染色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Ancient blue color name associated with Asiatic dayflower juice and clear indigo dyeing."
   },
   {
     "id": "tsuyukusairo",
@@ -1347,7 +1436,8 @@
     "tags": ["青", "植物", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the bright blue dye rubbed directly from dayflower (tsuyukusa) petals."
   },
   {
     "id": "konjou",
@@ -1362,7 +1452,8 @@
     "tags": ["青", "顔料", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from deep mineral blue pigments and imported Prussian blue."
   },
   {
     "id": "ruriiro",
@@ -1377,7 +1468,8 @@
     "tags": ["青", "鉱物・宝石", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after lapis lazuli (ruri), one of the Seven Treasures of Buddhism."
   },
   {
     "id": "gunjouiro",
@@ -1392,7 +1484,8 @@
     "tags": ["青", "顔料", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after gunjou (ultramarine mineral pigment) ground from natural azurite."
   },
   {
     "id": "koniro",
@@ -1407,7 +1500,8 @@
     "tags": ["青", "染色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Traditional dark navy hue produced through deep, multi-bath indigo dyeing."
   },
   {
     "id": "konkikyou",
@@ -1422,7 +1516,8 @@
     "tags": ["青", "紫", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Traditional compound color combining dark indigo (kon) and Chinese bellflower blue-violet (kikyou)."
   },
   {
     "id": "tetsukon",
@@ -1437,7 +1532,8 @@
     "tags": ["青", "黒", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from very dark, iron-toned indigo dyeing."
   },
   {
     "id": "kikyoiro",
@@ -1452,7 +1548,8 @@
     "tags": ["紫", "青", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the violet-blue blossoms of the Chinese bellflower (kikyou)."
   },
   {
     "id": "sumireiro",
@@ -1467,7 +1564,8 @@
     "tags": ["紫", "青", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after wild violet flowers (sumire)."
   },
   {
     "id": "ajisaiiro",
@@ -1482,7 +1580,8 @@
     "tags": ["紫", "青", "植物"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after hydrangea flowers (ajisai)."
   },
   {
     "id": "fujiiro",
@@ -1497,7 +1596,8 @@
     "tags": ["紫", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after wisteria blossoms (fuji), frequently celebrated in Heian court literature."
   },
   {
     "id": "edomurasaki",
@@ -1512,7 +1612,8 @@
     "tags": ["紫", "染色", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Edo-era purple dyed with gromwell root grown on the Musashino plain."
   },
   {
     "id": "ayameiro",
@@ -1527,7 +1628,8 @@
     "tags": ["紫", "植物", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from Japanese iris blossoms (ayame) and seasonal Tango-no-Sekku Kasane-no-Irome robes."
   },
   {
     "id": "murasaki",
@@ -1542,7 +1644,8 @@
     "tags": ["紫", "染色", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Ancient core color name derived from dyeing with gromwell root (shikon / murasakiso)."
   },
   {
     "id": "shikon",
@@ -1557,7 +1660,8 @@
     "tags": ["紫", "黒", "染色", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from deep dyeing layering purple gromwell over an indigo under-dye."
   },
   {
     "id": "kodaimurasaki",
@@ -1572,7 +1676,8 @@
     "tags": ["紫", "染色", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Modern term distinguishing classical Kyoto-style muted purple from bluer Edo purple."
   },
   {
     "id": "nasukon",
@@ -1587,7 +1692,8 @@
     "tags": ["紫", "黒", "植物", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the dark purple-black skin of ripe eggplants (nasu)."
   },
   {
     "id": "aonibi",
@@ -1602,7 +1708,8 @@
     "tags": ["灰", "青", "伝統色", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Blue-tinted dull gray worn in Heian mourning garments and monastic robes."
   },
   {
     "id": "shiro",
@@ -1617,7 +1724,8 @@
     "tags": ["白", "無彩色", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "One of Japan's four ancient primary color words (red, black, blue, white)."
   },
   {
     "id": "gofuniro",
@@ -1632,7 +1740,8 @@
     "tags": ["白", "顔料", "無彩色", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after gofun, a chalk-white pigment ground from weathered oyster and clam shells."
   },
   {
     "id": "kinariiro",
@@ -1647,7 +1756,8 @@
     "tags": ["白", "黄", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from the natural hue of unbleached, undyed raw silk or cotton cloth."
   },
   {
     "id": "unohanairo",
@@ -1662,7 +1772,8 @@
     "tags": ["白", "植物", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after the white blossoms of the deutzia shrub (unohana)."
   },
   {
     "id": "ginnezu",
@@ -1677,7 +1788,8 @@
     "tags": ["灰", "無彩色", "JIS慣用色名", "日本の色一覧", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "One of the celebrated '48 browns and 100 grays' aesthetic grays of the Edo period."
   },
   {
     "id": "nibiiro",
@@ -1692,7 +1804,8 @@
     "tags": ["灰", "無彩色", "染色", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Classical dull gray used since the Heian period for mourning dress and clerical robes."
   },
   {
     "id": "rikyunezu",
@@ -1707,7 +1820,8 @@
     "tags": ["灰", "緑", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Edo-period greenish slate gray named after the wabi-sabi aesthetic of tea master Sen no Rikyu."
   },
   {
     "id": "nezumiiro",
@@ -1722,7 +1836,8 @@
     "tags": ["灰", "無彩色", "JIS慣用色名", "日本の色一覧", "和色記事"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after mouse fur gray, branching into countless Edo gray nuances."
   },
   {
     "id": "sumiiro",
@@ -1737,7 +1852,8 @@
     "tags": ["黒", "灰", "無彩色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after traditional pine-soot sumi ink used in calligraphy and painting."
   },
   {
     "id": "keshizumiiro",
@@ -1752,7 +1868,8 @@
     "tags": ["黒", "灰", "無彩色", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after extinguished charcoal embers saved in a brazier or hearth."
   },
   {
     "id": "tetsuguro",
@@ -1767,7 +1884,8 @@
     "tags": ["黒", "無彩色", "JIS慣用色名"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Derived from black iron-oxide pigments and forged iron surfaces."
   },
   {
     "id": "kuro",
@@ -1782,7 +1900,8 @@
     "tags": ["黒", "無彩色", "JIS慣用色名", "日本の色一覧", "和色記事", "伝統色"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "One of Japan's four ancient primary color words."
   },
   {
     "id": "shikkoku",
@@ -1797,7 +1916,8 @@
     "tags": ["黒", "無彩色", "JIS慣用色名", "日本の色一覧"],
     "status": "published",
     "createdAt": "2026-11-28",
-    "updatedAt": "2026-11-28"
+    "updatedAt": "2026-11-28",
+    "englishOrigin": "Named after deep, glossy black lacquerware (urushi)."
   },
   {
     "id": "barairo",
@@ -5550,7 +5670,8 @@
     "tags": ["青", "青緑", "空", "伝統色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from Song-dynasty celadon glazes and the poetic ideal of clear sky blue after rain."
   },
   {
     "id": "koimurasaki",
@@ -5565,7 +5686,8 @@
     "tags": ["紫", "黒", "染色", "伝統色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Ancient imperial high-rank color achieved through repeated gromwell-root dyeing."
   },
   {
     "id": "dodomeiro",
@@ -5580,7 +5702,8 @@
     "tags": ["紫", "赤", "植物", "慣用色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from 'dodome', a regional Kanto/Koshin dialect word for dark purple mulberries."
   },
   {
     "id": "douiro",
@@ -5595,7 +5718,8 @@
     "tags": ["茶", "橙", "金属", "慣用色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Conventional color name derived from metallic copper."
   },
   {
     "id": "chakashoku",
@@ -5610,7 +5734,8 @@
     "tags": ["茶", "赤", "慣用色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Descriptive Japanese color name for deep reddish-russet brown."
   },
   {
     "id": "tochikurige",
@@ -5625,7 +5750,8 @@
     "tags": ["茶", "動物", "伝統色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Originally a dark chestnut bay horse coat term established in Japanese color usage."
   },
   {
     "id": "haikasshoku",
@@ -5640,7 +5766,8 @@
     "tags": ["茶", "灰", "慣用色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Conventional descriptive color name for grayish-brown taupe."
   },
   {
     "id": "aohaiiro",
@@ -5655,7 +5782,8 @@
     "tags": ["青", "灰", "慣用色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Descriptive Japanese color term denoting a cool blue-tinted gray."
   },
   {
     "id": "anryokushoku",
@@ -5670,7 +5798,8 @@
     "tags": ["緑", "黒", "慣用色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Descriptive Japanese color term for dark green, also used in railway livery nomenclature."
   },
   {
     "id": "meiryokushoku",
@@ -5685,7 +5814,8 @@
     "tags": ["緑", "黄緑", "慣用色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Conventional technical and industrial Japanese color name for bright green."
   },
   {
     "id": "kokutetsu-ao-2",
@@ -5700,7 +5830,8 @@
     "tags": ["青", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ao-3",
@@ -5715,7 +5846,8 @@
     "tags": ["青", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ao-15",
@@ -5730,7 +5862,8 @@
     "tags": ["青", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ao-20",
@@ -5745,7 +5878,8 @@
     "tags": ["青", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ao-22",
@@ -5760,7 +5894,8 @@
     "tags": ["青", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ao-23",
@@ -5775,7 +5910,8 @@
     "tags": ["青", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ao-24",
@@ -5790,7 +5926,8 @@
     "tags": ["青", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ao-26",
@@ -5805,7 +5942,8 @@
     "tags": ["青", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-aka-1",
@@ -5820,7 +5958,8 @@
     "tags": ["赤", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-aka-2",
@@ -5835,7 +5974,8 @@
     "tags": ["赤", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-aka-3",
@@ -5850,7 +5990,8 @@
     "tags": ["赤", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-aka-7",
@@ -5865,7 +6006,8 @@
     "tags": ["茶", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-aka-11",
@@ -5880,7 +6022,8 @@
     "tags": ["赤", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-aka-13",
@@ -5895,7 +6038,8 @@
     "tags": ["赤", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-aka-14",
@@ -5910,7 +6054,8 @@
     "tags": ["赤", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ki-1",
@@ -5925,7 +6070,8 @@
     "tags": ["黄", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ki-5",
@@ -5940,7 +6086,8 @@
     "tags": ["黄", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-ki-6",
@@ -5955,7 +6102,8 @@
     "tags": ["黄", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-kimidori-6",
@@ -5970,7 +6118,8 @@
     "tags": ["黄緑", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-midori-1",
@@ -5985,7 +6134,8 @@
     "tags": ["緑", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-midori-2",
@@ -6000,7 +6150,8 @@
     "tags": ["緑", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-midori-14",
@@ -6015,7 +6166,8 @@
     "tags": ["緑", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-midori-15",
@@ -6030,7 +6182,8 @@
     "tags": ["緑", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-usumidori-5",
@@ -6045,7 +6198,8 @@
     "tags": ["緑", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-aomidori-1",
@@ -6060,7 +6214,8 @@
     "tags": ["青緑", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-aomidori-6",
@@ -6075,7 +6230,8 @@
     "tags": ["青緑", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-haimidori-3",
@@ -6090,7 +6246,8 @@
     "tags": ["灰", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-shuiro-1",
@@ -6105,7 +6262,8 @@
     "tags": ["橙", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-shuiro-3",
@@ -6120,7 +6278,8 @@
     "tags": ["赤", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-shuiro-4",
@@ -6135,7 +6294,8 @@
     "tags": ["橙", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-shuiro-5",
@@ -6150,7 +6310,8 @@
     "tags": ["橙", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-budou-1",
@@ -6165,7 +6326,8 @@
     "tags": ["茶", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-budou-2",
@@ -6180,7 +6342,8 @@
     "tags": ["茶", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-budou-3",
@@ -6195,7 +6358,8 @@
     "tags": ["赤", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-tobiiro-2",
@@ -6210,7 +6374,8 @@
     "tags": ["茶", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-kikasshoku-2",
@@ -6225,7 +6390,8 @@
     "tags": ["茶", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-nezumi-1",
@@ -6240,7 +6406,8 @@
     "tags": ["灰", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-haiiro-8",
@@ -6255,7 +6422,8 @@
     "tags": ["灰", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-haiiro-9",
@@ -6270,7 +6438,8 @@
     "tags": ["灰", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "kokutetsu-shiro-3",
@@ -6285,7 +6454,8 @@
     "tags": ["白", "国鉄色", "近現代の和色", "Wikidata"],
     "status": "published",
     "createdAt": "2026-11-30",
-    "updatedAt": "2026-11-30"
+    "updatedAt": "2026-11-30",
+    "englishOrigin": "Derived from the Japanese National Railways (JNR) rolling stock color standard."
   },
   {
     "id": "koiki",
@@ -6300,7 +6470,8 @@
     "tags": ["黄", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Recorded in Heian Kasane-no-Irome literature (Ohmae 1988, Table 1), representing rich yellow dyeing."
   },
   {
     "id": "kuromoegi",
@@ -6315,7 +6486,8 @@
     "tags": ["黄緑", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Classical subdued sprout green documented in Heian Kasane-no-Irome palettes (Ohmae 1988, Table 1)."
   },
   {
     "id": "koimoegi",
@@ -6330,7 +6502,8 @@
     "tags": ["黄緑", "緑", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Deep sprout green documented in Heian Kasane-no-Irome dye tables (Ohmae 1988, Table 1)."
   },
   {
     "id": "susumoegi",
@@ -6345,7 +6518,8 @@
     "tags": ["黄緑", "緑", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Muted smoky sprout green documented in Heian Kasane-no-Irome palettes (Ohmae 1988, Table 1)."
   },
   {
     "id": "aoki",
@@ -6360,7 +6534,8 @@
     "tags": ["黄緑", "緑", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Vivid yellowish green recorded in Heian Kasane-no-Irome literature (Ohmae 1988, Table 1)."
   },
   {
     "id": "aoguro",
@@ -6375,7 +6550,8 @@
     "tags": ["緑", "黒", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Deep green-black documented in Heian Kasane-no-Irome palettes (Ohmae 1988, Table 1)."
   },
   {
     "id": "koiao",
@@ -6390,7 +6566,8 @@
     "tags": ["緑", "青緑", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Deep classical green-blue recorded in Heian Kasane-no-Irome palettes (Ohmae 1988, Table 1)."
   },
   {
     "id": "hisoku",
@@ -6405,7 +6582,8 @@
     "tags": ["青緑", "青", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Derived from prized celadon porcelain glazes (hisoku-ji) and Heian court palettes (Ohmae 1988, Table 1)."
   },
   {
     "id": "koihanada",
@@ -6420,7 +6598,8 @@
     "tags": ["青", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Deep indigo-dayflower gradation documented in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   },
   {
     "id": "hanairo",
@@ -6435,7 +6614,8 @@
     "tags": ["青", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Named after Asiatic dayflower petal blue in Heian Kasane-no-Irome literature (Ohmae 1988, Table 1)."
   },
   {
     "id": "usuhanada",
@@ -6450,7 +6630,8 @@
     "tags": ["青", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Pale indigo-dayflower gradation documented in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   },
   {
     "id": "hakuei",
@@ -6465,7 +6646,8 @@
     "tags": ["白", "青", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Lustrous cool off-white documented in Heian Kasane-no-Irome literature (Ohmae 1988, Table 1)."
   },
   {
     "id": "nakamurasaki",
@@ -6480,7 +6662,8 @@
     "tags": ["紫", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Medium gromwell-root purple gradation in Heian Kasane-no-Irome palettes (Ohmae 1988, Table 1)."
   },
   {
     "id": "usumurasaki",
@@ -6495,7 +6678,8 @@
     "tags": ["紫", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Pale gromwell-root purple gradation in Heian Kasane-no-Irome palettes (Ohmae 1988, Table 1)."
   },
   {
     "id": "ususuou",
@@ -6510,7 +6694,8 @@
     "tags": ["赤", "紫", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Pale sappanwood dye gradation documented in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   },
   {
     "id": "usukoubai",
@@ -6525,7 +6710,8 @@
     "tags": ["赤", "紫", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Pale red-plum layered robe gradation in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   },
   {
     "id": "koisuou",
@@ -6540,7 +6726,8 @@
     "tags": ["赤", "紫", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Deep sappanwood dye gradation documented in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   },
   {
     "id": "koikurenai",
@@ -6555,7 +6742,8 @@
     "tags": ["赤", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Deep safflower crimson gradation documented in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   },
   {
     "id": "koikoubai",
@@ -6570,7 +6758,8 @@
     "tags": ["赤", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Deep red-plum layered robe gradation in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   },
   {
     "id": "benibana",
@@ -6585,7 +6774,8 @@
     "tags": ["赤", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Named after the safflower (benibana) dye plant in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   },
   {
     "id": "koiakairo",
@@ -6600,7 +6790,8 @@
     "tags": ["赤", "茶", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Deepened classical akairo robe hue recorded in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   },
   {
     "id": "akairo",
@@ -6615,7 +6806,8 @@
     "tags": ["橙", "黄", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Classical Heian garment color classification documented in Ohmae (1988), Table 1."
   },
   {
     "id": "koikuchiba",
@@ -6630,7 +6822,8 @@
     "tags": ["茶", "黒", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Dark autumn-leaf gradation in Heian kuchiba palettes (Ohmae 1988, Table 1)."
   },
   {
     "id": "usukuchiba",
@@ -6645,7 +6838,8 @@
     "tags": ["茶", "灰", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Pale autumn-leaf gradation in Heian kuchiba palettes (Ohmae 1988, Table 1)."
   },
   {
     "id": "koikouiro",
@@ -6660,6 +6854,7 @@
     "tags": ["茶", "黄", "襲色目", "伝統色"],
     "status": "published",
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "englishOrigin": "Deepened clove-incense dye gradation documented in Heian Kasane-no-Irome (Ohmae 1988, Table 1)."
   }
 ]

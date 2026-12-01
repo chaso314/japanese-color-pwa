@@ -162,7 +162,7 @@
 - [x] TypeScript typecheck成功
 - [x] lint成功
 - [x] unit/integration tests成功
-- [x] E2E主要シナリオ成功（Chromium・サブパス `/japanese-color-pwa/` 上で全5テストケース通過）
+- [x] E2E主要シナリオ成功（Chromium・サブパス `/japanese-color-pwa/` 上で全6テストケース通過）
 - [x] JSON整合性検証成功
 - [x] 出典・ライセンス確認（`src/data/sources.json` 全件記録・テスト検証済み）
 - [x] 色値の表示とコピー一致（E2E Clipboard検証＋単体テスト通過）
