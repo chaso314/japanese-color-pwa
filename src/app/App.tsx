@@ -9,6 +9,7 @@ import {
   createSavedPalettesService,
   type SavedPalettesService,
 } from "../features/saved-palettes/savedPalettesService";
+import { createStorageBackupService, type StorageBackupService } from "../storage/backupService";
 import { getDefaultDatabase } from "../storage/database";
 import { createFavoritesRepository } from "../storage/favoritesRepository";
 import { createPalettesRepository } from "../storage/palettesRepository";
@@ -21,6 +22,7 @@ export interface AppProps {
   repository?: ColorRepository;
   favoritesService?: FavoritesService | null;
   savedPalettesService?: SavedPalettesService | null;
+  backupService?: StorageBackupService | null;
   storageError?: string | null;
 }
 
@@ -28,6 +30,7 @@ function AppContent({
   repository,
   favoritesService,
   savedPalettesService,
+  backupService,
   storageError,
 }: AppProps) {
   const { t } = useLocale();
@@ -47,10 +50,15 @@ function AppContent({
   }, [repository, t.app.datasetLoadErrorDefault]);
 
   const storageState = useMemo(() => {
-    if (favoritesService !== undefined || savedPalettesService !== undefined) {
+    if (
+      favoritesService !== undefined ||
+      savedPalettesService !== undefined ||
+      backupService !== undefined
+    ) {
       return {
         favoritesService: favoritesService ?? null,
         savedPalettesService: savedPalettesService ?? null,
+        backupService: backupService ?? null,
         storageError: storageError ?? null,
       };
     }
@@ -58,26 +66,25 @@ function AppContent({
       return {
         favoritesService: null,
         savedPalettesService: null,
+        backupService: null,
         storageError: null,
       };
     }
     try {
       const db = getDefaultDatabase();
+      const favRepo = createFavoritesRepository(db);
+      const palRepo = createPalettesRepository(db);
       return {
-        favoritesService: createFavoritesService(
-          repositoryState.repository,
-          createFavoritesRepository(db),
-        ),
-        savedPalettesService: createSavedPalettesService(
-          repositoryState.repository,
-          createPalettesRepository(db),
-        ),
+        favoritesService: createFavoritesService(repositoryState.repository, favRepo),
+        savedPalettesService: createSavedPalettesService(repositoryState.repository, palRepo),
+        backupService: createStorageBackupService(favRepo, palRepo),
         storageError: null,
       };
     } catch (error) {
       return {
         favoritesService: null,
         savedPalettesService: null,
+        backupService: null,
         storageError: error instanceof Error ? error.message : t.app.storageUnavailableDefault,
       };
     }
@@ -85,6 +92,7 @@ function AppContent({
     repositoryState.repository,
     favoritesService,
     savedPalettesService,
+    backupService,
     storageError,
     t.app.storageUnavailableDefault,
   ]);
@@ -94,6 +102,7 @@ function AppContent({
       repository={repositoryState.repository}
       favoritesService={storageState.favoritesService}
       savedPalettesService={storageState.savedPalettesService}
+      backupService={storageState.backupService}
       storageError={storageState.storageError}
     />
   ) : (

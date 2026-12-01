@@ -10,12 +10,14 @@ import { ImageExtractionPage } from "../features/image-extraction/ImageExtractio
 import { Palette3DPage } from "../features/palette-3d/Palette3DPage";
 import { SavedCollectionPage } from "../features/saved-palettes/SavedCollectionPage";
 import type { SavedPalettesService } from "../features/saved-palettes/savedPalettesService";
+import type { StorageBackupService } from "../storage/backupService";
 import { Layout } from "./Layout";
 
 export interface AppRoutesProps {
   repository: ColorRepository;
   favoritesService?: FavoritesService | null;
   savedPalettesService?: SavedPalettesService | null;
+  backupService?: StorageBackupService | null;
   storageError?: string | null;
 }
 
@@ -39,6 +41,7 @@ export function AppRoutes({
   repository,
   favoritesService = null,
   savedPalettesService = null,
+  backupService = null,
   storageError = null,
 }: AppRoutesProps) {
   return (
@@ -77,6 +80,7 @@ export function AppRoutes({
               <SavedCollectionPage
                 favoritesService={favoritesService}
                 savedPalettesService={savedPalettesService}
+                backupService={backupService}
                 storageError={storageError}
               />
             }

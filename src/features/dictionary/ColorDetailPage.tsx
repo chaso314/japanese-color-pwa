@@ -8,7 +8,14 @@ import { useLocale } from "../../hooks/useLocale";
 import {
   formatColorPrimaryName,
   formatColorSecondaryName,
+  formatTagLabel,
+  formatValueConversionNote,
+  formatValueNotes,
   getColorDescription,
+  getColorOrigin,
+  getSourceAuthorPublisher,
+  getSourceLicenseTerms,
+  getSourceTitle,
 } from "../../i18n/colorDisplay";
 import type { FavoritesService } from "../favorites/favoritesService";
 import { getCategoryLabel, getReliabilityLabel } from "../../utils/colorLabels";
@@ -84,6 +91,11 @@ export function ColorDetailPage({
   const primaryName = formatColorPrimaryName(color, locale);
   const secondaryName = formatColorSecondaryName(color, locale);
   const localizedDescription = getColorDescription(color, locale);
+  const localizedOrigin = getColorOrigin(color, locale);
+  const localizedAuthorPublisher = getSourceAuthorPublisher(selectedValue.source, locale);
+  const localizedLicenseTerms = getSourceLicenseTerms(selectedValue.source, locale);
+  const localizedConversionNote = formatValueConversionNote(selectedValue.value, locale);
+  const localizedValueNotes = formatValueNotes(selectedValue.value, locale);
   const isFavorite = favoriteState.valueId === selectedValue.value.id && favoriteState.active;
 
   const handleSelectValue = (nextValueId: string) => {
@@ -141,17 +153,17 @@ export function ColorDetailPage({
           {localizedDescription ? (
             <p className={styles.description}>{localizedDescription}</p>
           ) : null}
-          {color.origin ? (
+          {localizedOrigin ? (
             <p className={styles.origin}>
               {t.detail.originLabel}
-              {color.origin}
+              {localizedOrigin}
             </p>
           ) : null}
           {color.tags.length > 0 ? (
             <div className={styles.tagList} aria-label={t.detail.tagsAriaLabel}>
               {color.tags.map((tag) => (
                 <Link key={tag} to={`/?q=${encodeURIComponent(tag)}`} className={styles.tagLink}>
-                  #{tag}
+                  #{formatTagLabel(tag, locale)}
                 </Link>
               ))}
             </div>
@@ -218,9 +230,11 @@ export function ColorDetailPage({
                   />
                   <span className={styles.variantText}>
                     <span className={styles.variantHex} translate="no">
-                      {item.calculated.hex}（{roleLabel}）
+                      {locale === "en"
+                        ? `${item.calculated.hex} (${roleLabel})`
+                        : `${item.calculated.hex}（${roleLabel}）`}
                     </span>
-                    <span>{item.source.title}</span>
+                    <span>{getSourceTitle(item.source, locale)}</span>
                   </span>
                 </button>
               );
@@ -244,16 +258,12 @@ export function ColorDetailPage({
         <dl className={styles.dl}>
           <div className={styles.dlRow}>
             <dt className={styles.dt}>{t.detail.sourceTitle}</dt>
-            <dd className={styles.dd}>{selectedValue.source.title}</dd>
+            <dd className={styles.dd}>{getSourceTitle(selectedValue.source, locale)}</dd>
           </div>
-          {selectedValue.source.author || selectedValue.source.publisher ? (
+          {localizedAuthorPublisher ? (
             <div className={styles.dlRow}>
               <dt className={styles.dt}>{t.detail.sourceAuthorPublisher}</dt>
-              <dd className={styles.dd}>
-                {[selectedValue.source.author, selectedValue.source.publisher]
-                  .filter(Boolean)
-                  .join(" / ")}
-              </dd>
+              <dd className={styles.dd}>{localizedAuthorPublisher}</dd>
             </div>
           ) : null}
           <div className={styles.dlRow}>
@@ -271,26 +281,22 @@ export function ColorDetailPage({
               </dd>
             </div>
           ) : null}
-          {selectedValue.value.conversionNote ? (
+          {localizedConversionNote ? (
             <div className={styles.dlRow}>
               <dt className={styles.dt}>{t.detail.conversionNote}</dt>
-              <dd className={styles.dd}>{selectedValue.value.conversionNote}</dd>
+              <dd className={styles.dd}>{localizedConversionNote}</dd>
             </div>
           ) : null}
-          {selectedValue.value.notes ? (
+          {localizedValueNotes ? (
             <div className={styles.dlRow}>
               <dt className={styles.dt}>{t.detail.valueNotes}</dt>
-              <dd className={styles.dd}>{selectedValue.value.notes}</dd>
+              <dd className={styles.dd}>{localizedValueNotes}</dd>
             </div>
           ) : null}
-          {selectedValue.source.license || selectedValue.source.usageTerms ? (
+          {localizedLicenseTerms ? (
             <div className={styles.dlRow}>
               <dt className={styles.dt}>{t.detail.licenseTerms}</dt>
-              <dd className={styles.dd}>
-                {[selectedValue.source.license, selectedValue.source.usageTerms]
-                  .filter(Boolean)
-                  .join(" — ")}
-              </dd>
+              <dd className={styles.dd}>{localizedLicenseTerms}</dd>
             </div>
           ) : null}
           {selectedValue.source.accessedAt ? (

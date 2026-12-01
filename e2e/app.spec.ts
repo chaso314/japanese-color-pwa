@@ -220,6 +220,23 @@ test.describe("和色パレット E2E シナリオ", () => {
       "no",
     );
     await expect(page.getByTestId("value-button-HEX")).toHaveAttribute("translate", "no");
+    await expect(page.getByText(/Origin: Named after/)).toBeVisible();
+    await expect(page.getByRole("link", { name: "#Cherry blossom" })).toBeVisible();
+
+    // 英語モードでの一括コピー（CSS Vars）およびバックアップ UI 表示確認
+    await page.getByRole("link", { name: "Propose Harmony" }).click();
+    await page.getByRole("button", { name: "CSS Vars" }).click();
+    await expect(page.getByText("Copied palette in CSS Vars format")).toBeVisible();
+
+    await page.goto("./#/saved");
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Local Backup (JSON)" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Export JSON" }).click();
+    await expect(page.getByText(/Exported backup \(/)).toBeVisible();
+
+    // 元の和色詳細へ戻り、日本語表示に戻したとき元の和色表記に戻ること
+    await page.goto("./#/dictionary/sakurairo");
 
     // 390x844 モバイル画面でもヘッダーに JA / EN ＋ テーマトグルが横溢れせず収まること
     await page.setViewportSize({ width: 390, height: 844 });
@@ -232,6 +249,7 @@ test.describe("和色パレット E2E シナリオ", () => {
     await page.getByTestId("language-toggle").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     await expect(page.getByRole("heading", { level: 1, name: "桜色" })).toBeVisible();
+    await expect(page.getByText(/由来：山桜/)).toBeVisible();
   });
 
   test("Service Worker 登録後のオフライン再起動で主要機能が動作する", async ({ page, context }) => {

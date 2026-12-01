@@ -6,10 +6,20 @@ import { ColorValueDisplay } from "../../components/ColorValueDisplay";
 import { ErrorState } from "../../components/ErrorState";
 import type { ColorRepository, ColorValueWithSource } from "../../data/colorRepository";
 import { getReadableTextColor } from "../../domain/color/colorFormatter";
+import {
+  formatPaletteExport,
+  fromResolvedHarmonyResult,
+  type PaletteExportFormat,
+} from "../../domain/harmony/paletteExporter";
+import { copyText } from "../../utils/clipboard";
 import type { FavoritesService } from "../favorites/favoritesService";
 import type { SavedPalettesService } from "../saved-palettes/savedPalettesService";
 import { useLocale } from "../../hooks/useLocale";
-import { formatColorPrimaryName, formatColorSecondaryName } from "../../i18n/colorDisplay";
+import {
+  formatColorPrimaryName,
+  formatColorSecondaryName,
+  getSourceTitle,
+} from "../../i18n/colorDisplay";
 import { getDirectionLabel, getTierLabel } from "../../utils/colorLabels";
 import styles from "./HarmonyPage.module.css";
 import { generateHarmonyPalette, pickRandomBaseColorValueId } from "./harmonyService";
@@ -251,6 +261,19 @@ export function HarmonyPage({
     }
   };
 
+  const handleBulkCopy = async (format: PaletteExportFormat, formatLabel: string) => {
+    const resolvedName = paletteName.trim();
+    const exportable = fromResolvedHarmonyResult(
+      harmonyResult,
+      resolvedName.length > 0 ? resolvedName : undefined,
+    );
+    const copied = await copyText(formatPaletteExport(exportable, format));
+    setFeedback({
+      type: copied ? "ok" : "error",
+      text: copied ? t.harmony.bulkCopySuccess(formatLabel) : t.harmony.bulkCopyFailed(formatLabel),
+    });
+  };
+
   const baseIsFavorite = favoriteIds.has(harmonyResult.baseValue.value.id);
   const basePrimaryName = formatColorPrimaryName(harmonyResult.baseColor, locale);
   const baseReferenceNote =
@@ -326,11 +349,10 @@ export function HarmonyPage({
             </div>
             <p className={styles.baseSub}>
               {t.harmony.sourceLineLabel}
-              {harmonyResult.baseValue.source.title}（
-              {harmonyResult.baseValue.value.role === "preferred"
-                ? t.harmony.prefBadge
-                : t.harmony.altBadge}
-              ）
+              {getSourceTitle(harmonyResult.baseValue.source, locale)}
+              {locale === "en"
+                ? ` (${harmonyResult.baseValue.value.role === "preferred" ? t.harmony.prefBadge : t.harmony.altBadge})`
+                : `（${harmonyResult.baseValue.value.role === "preferred" ? t.harmony.prefBadge : t.harmony.altBadge}）`}
             </p>
             <ColorValueDisplay calculated={harmonyResult.baseValue.calculated} />
           </div>
@@ -352,6 +374,31 @@ export function HarmonyPage({
             {t.harmony.saveButton}
           </button>
         </form>
+
+        <div className={styles.bulkCopyRow} role="group" aria-label={t.harmony.bulkCopyLabel}>
+          <span className={styles.bulkCopyLabel}>{t.harmony.bulkCopyLabel}</span>
+          <button
+            type="button"
+            className={styles.bulkCopyButton}
+            onClick={() => void handleBulkCopy("css", t.harmony.bulkCopyCssButton)}
+          >
+            {t.harmony.bulkCopyCssButton}
+          </button>
+          <button
+            type="button"
+            className={styles.bulkCopyButton}
+            onClick={() => void handleBulkCopy("json", t.harmony.bulkCopyJsonButton)}
+          >
+            {t.harmony.bulkCopyJsonButton}
+          </button>
+          <button
+            type="button"
+            className={styles.bulkCopyButton}
+            onClick={() => void handleBulkCopy("csv", t.harmony.bulkCopyCsvButton)}
+          >
+            {t.harmony.bulkCopyCsvButton}
+          </button>
+        </div>
 
         {harmonyResult.raw.baseReliability !== "reliable" && baseReferenceNote ? (
           <div className={styles.noticeBox} role="note">

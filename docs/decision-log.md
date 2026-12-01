@@ -46,6 +46,8 @@
 | D-040 | アプリ内日英バイリンガル対応（`JA / EN`）・Dataset v0.3.0 | 初期表示言語は常に日本語（`ja`）とし、`localStorage`（`"japanese-color-pwa:locale"`）で明示切替時のみ英語（`en`）を復元。Dataset v0.3.0 で全387色に `englishName` / `englishDescription` を追加し、英語モードでは `Sakurairo (桜色)` + 英語訳名を表示する一方、日本語モードの既存表記は一切変更しない。和色名および HEX / RGB / HSV 値には `translate="no"` を付与。Dependabot の `typescript`・`@types/node` メジャー更新は現行ツールチェーン整合（`typescript-eslint` / Node 24 LTS）のため `ignore` 設定とする |
 | D-041 | 非Wikipedia出典拡張（Dataset v0.4.0）・MIT `LICENSE` 追加・ドキュメント再構成 | Wikipedia 依存脱却と出典多様化のため、OSA 1943 Munsell Renotation（`all.dat` / ASTM D1535 / C→D65 Bradford）を用いた JIS マンセル値の独自測色換算（200色値、`scripts/munsell/munsellConverter.ts`）と Wikidata CC0 1.0 精査データ（既存・異体字別解 82色値＋伝統/慣用10色・国鉄制定色40色、合計437色・1,187色値・6出典）を統合（併せて `giniro-jis-01` の `originalValue` 誤記を修正）。商業書籍由来の OSS や保護期間内著作物（和田三造 1967没）は不採用とし、J-STAGE 等学術論文は自動取得制限（HTTP 502）回避のため手動キュレーション手順として標準化。コード用にルート `LICENSE` (MIT) を追加し、トップ `README.md` を製品＋開発者向け玄関口へ刷新、仕様索引を `docs/README.md`・出典指針を `docs/data-sources.md` へ外出し、`docs/architecture.md` を最新 `package.json` 方針と同期 |
 | D-042 | J-STAGE 査読論文『かさねの色目』第1表統合（Dataset v0.5.0） | J-STAGE の正規 PDF URL（`/-char/ja` なし `/_pdf` + 数秒リトライ）で PDF 直接取得・目視検証が可能であることを確認し、大前(1988)『季節の変化に伴う「かさねの色目」の色及び配色の変化』（日本家政学会誌 Vol.39 No.12, DOI `10.11428/jhej1987.39.1307`）第1表の73色から修飾句7件を除く66の独立伝統色名（既存41色の別解・新規25色）のマンセル値を抽出。`munsellConverter.ts` + OSA 1943 `all.dat` で sRGB 換算し `jstage-jhej-ohmae-1988`（`sourceType: "academic"`）として統合（合計462色・1,253色値・7出典）。なお同時に検証した他4報は集合分布図のみまたは市販色名事典の再引用のため見送り |
+| D-043 | 462色実データでの配色アルゴリズム実測確定・`preferred` 選定ルール明文化 | [harmonyQuality.test.ts](../src/domain/harmony/harmonyQuality.test.ts) により全462色（`C*ab < 5`: 29色、`5 <= C*ab < 12`: 50色、`C*ab >= 12`: 383色）に対する `selectHarmony` の実測検証を実施。全公開色でスロット充足率 99% 以上・全12色揃い率 95% 以上、重複ゼロ、通常色での `hueDistance <= 45°` および平均明度 `L*(明) > L*(中) > L*(暗)` を確認し、暫定値 `C*ab = 5 / 12`・`L* = 75 / 55 / 35`・`candidatePoolSize = 24 / randomPoolSize = 3 / maxHueDistance = 45°` を現行確定運用値として採用。また [data-sources.md §5](./data-sources.md#5-preferred-代表値の選定ルールとレビュー手順) に `preferred` 選定優先順位と変更レビュー手順を明文化 |
+| D-044 | 品質仕上げ・配色一括コピー・JSONバックアップ・英語メタデータ完全化（Dataset v0.5.1） | ① `vite.config.ts` で JSON データを `data-colors` / `data-color-values` チャンクへ分離し `> 600 kB` 警告を解消、`vitest.config.ts` の拡張子明記と `tsconfig.node.json` の `allowImportingTsExtensions` により Vite native config 互換警告を解消。② `paletteExporter.ts` により UI 表示と同一フォーマッタ（`formatHex`/`formatRgb`/`formatHsv`）で CSS 変数・JSON・CSV 一括コピーを実装し、`backupService.ts` で Zod 検証付き IndexedDB JSON エクスポート／非破壊マージインポートを追加。③ Dataset v0.5.1 として全公開由来 195件に `englishOrigin`、7出典すべてに英語出典メタデータ、35タグすべてに英語表示、1,253色値注記の英語変換を整備（英語検索・詳細画面対応、日本語モード不変） |
 
 ## 2. 推奨設計
 
@@ -81,11 +83,11 @@
 
 ## 4. 未決事項
 
-1. 色値が複数ある場合のpreferred選定ルールとレビュー手順。
+1. ~~色値が複数ある場合のpreferred選定ルールとレビュー手順。~~ → **確定（D-043: [data-sources.md §5](./data-sources.md#5-preferred-代表値の選定ルールとレビュー手順)）**
 2. ~~CIELABの白色点・色順応条件~~ → **確定（D-019: D50 Lab 統一）**
-3. 低彩度閾値5/12の妥当性。
-4. 配色候補の上位候補数・ランダム抽選範囲。
-5. 明度目標75/55/35の妥当性。
+3. ~~低彩度閾値5/12の妥当性。~~ → **確定（D-043: 462色実測 `achromatic 29 / low-chroma 50 / reliable 383` で妥当性確認）**
+4. ~~配色候補の上位候補数・ランダム抽選範囲。~~ → **確定（D-043: `candidatePoolSize = 24 / randomPoolSize = 3 / maxHueDistance = 45°`）**
+5. ~~明度目標75/55/35の妥当性。~~ → **確定（D-043: 462色実測で充足率・明度階段 `L*(light) > L*(medium) > L*(dark)` を確認）**
 6. ~~画像クラスタ数kの自動選択方式。~~ → **確定（D-031: k=3＋近接統合で0〜3クラスタ）**
 7. ~~画像の半透明画素の扱い。~~ → **確定（D-030: alpha<128除外・白背景合成）**
 8. ~~画像サンプリング方式と最大画素数。~~ → **確定（D-030: 2D均等グリッド最大10,000画素）**

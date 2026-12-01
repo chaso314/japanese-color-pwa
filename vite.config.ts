@@ -101,6 +101,16 @@ export default defineConfig(({ command, mode, isPreview }) => {
                 test: /node_modules[/\\]dexie[/\\]/,
                 priority: 20,
               },
+              {
+                name: "data-colors",
+                test: /src[/\\]data[/\\](?:colors|sources|dataset-version)\.json$/,
+                priority: 15,
+              },
+              {
+                name: "data-color-values",
+                test: /src[/\\]data[/\\]color-values\.json$/,
+                priority: 15,
+              },
             ],
           },
         },
