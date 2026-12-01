@@ -70,5 +70,17 @@
     "usageTerms": "CC0 1.0 公開データから和色・国鉄制定色等の日本語色名エンティティを精査抽出。各色値のnotesにWikidata QIDを記録し、解説文は独自記述。",
     "accessedAt": "2026-11-30",
     "notes": "Wikidata SPARQL エンドポイント（wdt:P31/P279* wd:Q1075, wdt:P465）から取得し精査。"
+  },
+  {
+    "id": "jstage-jhej-ohmae-1988",
+    "title": "季節の変化に伴う『かさねの色目』の色及び配色の変化（日本家政学会誌 Vol. 39, No. 12）",
+    "author": "大前 絵里（Ohmae, E.）",
+    "publisher": "一般社団法人 日本家政学会（J-STAGE オープンアクセス）",
+    "sourceType": "academic",
+    "url": "https://doi.org/10.11428/jhej1987.39.1307",
+    "license": "J-STAGE Open Access (free scholarly article; colorimetric Munsell table data)",
+    "usageTerms": "オープンアクセス論文（1988）第1表の文献・慣用色名に対応するマンセル記号のみを事実データとして参照し、OSA 1943 修正マンセル表色系（ASTM D1535・Illuminant C→D65 Bradford色順応）でsRGB近似値へ独自換算。本文の転載は行わず、解説文は独自作成。",
+    "accessedAt": "2026-12-01",
+    "notes": "大前(1988) 第1表掲載の73色のうち修飾句を除く66の独立伝統色名（既存41色の別解・新規25色）を取り込み済み。"
   }
 ]

@@ -17306,5 +17306,995 @@
     },
     "notes": "Wikidata Q11579208（白3号、CC0 1.0）掲載値",
     "reviewedAt": "2026-11-30"
+  },
+  {
+    "id": "nibiiro-ohmae1988",
+    "colorId": "nibiiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#9A9387",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2Y 6/1"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「鈍色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "akakuchiba-ohmae1988",
+    "colorId": "akakuchiba",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#D9B670",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2Y 7.5/6"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「赤き朽葉」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "kuchinashiiro-ohmae1988",
+    "colorId": "kuchinashiiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#EED29A",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2Y 8.5/4.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「支子色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "mokuraniro-ohmae1988",
+    "colorId": "mokuraniro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#B79F4A",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 6.5/6.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「木蘭色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "kikuchiba-ohmae1988",
+    "colorId": "kikuchiba",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#CEBA71",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 7.5/5.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「黄朽葉」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "kiiro-ohmae1988",
+    "colorId": "kiiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#F4D444",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 8.5/10"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「黄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "tankoushoku-ohmae1988",
+    "colorId": "tankoushoku",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#FBE37F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 9/7"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「淡黄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "aokuchiba-ohmae1988",
+    "colorId": "aokuchiba",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#C4BD6F",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9Y 7.5/5.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「青朽葉」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "usumoegi-ohmae1988",
+    "colorId": "usumoegi",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#C9CD8B",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2GY 8/4.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「淡萌黄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "aoni-ohmae1988",
+    "colorId": "aoni",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#4C5921",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4GY 3.5/5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「青丹」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "aoshirotsurubami-ohmae1988",
+    "colorId": "aoshirotsurubami",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#9EA388",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4GY 6.5/2"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「青白橡」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "moegi-ohmae1988",
+    "colorId": "moegi",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#93AB0A",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4GY 6.5/10"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「萌黄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "ao-ohmae1988",
+    "colorId": "ao",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#508469",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4G 5/4.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「青」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "usuao-ohmae1988",
+    "colorId": "usuao",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#75AD8D",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4G 6.5/4.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「淡青」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "tokusairo-ohmae1988",
+    "colorId": "tokusairo",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#3B7866",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9G 4.5/4.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「木賊色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "aonibi-ohmae1988",
+    "colorId": "aonibi",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#304C55",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5B 3/2.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「青鈍」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "asagiiro-ohmae1988",
+    "colorId": "asagiiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#5D9DAD",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5B 6/5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「浅葱色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koiai-ohmae1988",
+    "colorId": "koiai",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#003F81",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3PB 2.5/10.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃藍」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "hanadairo-ohmae1988",
+    "colorId": "hanadairo",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#2C6492",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3PB 4/7.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「花田」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "futaai-ohmae1988",
+    "colorId": "futaai",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#5D5A90",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9PB 4/7.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「二藍」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koimurasaki-ohmae1988",
+    "colorId": "koimurasaki",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#3A2440",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6P 1.8/4"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃紫」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "ebiiro-ohmae1988",
+    "colorId": "ebiiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#534158",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6P 3/3"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「葡萄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "murasaki-ohmae1988",
+    "colorId": "murasaki",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#5D3A66",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6P 3/6"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「紫」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "hashita-iro-ohmae1988",
+    "colorId": "hashita-iro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#9B7BA4",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6P 5.5/6"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「半色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "usuiro-ohmae1988",
+    "colorId": "usuiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#B3ABB6",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6P 7/2"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「薄色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "usukurenai-ohmae1988",
+    "colorId": "usukurenai",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#CDA2AE",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6RP 7/4.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「淡紅」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "ikkonzome-ohmae1988",
+    "colorId": "ikkonzome",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#E0C0C8",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6RP 8/3.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「一斤染」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "beniiro-ohmae1988",
+    "colorId": "beniiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#BA1450",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1R 4/14"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「紅」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "suou-ohmae1988",
+    "colorId": "suou",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#A55461",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1R 4.5/7.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「蘇芳」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "imayouiro-ohmae1988",
+    "colorId": "imayouiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#D95D73",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1R 5.5/11.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「今様色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koubaiiro-ohmae1988",
+    "colorId": "koubaiiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#E8828E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1R 6.5/9.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「紅梅」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "karakurenai-ohmae1988",
+    "colorId": "karakurenai",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#BC163C",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4R 4/14"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「唐紅」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "suoukou-ohmae1988",
+    "colorId": "suoukou",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#B99997",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4R 6.5/3"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「蘇芳香」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "aka-ohmae1988",
+    "colorId": "aka",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#D04E43",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7R 5/12"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「赤」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "kurotsurubami-ohmae1988",
+    "colorId": "kurotsurubami",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#8E4F3E",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10R 4/6"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「橡」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "hiwadairo-ohmae1988",
+    "colorId": "hiwadairo",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#523529",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4YR 2.5/3"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「桧皮色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "akakouiro-ohmae1988",
+    "colorId": "akakouiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#BA9A88",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4YR 6.5/3"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「赤き香色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "kuchibairo-ohmae1988",
+    "colorId": "kuchibairo",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#765B44",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8YR 4/3"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「朽葉」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "kanzouiro-ohmae1988",
+    "colorId": "kanzouiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#FFA811",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8YR 7.5/13"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「萱草色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "kouiro-ohmae1988",
+    "colorId": "kouiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#FBDEBF",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8YR 9/3"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「香色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "shiro-ohmae1988",
+    "colorId": "shiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#E4D3BB",
+    "role": "alternative",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10YR 8.5/2"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「白」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koiki-ohmae1988",
+    "colorId": "koiki",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#DBB902",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5Y 7.5/11"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃黄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "kuromoegi-ohmae1988",
+    "colorId": "kuromoegi",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#93994E",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "2GY 6/5.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「黒萌黄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koimoegi-ohmae1988",
+    "colorId": "koimoegi",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#607500",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4GY 4.5/8.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃萌黄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "susumoegi-ohmae1988",
+    "colorId": "susumoegi",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#ABB18E",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4GY 7/2.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「すす萌黄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "aoki-ohmae1988",
+    "colorId": "aoki",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#388B25",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "9GY 5/10"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「青黄」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "aoguro-ohmae1988",
+    "colorId": "aoguro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#29332E",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4G 2/1.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「青黒」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koiao-ohmae1988",
+    "colorId": "koiao",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#1F513A",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4G 3/4.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃青」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "hisoku-ohmae1988",
+    "colorId": "hisoku",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#38B2A7",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "5BG 6.5/7"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「秘色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koihanada-ohmae1988",
+    "colorId": "koihanada",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#1D4A71",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3PB 3/6"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃花田」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "hanairo-ohmae1988",
+    "colorId": "hanairo",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#1B7FC0",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3PB 5/10.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「花色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "usuhanada-ohmae1988",
+    "colorId": "usuhanada",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#648AAF",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3PB 5.5/6"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「淡花田」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "hakuei-ohmae1988",
+    "colorId": "hakuei",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#DFE3E8",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "3PB 9/1"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「白瑩」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "nakamurasaki-ohmae1988",
+    "colorId": "nakamurasaki",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#795184",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6P 4/7.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「中紫」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "usumurasaki-ohmae1988",
+    "colorId": "usumurasaki",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#9D8FA1",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6P 6/3"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「淡紫」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "ususuou-ohmae1988",
+    "colorId": "ususuou",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#B47389",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6RP 5.5/6.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「淡蘇芳」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "usukoubai-ohmae1988",
+    "colorId": "usukoubai",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#E796AF",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "6RP 7/8"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「淡紅梅」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koisuou-ohmae1988",
+    "colorId": "koisuou",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#90043D",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1R 3/11"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃蘇芳」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koikurenai-ohmae1988",
+    "colorId": "koikurenai",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#AD3051",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1R 4/11.5"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃紅」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koikoubai-ohmae1988",
+    "colorId": "koikoubai",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#D34566",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "1R 5/13"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃紅梅」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "benibana-ohmae1988",
+    "colorId": "benibana",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#DA433A",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "7R 5/14"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「紅花」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koiakairo-ohmae1988",
+    "colorId": "koiakairo",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#B77662",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "10R 5.5/6"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃赤色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "akairo-ohmae1988",
+    "colorId": "akairo",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#FFC89E",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "4YR 8.5/6"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「赤色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koikuchiba-ohmae1988",
+    "colorId": "koikuchiba",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#3D2E22",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8YR 2/2"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃朽葉」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "usukuchiba-ohmae1988",
+    "colorId": "usukuchiba",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#B09D8C",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8YR 6.5/2"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「淡朽葉」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
+  },
+  {
+    "id": "koikouiro-ohmae1988",
+    "colorId": "koikouiro",
+    "sourceId": "jstage-jhej-ohmae-1988",
+    "hex": "#D7C5B2",
+    "role": "preferred",
+    "reliability": "A",
+    "originalValue": {
+      "format": "MUNSELL",
+      "value": "8YR 8/2"
+    },
+    "conversionNote": "Paper Table 1 Munsell notation -> OSA 1943 Munsell Renotation (all.dat) + ASTM D1535 + Illuminant C→D65 (Bradford) → sRGB",
+    "notes": "大前(1988)『かさねの色目』第1表「濃香色」掲載マンセル値からの独自換算",
+    "reviewedAt": "2026-12-01"
   }
 ]

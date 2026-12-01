@@ -57,13 +57,14 @@ describe("ColorRepository (production MVP dataset integration)", () => {
       expect(sourceHexPairs.size).toBe(entry.allValues.length);
     }
 
-    // Expanded Dataset v0.4.0 checks: 430-600 colors, >= 6 sources including non-Wikipedia sources
-    expect(published.length).toBeGreaterThanOrEqual(430);
+    // Expanded Dataset v0.5.0 checks: 460-600 colors, >= 7 sources including non-Wikipedia & academic sources
+    expect(published.length).toBeGreaterThanOrEqual(460);
     expect(published.length).toBeLessThanOrEqual(600);
-    expect(sources.length).toBeGreaterThanOrEqual(6);
+    expect(sources.length).toBeGreaterThanOrEqual(7);
     const sourceIds = new Set(sources.map((s) => s.id));
     expect(sourceIds.has("jis-z8102-2001-munsell-renotation")).toBe(true);
     expect(sourceIds.has("wikidata-cc0-colors")).toBe(true);
+    expect(sourceIds.has("jstage-jhej-ohmae-1988")).toBe(true);
 
     const familySet = new Set<string>(COLOR_FAMILY_KEYWORDS);
     const hueSectors = new Array<number>(12).fill(0);

@@ -57,8 +57,8 @@ npm run dev
 
 ## 和色データ・出典・既知の制約
 
-- **収録規模（Dataset v0.4.0）**: 公開 **437色・1,187色値・6出典**（全公開色に日英解説・英訳名を付与、[dataset-version.json](file:///home/chaso4pop/Projects/japanese-color-pwa/src/data/dataset-version.json)）。
-- **出典の分離管理**: Wikimedia 系出典（Wikipedia日本語版/英語版・JIS参考換算値）に加え、非Wikipedia出典として **OSA 1943 修正マンセル表色系（ASTM D1535 + Illuminant C→D65 Bradford）による JIS Z 8102 マンセル値の独自測色換算** および **Wikidata (`CC0 1.0`) 構造化和色・国鉄制定色データ** を統合し、同一色名でも出典ごとの色値差を統合せず独立保持しています（[sources.json](file:///home/chaso4pop/Projects/japanese-color-pwa/src/data/sources.json)）。
+- **収録規模（Dataset v0.5.0）**: 公開 **462色・1,253色値・7出典**（全公開色に日英解説・英訳名を付与、[dataset-version.json](file:///home/chaso4pop/Projects/japanese-color-pwa/src/data/dataset-version.json)）。
+- **出典の分離管理**: Wikimedia 系出典（Wikipedia日本語版/英語版・JIS参考換算値）に加え、非Wikipedia出典として **OSA 1943 修正マンセル表色系（ASTM D1535 + Illuminant C→D65 Bradford）による JIS Z 8102 マンセル値の独自測色換算**、**Wikidata (`CC0 1.0`) 構造化和色・国鉄制定色データ**、および **J-STAGE 査読学術論文（大前 1988『かさねの色目』第1表のマンセル測色値）** を統合し、同一色名でも出典ごとの色値差を統合せず独立保持しています（[sources.json](file:///home/chaso4pop/Projects/japanese-color-pwa/src/data/sources.json)）。
 - **HEX 近似値に関する注記**: 表示される HEX / RGB / HSV 値は歴史的な天然染料・染織物の物理色を完全再現するものではなく、デジタル表示上の近似値です。
 - **初回オンライン要件・ブラウザ前提**: 初回アクセスと PWA インストールにはオンライン接続が必要です。2回目以降は主要機能をオフライン利用できます。ライブカメラと Clipboard API は HTTPS（または `localhost`）とユーザー権限許可が必要です。ユーザーアカウント・クラウド同期は初期対象外です。
 - **GitHub Pages 公開設計**: `vite.config.ts` で本番ビルド時に `base: "/japanese-color-pwa/"` を適用し、`manifest.webmanifest` / Service Worker / `HashRouter` と整合させています。自動デプロイ定義は [deploy.yml](file:///home/chaso4pop/Projects/japanese-color-pwa/.github/workflows/deploy.yml) にあります。
