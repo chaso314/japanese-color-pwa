@@ -1,8 +1,8 @@
 {
-  "version": "0.4.0",
-  "updatedAt": "2026-11-30",
-  "colorCount": 437,
-  "valueCount": 1187,
-  "sourceCount": 6,
-  "notes": "和色データ v0.4.0（非Wikipedia出典拡張：OSA 1943 マンセル標準換算 ＋ Wikidata CC0 1.0 和色・国鉄制定色統合。公開437色・1187色値・6出典）"
+  "version": "0.5.0",
+  "updatedAt": "2026-12-01",
+  "colorCount": 462,
+  "valueCount": 1253,
+  "sourceCount": 7,
+  "notes": "和色データ v0.5.0（J-STAGE査読論文 大前(1988)『かさねの色目』第1表 66色のマンセル値をOSA 1943換算で追加：既存41色別解＋新規25色。公開462色・1253色値・7出典）"
 }

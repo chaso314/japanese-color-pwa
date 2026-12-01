@@ -114,8 +114,12 @@ describe("munsellConverter", () => {
       originalValue?: { format: string; value: string };
     }>;
     const munsellPairs = rawValues.filter(
-      (v) => v.sourceId === "jis-z8102-2001-munsell-renotation",
+      (v) =>
+        v.sourceId === "jis-z8102-2001-munsell-renotation" ||
+        v.sourceId === "jstage-jhej-ohmae-1988",
     );
+    expect(munsellPairs.some((v) => v.sourceId === "jis-z8102-2001-munsell-renotation")).toBe(true);
+    expect(munsellPairs.some((v) => v.sourceId === "jstage-jhej-ohmae-1988")).toBe(true);
     for (const pair of munsellPairs) {
       expect(pair.hex).toMatch(/^#[0-9A-F]{6}$/);
       expect(pair.originalValue?.format).toBe("MUNSELL");
