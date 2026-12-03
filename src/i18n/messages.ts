@@ -215,8 +215,9 @@ export interface MessageCatalog {
     rectYLabel: string;
     rectWidthLabel: string;
     rectHeightLabel: string;
-    extractRectButton: string;
     resetRectButton: string;
+    autoExtractReadyNote: string;
+    autoUpdatingStatus: string;
     resultSectionAriaLabel: string;
     step3Title: string;
     resolutionLabel: (w: number, h: number) => string;
@@ -571,13 +572,15 @@ export const MESSAGES: Readonly<Record<Locale, MessageCatalog>> = {
       rectSectionAriaLabel: "抽出範囲の選択",
       step2Title: (sourceLabel) => `2. 解析範囲を調整する（${sourceLabel}）`,
       previewAlt: (sourceLabel) => `${sourceLabel} のプレビュー`,
-      rectLead: "画像上をドラッグするか、下の数値入力で解析範囲（%）を指定できます。",
+      rectLead:
+        "画像上をドラッグして範囲を描画するか、下の数値を入力すると、抽出結果が自動で更新されます。",
       rectXLabel: "X (%)",
       rectYLabel: "Y (%)",
       rectWidthLabel: "幅 (%)",
       rectHeightLabel: "高さ (%)",
-      extractRectButton: "この範囲から色を抽出",
       resetRectButton: "全範囲にリセット",
+      autoExtractReadyNote: "範囲の変更に連動して「3. 抽出された主要色」が自動更新されます",
+      autoUpdatingStatus: "新しい範囲の色を抽出中…",
       resultSectionAriaLabel: "抽出結果",
       step3Title: "3. 抽出された主要色（上位3クラスタ）",
       resolutionLabel: (w, h) => `解析解像度: ${w}×${h}`,
@@ -936,13 +939,15 @@ export const MESSAGES: Readonly<Record<Locale, MessageCatalog>> = {
       rectSectionAriaLabel: "Analysis region selection",
       step2Title: (sourceLabel) => `2. Adjust Analysis Region (${sourceLabel})`,
       previewAlt: (sourceLabel) => `Preview of ${sourceLabel}`,
-      rectLead: "Drag across the image or enter percentage bounds below to limit sampling.",
+      rectLead:
+        "Drag across the image to draw a frame or adjust the percentage inputs below to update dominant colors automatically.",
       rectXLabel: "X (%)",
       rectYLabel: "Y (%)",
       rectWidthLabel: "Width (%)",
       rectHeightLabel: "Height (%)",
-      extractRectButton: "Extract from region",
       resetRectButton: "Reset to full image",
+      autoExtractReadyNote: "Dominant colors update automatically as you adjust the region",
+      autoUpdatingStatus: "Updating dominant colors for the new region…",
       resultSectionAriaLabel: "Extraction results",
       step3Title: "3. Extracted Dominant Colors (Top 3 Clusters)",
       resolutionLabel: (w, h) => `Analyzed size: ${w}×${h}`,

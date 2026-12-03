@@ -13,9 +13,15 @@ import type {
 export const MAX_IMAGE_CANVAS_EDGE = 1280;
 
 export class ImageExtractionCancelledError extends Error {
-  constructor(message = "色抽出をキャンセルしました。") {
+  readonly superseded: boolean;
+
+  constructor(
+    message = "色抽出をキャンセルしました。",
+    options: { readonly superseded?: boolean } = {},
+  ) {
     super(message);
     this.name = "ImageExtractionCancelledError";
+    this.superseded = options.superseded ?? false;
   }
 }
 
@@ -97,8 +103,15 @@ function createDefaultWorker(): WorkerLike | null {
   }) as unknown as WorkerLike;
 }
 
+interface QueuedExtractionRequest {
+  readonly params: ExtractionRunParams;
+  readonly resolve: (value: ImageExtractionResult) => void;
+  readonly reject: (reason?: unknown) => void;
+}
+
 /**
  * Web Worker + Transferable ArrayBuffer を用いて非同期・キャンセル可能に色抽出を行うランナー。
+ * 処理中に新しい範囲変更が届いた場合は Worker を終了・再生成せず最新1件だけを待機キューに保持する。
  */
 export function createImageExtractionRunner(
   workerFactory: () => WorkerLike | null = createDefaultWorker,
@@ -106,12 +119,15 @@ export function createImageExtractionRunner(
   let worker: WorkerLike | null = null;
   let nextRequestId = 1;
   let activeRequestId: number | null = null;
+  let activeSuperseded = false;
   let rejectPending: ((reason?: unknown) => void) | null = null;
   let resolvePending: ((value: ImageExtractionResult) => void) | null = null;
   let activeOnProgress: ((progress: ExtractionProgress) => void) | undefined;
+  let queuedNext: QueuedExtractionRequest | null = null;
 
   const clearPending = () => {
     activeRequestId = null;
+    activeSuperseded = false;
     rejectPending = null;
     resolvePending = null;
     activeOnProgress = undefined;
@@ -123,6 +139,14 @@ export function createImageExtractionRunner(
       worker.onerror = null;
       worker.terminate();
       worker = null;
+    }
+  };
+
+  const flushQueuedNext = () => {
+    const nextQueued = queuedNext;
+    queuedNext = null;
+    if (nextQueued) {
+      dispatchRequest(nextQueued.params, nextQueued.resolve, nextQueued.reject);
     }
   };
 
@@ -141,31 +165,45 @@ export function createImageExtractionRunner(
           return;
         }
         if (data.type === "progress") {
-          activeOnProgress?.({
-            stage: data.stage,
-            progress: data.progress,
-            message: data.message,
-          });
+          if (!activeSuperseded) {
+            activeOnProgress?.({
+              stage: data.stage,
+              progress: data.progress,
+              message: data.message,
+            });
+          }
           return;
         }
         if (data.type === "result") {
+          const wasSuperseded = activeSuperseded;
           const resolve = resolvePending;
           clearPending();
-          resolve?.(data.result);
+          if (!wasSuperseded) {
+            resolve?.(data.result);
+          }
+          flushQueuedNext();
           return;
         }
         if (data.type === "error") {
+          const wasSuperseded = activeSuperseded;
           const reject = rejectPending;
           clearPending();
-          reject?.(new Error(data.message));
+          if (!wasSuperseded) {
+            reject?.(new Error(data.message));
+          }
+          flushQueuedNext();
         }
       };
 
       created.onerror = (event: { message?: string }) => {
+        const wasSuperseded = activeSuperseded;
         const reject = rejectPending;
         clearPending();
         disposeWorker();
-        reject?.(new Error(event.message || "色抽出Workerでエラーが発生しました。"));
+        if (!wasSuperseded) {
+          reject?.(new Error(event.message || "色抽出Workerでエラーが発生しました。"));
+        }
+        flushQueuedNext();
       };
 
       worker = created;
@@ -175,79 +213,121 @@ export function createImageExtractionRunner(
     }
   };
 
-  const cancel = () => {
-    const reject = rejectPending;
-    clearPending();
-    disposeWorker();
-    reject?.(new ImageExtractionCancelledError());
-  };
-
-  const extract = (params: ExtractionRunParams): Promise<ImageExtractionResult> => {
-    if (activeRequestId !== null) {
-      cancel();
-    }
-
+  function dispatchRequest(
+    params: ExtractionRunParams,
+    resolve: (value: ImageExtractionResult) => void,
+    reject: (reason?: unknown) => void,
+  ): void {
     const requestId = nextRequestId;
     nextRequestId += 1;
+    activeRequestId = requestId;
+    activeSuperseded = false;
+    resolvePending = resolve;
+    rejectPending = reject;
+    activeOnProgress = params.onProgress;
 
-    return new Promise<ImageExtractionResult>((resolve, reject) => {
-      activeRequestId = requestId;
-      resolvePending = resolve;
-      rejectPending = reject;
-      activeOnProgress = params.onProgress;
+    const activeWorker = attachWorker();
+    if (!activeWorker) {
+      params.onProgress?.({
+        stage: "sampling",
+        progress: 25,
+        message: "画像を解析しています…",
+      });
 
-      const activeWorker = attachWorker();
-      if (!activeWorker) {
-        params.onProgress?.({
-          stage: "sampling",
-          progress: 25,
-          message: "画像を解析しています…",
-        });
-
-        setTimeout(() => {
+      setTimeout(() => {
+        if (activeRequestId !== requestId) {
+          return;
+        }
+        try {
+          const result = extractColorsSync(
+            params.rgba,
+            params.width,
+            params.height,
+            params.options,
+          );
           if (activeRequestId !== requestId) {
             return;
           }
-          try {
-            const result = extractColorsSync(
-              params.rgba,
-              params.width,
-              params.height,
-              params.options,
-            );
-            if (activeRequestId !== requestId) {
-              return;
-            }
-            clearPending();
+          const wasSuperseded = activeSuperseded;
+          clearPending();
+          if (!wasSuperseded) {
             resolve(result);
-          } catch (error) {
-            if (activeRequestId !== requestId) {
-              return;
-            }
-            clearPending();
+          }
+          flushQueuedNext();
+        } catch (error) {
+          if (activeRequestId !== requestId) {
+            return;
+          }
+          const wasSuperseded = activeSuperseded;
+          clearPending();
+          if (!wasSuperseded) {
             reject(error);
           }
-        }, 0);
+          flushQueuedNext();
+        }
+      }, 0);
+      return;
+    }
+
+    // 呼び出し元のバッファを破壊しないようコピーを作成して Transferable として転送する
+    const cloned = new Uint8ClampedArray(params.rgba);
+    const buffer = cloned.buffer;
+    const message: ImageWorkerExtractRequest = {
+      type: "extract",
+      requestId,
+      buffer,
+      width: params.width,
+      height: params.height,
+      ...(params.options !== undefined ? { options: params.options } : {}),
+    };
+    activeWorker.postMessage(message, [buffer]);
+  }
+
+  const cancel = () => {
+    const shouldRejectActive = !activeSuperseded;
+    const rejectActive = rejectPending;
+    const pendingQueued = queuedNext;
+    queuedNext = null;
+    clearPending();
+    disposeWorker();
+    if (shouldRejectActive) {
+      rejectActive?.(new ImageExtractionCancelledError());
+    }
+    pendingQueued?.reject(new ImageExtractionCancelledError());
+  };
+
+  const extract = (params: ExtractionRunParams): Promise<ImageExtractionResult> => {
+    return new Promise<ImageExtractionResult>((resolve, reject) => {
+      if (activeRequestId !== null) {
+        if (queuedNext) {
+          queuedNext.reject(
+            new ImageExtractionCancelledError("新しい抽出範囲に置き換えられました。", {
+              superseded: true,
+            }),
+          );
+        }
+        if (!activeSuperseded) {
+          activeSuperseded = true;
+          activeOnProgress = undefined;
+          const prevReject = rejectPending;
+          resolvePending = null;
+          rejectPending = null;
+          prevReject?.(
+            new ImageExtractionCancelledError("新しい抽出範囲に置き換えられました。", {
+              superseded: true,
+            }),
+          );
+        }
+        queuedNext = { params, resolve, reject };
         return;
       }
 
-      // 呼び出し元のバッファを破壊しないようコピーを作成して Transferable として転送する
-      const cloned = new Uint8ClampedArray(params.rgba);
-      const buffer = cloned.buffer;
-      const message: ImageWorkerExtractRequest = {
-        type: "extract",
-        requestId,
-        buffer,
-        width: params.width,
-        height: params.height,
-        ...(params.options !== undefined ? { options: params.options } : {}),
-      };
-      activeWorker.postMessage(message, [buffer]);
+      dispatchRequest(params, resolve, reject);
     });
   };
 
   const dispose = () => {
-    if (activeRequestId !== null) {
+    if (activeRequestId !== null || queuedNext !== null) {
       cancel();
     } else {
       disposeWorker();
