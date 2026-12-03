@@ -192,4 +192,127 @@ describe("ImageExtractionPage", () => {
     expect(swatchAfter.style.backgroundColor).toBe(bgBefore);
     unmount();
   });
+
+  it("defaults to maximum frame, auto-extracts on numeric input change without extract button, and resets to full frame", async () => {
+    const repo = getDefaultColorRepository();
+    const decodeMock = vi.fn(async () => createTestImagePreview());
+
+    render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <ImageExtractionPage
+            repository={repo}
+            decodeImage={decodeMock}
+            createRunner={createImmediateRunner}
+          />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    const fileInput = screen.getByTestId("image-file-input");
+    fireEvent.change(fileInput, {
+      target: { files: [new File(["png"], "crop.png", { type: "image/png" })] },
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText(/代表色 #C9171E/)).toBeInTheDocument();
+    });
+
+    // デフォルト最大フレーム (0, 0, 100, 100) かつ手動抽出ボタンが存在しないこと
+    expect(screen.getByLabelText("X (%)")).toHaveValue(0);
+    expect(screen.getByLabelText("Y (%)")).toHaveValue(0);
+    expect(screen.getByLabelText("幅 (%)")).toHaveValue(100);
+    expect(screen.getByLabelText("高さ (%)")).toHaveValue(100);
+    expect(screen.queryByRole("button", { name: "この範囲から色を抽出" })).not.toBeInTheDocument();
+
+    const resetButton = screen.getByRole("button", { name: "全範囲にリセット" });
+    expect(resetButton).toBeDisabled();
+
+    // 右側 25% (#165E83 のみの領域) に数値を変更するとボタン押下なしで自動更新されること
+    fireEvent.change(screen.getByLabelText("X (%)"), { target: { value: "75" } });
+    fireEvent.change(screen.getByLabelText("幅 (%)"), { target: { value: "25" } });
+
+    await waitFor(
+      () => {
+        expect(screen.getByRole("button", { name: /抽出第1位 #165E83/ })).toBeInTheDocument();
+      },
+      { timeout: 1500 },
+    );
+    expect(screen.getByText("占有率 100.0%")).toBeInTheDocument();
+    expect(resetButton).toBeEnabled();
+
+    // リセットボタンで全範囲 (#C9171E + #165E83) に戻ること
+    fireEvent.click(resetButton);
+    await waitFor(() => {
+      expect(screen.getByText(/代表色 #C9171E/)).toBeInTheDocument();
+    });
+    expect(screen.getByLabelText("X (%)")).toHaveValue(0);
+    expect(screen.getByLabelText("幅 (%)")).toHaveValue(100);
+  });
+
+  it("extracts zero times during pointermove and updates immediately on pointerup without showing cancel notice on rapid drags", async () => {
+    const repo = getDefaultColorRepository();
+    const decodeMock = vi.fn(async () => createTestImagePreview());
+    const extractSpy = vi.fn(async ({ rgba, width, height, options }) =>
+      extractColorsSync(rgba, width, height, options),
+    );
+    const runnerFactory = (): ImageExtractionRunner => ({
+      extract: extractSpy,
+      cancel: () => {},
+      dispose: () => {},
+    });
+
+    render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <ImageExtractionPage
+            repository={repo}
+            decodeImage={decodeMock}
+            createRunner={runnerFactory}
+          />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    const fileInput = screen.getByTestId("image-file-input");
+    fireEvent.change(fileInput, {
+      target: { files: [new File(["png"], "drag.png", { type: "image/png" })] },
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText(/代表色 #C9171E/)).toBeInTheDocument();
+    });
+    expect(extractSpy).toHaveBeenCalledTimes(1);
+
+    const stage = screen.getByTestId("image-preview-stage");
+    vi.spyOn(stage, "getBoundingClientRect").mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 200,
+      height: 100,
+      right: 200,
+      bottom: 100,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    // 右側領域 (x: 150..200 = 75%..100%) をドラッグ
+    fireEvent.pointerDown(stage, { clientX: 150, clientY: 0, pointerId: 1 });
+    fireEvent.pointerMove(stage, { clientX: 180, clientY: 50, pointerId: 1 });
+    fireEvent.pointerMove(stage, { clientX: 200, clientY: 100, pointerId: 1 });
+
+    // pointermove 中は抽出を走らせない（初回読み込みの1回のみ）
+    expect(extractSpy).toHaveBeenCalledTimes(1);
+
+    fireEvent.pointerUp(stage, { clientX: 200, clientY: 100, pointerId: 1 });
+
+    await waitFor(() => {
+      expect(extractSpy).toHaveBeenCalledTimes(2);
+    });
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /抽出第1位 #165E83/ })).toBeInTheDocument();
+    });
+    expect(screen.queryByText(/キャンセル/)).not.toBeInTheDocument();
+  });
 });

@@ -27,14 +27,39 @@ export interface ImageExtractionPageProps {
 }
 
 const FULL_RECT: NormalizedRect = { x: 0, y: 0, width: 1, height: 1 };
+const INPUT_DEBOUNCE_MS = 250;
 
 interface DragOrigin {
   readonly x: number;
   readonly y: number;
 }
 
+type RectDrafts = Record<keyof NormalizedRect, string>;
+
 function formatPercent(value: number): number {
   return Math.round(value * 100);
+}
+
+function rectToDrafts(rect: NormalizedRect): RectDrafts {
+  return {
+    x: String(formatPercent(rect.x)),
+    y: String(formatPercent(rect.y)),
+    width: String(formatPercent(rect.width)),
+    height: String(formatPercent(rect.height)),
+  };
+}
+
+function rectsNearlyEqual(a: NormalizedRect, b: NormalizedRect): boolean {
+  return (
+    Math.abs(a.x - b.x) < 0.005 &&
+    Math.abs(a.y - b.y) < 0.005 &&
+    Math.abs(a.width - b.width) < 0.005 &&
+    Math.abs(a.height - b.height) < 0.005
+  );
+}
+
+function isFullRect(rect: NormalizedRect): boolean {
+  return rectsNearlyEqual(rect, FULL_RECT);
 }
 
 function getCameraErrorMessage(error: unknown, copy: MessageCatalog["extract"]): string {
@@ -67,6 +92,7 @@ export function ImageExtractionPage({
   const [loadedImage, setLoadedImage] = useState<DecodedImagePreview | null>(null);
   const [sourceLabel, setSourceLabel] = useState<string>("");
   const [rect, setRect] = useState<NormalizedRect>(FULL_RECT);
+  const [rectDrafts, setRectDrafts] = useState<RectDrafts>(() => rectToDrafts(FULL_RECT));
   const [isExtracting, setIsExtracting] = useState(false);
   const [progress, setProgress] = useState<ExtractionProgress | null>(null);
   const [result, setResult] = useState<ImageExtractionResult | null>(null);
@@ -83,6 +109,18 @@ export function ImageExtractionPage({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const dragOriginRef = useRef<DragOrigin | null>(null);
+  const dragMovedRef = useRef(false);
+  const rectRef = useRef<NormalizedRect>(FULL_RECT);
+  const lastExtractedRectRef = useRef<NormalizedRect | null>(null);
+  const debounceTimerRef = useRef<number | null>(null);
+  const extractionSeqRef = useRef(0);
+
+  const clearDebounceTimer = () => {
+    if (debounceTimerRef.current !== null) {
+      window.clearTimeout(debounceTimerRef.current);
+      debounceTimerRef.current = null;
+    }
+  };
 
   const getRunner = (): ImageExtractionRunner => {
     if (!runnerRef.current) {
@@ -106,6 +144,10 @@ export function ImageExtractionPage({
 
   useEffect(() => {
     return () => {
+      if (debounceTimerRef.current !== null) {
+        window.clearTimeout(debounceTimerRef.current);
+        debounceTimerRef.current = null;
+      }
       runnerRef.current?.dispose();
       previewRevokeRef.current?.();
       if (streamRef.current) {
@@ -127,6 +169,10 @@ export function ImageExtractionPage({
   }, [isCameraOpen]);
 
   const runExtraction = async (preview: DecodedImagePreview, targetRect: NormalizedRect) => {
+    const seq = extractionSeqRef.current + 1;
+    extractionSeqRef.current = seq;
+    lastExtractedRectRef.current = targetRect;
+
     setErrorMessage(null);
     setStatusNotice(null);
     setIsExtracting(true);
@@ -144,32 +190,49 @@ export function ImageExtractionPage({
         height: preview.image.height,
         options: { rect: targetRect },
         onProgress: (nextProgress) => {
-          setProgress(nextProgress);
+          if (extractionSeqRef.current === seq) {
+            setProgress(nextProgress);
+          }
         },
       });
+      if (extractionSeqRef.current !== seq) {
+        return;
+      }
       setResult(extraction);
       setSelectedClusterId(extraction.clusters[0]?.id ?? null);
       if (extraction.clusters.length === 0) {
         setStatusNotice(t.extract.noOpaquePixels);
       }
     } catch (error) {
+      if (error instanceof ImageExtractionCancelledError && error.superseded) {
+        return;
+      }
+      if (extractionSeqRef.current !== seq) {
+        return;
+      }
       if (error instanceof ImageExtractionCancelledError) {
         setStatusNotice(locale === "en" ? t.extract.cancelledNotice : error.message);
       } else {
         setErrorMessage(error instanceof Error ? error.message : t.extract.extractErrorFallback);
       }
     } finally {
-      setIsExtracting(false);
-      setProgress(null);
+      if (extractionSeqRef.current === seq) {
+        setIsExtracting(false);
+        setProgress(null);
+      }
     }
   };
 
   const applyLoadedPreview = async (preview: DecodedImagePreview, label: string) => {
+    clearDebounceTimer();
     previewRevokeRef.current?.();
     previewRevokeRef.current = preview.revokePreviewUrl;
     setLoadedImage(preview);
     setSourceLabel(label);
+    rectRef.current = FULL_RECT;
+    lastExtractedRectRef.current = null;
     setRect(FULL_RECT);
+    setRectDrafts(rectToDrafts(FULL_RECT));
     setResult(null);
     setSelectedClusterId(null);
     await runExtraction(preview, FULL_RECT);
@@ -253,14 +316,16 @@ export function ImageExtractionPage({
   };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!loadedImage || isExtracting) {
+    if (!loadedImage) {
       return;
     }
     const point = toNormalizedPoint(event.clientX, event.clientY);
     if (!point) {
       return;
     }
+    clearDebounceTimer();
     dragOriginRef.current = point;
+    dragMovedRef.current = false;
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
 
@@ -278,32 +343,112 @@ export function ImageExtractionPage({
     if (width < 0.02 || height < 0.02) {
       return;
     }
-    setRect(
-      clampNormalizedRect({
-        x: Math.min(origin.x, point.x),
-        y: Math.min(origin.y, point.y),
-        width,
-        height,
-      }),
-    );
+    const nextRect = clampNormalizedRect({
+      x: Math.min(origin.x, point.x),
+      y: Math.min(origin.y, point.y),
+      width,
+      height,
+    });
+    dragMovedRef.current = true;
+    rectRef.current = nextRect;
+    setRect(nextRect);
+    setRectDrafts(rectToDrafts(nextRect));
   };
 
   const handlePointerUp = () => {
     dragOriginRef.current = null;
+    if (!dragMovedRef.current) {
+      return;
+    }
+    dragMovedRef.current = false;
+    if (!loadedImage) {
+      return;
+    }
+    const targetRect = rectRef.current;
+    if (
+      lastExtractedRectRef.current &&
+      rectsNearlyEqual(targetRect, lastExtractedRectRef.current)
+    ) {
+      return;
+    }
+    void runExtraction(loadedImage, targetRect);
+  };
+
+  const scheduleDebouncedExtraction = (
+    preview: DecodedImagePreview,
+    targetRect: NormalizedRect,
+  ) => {
+    clearDebounceTimer();
+    debounceTimerRef.current = window.setTimeout(() => {
+      debounceTimerRef.current = null;
+      if (
+        lastExtractedRectRef.current &&
+        rectsNearlyEqual(targetRect, lastExtractedRectRef.current)
+      ) {
+        return;
+      }
+      void runExtraction(preview, targetRect);
+    }, INPUT_DEBOUNCE_MS);
   };
 
   const handleRectPercentChange = (field: keyof NormalizedRect, rawPercentValue: string) => {
+    setRectDrafts((prev) => ({ ...prev, [field]: rawPercentValue }));
+    if (rawPercentValue.trim() === "") {
+      return;
+    }
     const parsed = Number(rawPercentValue);
     if (!Number.isFinite(parsed)) {
       return;
     }
     const unit = Math.max(0, Math.min(1, parsed / 100));
-    setRect((prev) =>
-      clampNormalizedRect({
-        ...prev,
-        [field]: unit,
-      }),
-    );
+    const nextRect = clampNormalizedRect({
+      ...rectRef.current,
+      [field]: unit,
+    });
+    rectRef.current = nextRect;
+    setRect(nextRect);
+
+    const normalizedDrafts = rectToDrafts(nextRect);
+    setRectDrafts({
+      ...normalizedDrafts,
+      [field]: rawPercentValue,
+    });
+
+    if (loadedImage) {
+      scheduleDebouncedExtraction(loadedImage, nextRect);
+    }
+  };
+
+  const flushPendingRectExtraction = () => {
+    setRectDrafts(rectToDrafts(rectRef.current));
+    if (debounceTimerRef.current !== null && loadedImage) {
+      clearDebounceTimer();
+      const targetRect = rectRef.current;
+      if (
+        !lastExtractedRectRef.current ||
+        !rectsNearlyEqual(targetRect, lastExtractedRectRef.current)
+      ) {
+        void runExtraction(loadedImage, targetRect);
+      }
+    }
+  };
+
+  const handleRectInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      flushPendingRectExtraction();
+    }
+  };
+
+  const handleResetRect = () => {
+    clearDebounceTimer();
+    dragOriginRef.current = null;
+    dragMovedRef.current = false;
+    rectRef.current = FULL_RECT;
+    setRect(FULL_RECT);
+    setRectDrafts(rectToDrafts(FULL_RECT));
+    if (loadedImage) {
+      void runExtraction(loadedImage, FULL_RECT);
+    }
   };
 
   const selectedCluster = useMemo(() => {
@@ -470,8 +615,10 @@ export function ImageExtractionPage({
                     type="number"
                     min={0}
                     max={99}
-                    value={formatPercent(rect.x)}
+                    value={rectDrafts.x}
                     onChange={(event) => handleRectPercentChange("x", event.target.value)}
+                    onBlur={flushPendingRectExtraction}
+                    onKeyDown={handleRectInputKeyDown}
                     className={styles.rectInput}
                   />
                 </label>
@@ -481,8 +628,10 @@ export function ImageExtractionPage({
                     type="number"
                     min={0}
                     max={99}
-                    value={formatPercent(rect.y)}
+                    value={rectDrafts.y}
                     onChange={(event) => handleRectPercentChange("y", event.target.value)}
+                    onBlur={flushPendingRectExtraction}
+                    onKeyDown={handleRectInputKeyDown}
                     className={styles.rectInput}
                   />
                 </label>
@@ -492,8 +641,10 @@ export function ImageExtractionPage({
                     type="number"
                     min={1}
                     max={100}
-                    value={formatPercent(rect.width)}
+                    value={rectDrafts.width}
                     onChange={(event) => handleRectPercentChange("width", event.target.value)}
+                    onBlur={flushPendingRectExtraction}
+                    onKeyDown={handleRectInputKeyDown}
                     className={styles.rectInput}
                   />
                 </label>
@@ -503,8 +654,10 @@ export function ImageExtractionPage({
                     type="number"
                     min={1}
                     max={100}
-                    value={formatPercent(rect.height)}
+                    value={rectDrafts.height}
                     onChange={(event) => handleRectPercentChange("height", event.target.value)}
+                    onBlur={flushPendingRectExtraction}
+                    onKeyDown={handleRectInputKeyDown}
                     className={styles.rectInput}
                   />
                 </label>
@@ -513,28 +666,24 @@ export function ImageExtractionPage({
               <div className={styles.rectActionRow}>
                 <button
                   type="button"
-                  className={`${styles.button} ${styles.buttonPrimary}`}
-                  disabled={isExtracting}
-                  onClick={() => void runExtraction(loadedImage, rect)}
-                >
-                  {t.extract.extractRectButton}
-                </button>
-                <button
-                  type="button"
                   className={styles.button}
-                  disabled={isExtracting}
-                  onClick={() => {
-                    setRect(FULL_RECT);
-                    void runExtraction(loadedImage, FULL_RECT);
-                  }}
+                  disabled={isFullRect(rect)}
+                  onClick={handleResetRect}
                 >
                   {t.extract.resetRectButton}
                 </button>
+                <p className={styles.autoExtractNote} role="status" aria-live="polite">
+                  {isExtracting ? t.extract.autoUpdatingStatus : t.extract.autoExtractReadyNote}
+                </p>
               </div>
             </div>
           </section>
 
-          <section className={styles.card} aria-label={t.extract.resultSectionAriaLabel}>
+          <section
+            className={styles.card}
+            aria-label={t.extract.resultSectionAriaLabel}
+            aria-busy={isExtracting}
+          >
             <h2 className={styles.sectionTitle}>{t.extract.step3Title}</h2>
 
             {result && (
@@ -555,7 +704,7 @@ export function ImageExtractionPage({
 
                 {result.clusters.length > 0 && (
                   <div
-                    className={styles.clusterList}
+                    className={`${styles.clusterList} ${isExtracting ? styles.clusterListUpdating : ""}`}
                     role="list"
                     aria-label={t.extract.clustersAriaLabel}
                   >

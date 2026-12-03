@@ -120,10 +120,10 @@ test.describe("和色パレット E2E シナリオ", () => {
     await expect(page.getByRole("button", { name: /抽出第2位 #F8B500/ })).toBeVisible();
     await expect(page.getByRole("button", { name: /抽出第3位 #C9171E/ })).toBeVisible();
 
-    // 上部 40% (#165E83 のみの領域) に矩形範囲を絞って再抽出
+    // 手動抽出ボタンがなく、上部 40% (#165E83 のみの領域) へ数値を変えるだけで自動再抽出されること
+    await expect(page.getByRole("button", { name: "この範囲から色を抽出" })).toHaveCount(0);
     await page.getByLabel("Y (%)").fill("0");
     await page.getByLabel("高さ (%)").fill("40");
-    await page.getByRole("button", { name: "この範囲から色を抽出" }).click();
 
     await page.getByRole("button", { name: /抽出第1位 #165E83/ }).waitFor();
     await expect(page.getByRole("button", { name: /抽出第1位 #165E83/ })).toBeVisible();
